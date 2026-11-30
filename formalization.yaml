@@ -138,8 +138,7 @@ review:
     v1 baseline passed independent blind adversarial Lean 4 audit (0 reds); the
     45 additive v2 declarations (TightSlackCert* and BeyondBaseline.lean) pass
     lake build, Verify.lean, and line-by-line statement-fidelity checks and
-    await a second blind Lean audit. Independent kernel verification is
-    recorded in Palomar's mechanical verification report. No human mathematician
+    await a second blind Lean audit. No human mathematician
     has yet refereed the proof.
 
 alignment:
