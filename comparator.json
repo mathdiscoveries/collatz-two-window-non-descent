@@ -9,7 +9,18 @@
     "CollatzTwoWindowChallenge.parityWord_bijective_shell",
     "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
     "CollatzTwoWindowChallenge.neverDrops_one",
-    "CollatzTwoWindowChallenge.not_neverDrops_three"
+    "CollatzTwoWindowChallenge.not_neverDrops_three",
+    "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+    "CollatzTwoWindowChallenge.prop_limits",
+    "CollatzTwoWindowChallenge.three_mem_stage1Survivors_one",
+    "CollatzTwoWindowChallenge.three_mem_firstWindowSurvivors_one",
+    "CollatzTwoWindowChallenge.zero_mem_candidateShifts",
+    "CollatzTwoWindowChallenge.twoWindowEligible_200061",
+    "CollatzTwoWindowChallenge.stage1Eligible_400290",
+    "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+    "CollatzTwoWindowChallenge.three_mem_twoWindowSurvivors_one",
+    "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+    "CollatzTwoWindowChallenge.prop_saddle_tradeoff"
   ],
   "definition_names": [],
   "permitted_axioms": [

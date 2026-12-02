@@ -49,7 +49,7 @@ namespace CollatzTwoWindow
 /-! ## 1. Exact Combinatorial & Probabilistic Slice-Assembly Building Blocks -/
 
 /-- For `z ∈ (0, 1)`, `2^(-crossEntropy a j z) = z^j * (1 - z)^(a - j)` (for integer counts). -/
-private lemma rpow_neg_crossEntropy_nat {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) {n s : ℕ} (hsn : s ≤ n) :
+lemma rpow_neg_crossEntropy_nat {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) {n s : ℕ} (hsn : s ≤ n) :
     (2 : ℝ) ^ (-crossEntropy (n : ℝ) (s : ℝ) z) = z ^ s * (1 - z) ^ (n - s) := by
   have h1z : 0 < 1 - z := sub_pos.mpr hz1
   have hsub : ((n - s : ℕ) : ℝ) = (n : ℝ) - (s : ℝ) := Nat.cast_sub hsn
@@ -805,7 +805,7 @@ theorem shellNeverDrops_le_twoWindowSurvivors {k : ℕ} (hk : 24 ≤ k) :
   exact prefix_product_lower_of_no_drop hn_pos hstep hnodrop
 
 /-- Helper: `2^c ≤ 3^s` implies `(Real.log 2 / Real.log 3) * c ≤ s`. -/
-private lemma oddCount_ge_of_rpow_le_three_pow {c : ℝ} {s : ℕ}
+lemma oddCount_ge_of_rpow_le_three_pow {c : ℝ} {s : ℕ}
     (h : (2 : ℝ) ^ c ≤ (3 : ℝ) ^ s) :
     (Real.log 2 / Real.log 3) * c ≤ (s : ℝ) := by
   have hlog3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
@@ -816,7 +816,7 @@ private lemma oddCount_ge_of_rpow_le_three_pow {c : ℝ} {s : ℕ}
   linarith
 
 /-- Helper: `3^s < 2^c` implies `s < (Real.log 2 / Real.log 3) * c`. -/
-private lemma oddCount_lt_of_three_pow_lt_rpow {c : ℝ} {s : ℕ}
+lemma oddCount_lt_of_three_pow_lt_rpow {c : ℝ} {s : ℕ}
     (h : (3 : ℝ) ^ s < (2 : ℝ) ^ c) :
     (s : ℝ) < (Real.log 2 / Real.log 3) * c := by
   have hlog3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
@@ -828,7 +828,7 @@ private lemma oddCount_lt_of_three_pow_lt_rpow {c : ℝ} {s : ℕ}
 
 /-- Helper: bijection `n ↦ n - 2^k` maps any `S ⊆ Ico (2^k) (2^(k+1))` into `range (2^k)`
 preserving `oddCount k`. -/
-private lemma card_shell_filter_ge_le {k : ℕ} {s₀ z : ℝ}
+lemma card_shell_filter_ge_le {k : ℕ} {s₀ z : ℝ}
     (hz_half : (1 : ℝ) / 2 ≤ z) (hz1 : z < 1) :
     (((Finset.Ico (2 ^ k) (2 ^ (k + 1))).filter (fun n => s₀ ≤ (oddCount k n : ℝ))).card : ℝ) ≤
       (2 : ℝ) ^ crossEntropy (k : ℝ) s₀ z := by
@@ -943,12 +943,11 @@ def HasWrapSeparation (σ : ℝ) (k : ℕ) : Prop :=
       oddCount k n₂ = s → oddCount k n₂' = s →
       T^[k] n₁ % 2 ^ m = T^[k] n₁' % 2 ^ m →
       T^[k] n₂ % 2 ^ m = T^[k] n₂' % 2 ^ m →
-      n₁ % 2 ^ r = n₂ % 2 ^ r →
-      n₁' % 2 ^ r = n₂' % 2 ^ r →
+      ((n₁' : ℤ) - (n₁ : ℤ)) % (2 : ℤ) ^ r = ((n₂' : ℤ) - (n₂ : ℤ)) % (2 : ℤ) ^ r →
       (n₁' : ℤ) - (n₁ : ℤ) = (n₂' : ℤ) - (n₂ : ℤ)
 
 /-- Helper: `k ≤ 2 ^ (c * k)` for `k ≥ 2 ^ 40` and `c ≥ 10^{-8}` (from `prefactor_absorption_ge_two_pow_40`). -/
-private lemma nat_le_two_rpow_small {k : ℕ} (hk : 2 ^ 40 ≤ k) :
+lemma nat_le_two_rpow_small {k : ℕ} (hk : 2 ^ 40 ≤ k) :
     (k : ℝ) ≤ (2 : ℝ) ^ ((4 / 10 ^ 9 : ℝ) * (k : ℝ)) := by
   have hpa := prefactor_absorption_ge_two_pow_40 hk
   have hk_pos : (0 : ℝ) < (k : ℝ) := by
@@ -963,18 +962,18 @@ private lemma nat_le_two_rpow_small {k : ℕ} (hk : 2 ^ 40 ≤ k) :
   exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hlog.le
 
 /-- Helper: from `Int` mod equality to divisibility of difference. -/
-private lemma int_dvd_sub_of_emod_eq {a b m : ℤ} (h : a % m = b % m) : m ∣ a - b :=
+lemma int_dvd_sub_of_emod_eq {a b m : ℤ} (h : a % m = b % m) : m ∣ a - b :=
   Int.dvd_of_emod_eq_zero (by rw [Int.sub_emod, h, sub_self, Int.zero_emod])
 
 /-- Helper: `2 ^ 40 ≤ k` implies `(1099511627776 : ℝ) ≤ (k : ℝ)`. -/
-private lemma cast_ge_two_pow_40 {k : ℕ} (hk : 2 ^ 40 ≤ k) :
+lemma cast_ge_two_pow_40 {k : ℕ} (hk : 2 ^ 40 ≤ k) :
     (1099511627776 : ℝ) ≤ (k : ℝ) := by
   have h1 : (1099511627776 : ℕ) ≤ k := le_trans (by norm_num) hk
   exact_mod_cast h1
 
 /-- Helper part 1 for `wrap_separation_failure_witness`: slope ratio, `|Z| ≤ 2 |X|`, and
 Euclidean norm bound `X^2 + Z^2 ≤ (2^(1.50801 * k))^2`. -/
-private lemma wrap_failure_slope_and_norm {σ δ ρ R : ℝ} {k m r s : ℕ} {t a : ℤ}
+lemma wrap_failure_slope_and_norm {σ δ ρ R : ℝ} {k m r s : ℕ} {t a : ℤ}
     (hk : 2 ^ 40 ≤ k) (hrle : r ≤ k + m)
     (hσ_lo : (1 : ℝ) / 10 ^ 7 ≤ σ)
     (hρ : ρ = 492 / 1000 + δ + 3 / 10 ^ 7 + σ)
@@ -1095,7 +1094,7 @@ private lemma wrap_failure_slope_and_norm {σ δ ρ R : ℝ} {k m r s : ℕ} {t 
   exact ⟨hZX_ratio, hZ_le_2X, hnorm_sq⟩
 
 /-- Helper part 2a: sharp upper bound on `24 * R * 3^s / 2^(m + r)` below `2^(-1.50801 * (σ/2) * k)`. -/
-private lemma wrap_failure_lhs_lt {σ δ ρ R : ℝ} {k m r s : ℕ}
+lemma wrap_failure_lhs_lt {σ δ ρ R : ℝ} {k m r s : ℕ}
     (hσ_lo : (1 : ℝ) / 10 ^ 7 ≤ σ)
     (hk : 2 ^ 40 ≤ k)
     (hρ : ρ = 492 / 1000 + δ + 3 / 10 ^ 7 + σ)
@@ -1140,7 +1139,7 @@ private lemma wrap_failure_lhs_lt {σ δ ρ R : ℝ} {k m r s : ℕ}
 
 /-- Helper part 2 for `wrap_separation_failure_witness`: primitive height and three-place
 product upper bound `< (x^2 + z^2)^(-(σ/2)/2)`. -/
-private lemma wrap_failure_primitive_bounds {σ H₀ δ ρ R : ℝ} {k m r s : ℕ} {t a : ℤ}
+lemma wrap_failure_primitive_bounds {σ H₀ δ ρ R : ℝ} {k m r s : ℕ} {t a : ℤ}
     (hσ_lo : (1 : ℝ) / 10 ^ 7 ≤ σ)
     (hH₀ : H₀ ≤ (2 : ℝ) ^ ((49597 / 100000 : ℝ) * ((2 ^ 40 : ℕ) : ℝ)))
     (hk : 2 ^ 40 ≤ k) (hrle : r ≤ k + m)
@@ -1259,7 +1258,7 @@ theorem wrap_separation_failure_witness {σ H₀ : ℝ} {k : ℕ}
   dsimp only at hfail
   push Not at hfail
   obtain ⟨s, hsk, h3lo, h3hi, n₁, hn₁, n₁', hn₁', n₂, hn₂, n₂', hn₂',
-    hs1, hs1', hs2, hs2', hm1, hm2, hr1, hr2, hdne⟩ := hfail
+    hs1, hs1', hs2, hs2', hm1, hm2, hr, hdne⟩ := hfail
   set m : ℕ := (508 * k) / 1000
   set p : ℝ := Real.log 2 / Real.log 3
   set δ : ℝ := (s : ℝ) / (p * (k : ℝ)) - 1
@@ -1355,13 +1354,8 @@ theorem wrap_separation_failure_witness {σ H₀ : ℝ} {k : ℕ}
   have hnu1 := hnu_bound n₁ n₁' ν₁ hn₁ hn₁' hloc1_raw
   have hnu2 := hnu_bound n₂ n₂' ν₂ hn₂ hn₂' hloc2_raw
   have hmod_r : ∃ a : ℤ, d₂ - d₁ = a * (2 : ℤ) ^ r := by
-    have h1 : (n₂' : ℤ) % (2 : ℤ) ^ r = (n₁' : ℤ) % (2 : ℤ) ^ r := by exact_mod_cast hr2.symm
-    have h2 : (n₂ : ℤ) % (2 : ℤ) ^ r = (n₁ : ℤ) % (2 : ℤ) ^ r := by exact_mod_cast hr1.symm
-    have hd1 : (2 : ℤ) ^ r ∣ (n₂' : ℤ) - (n₁' : ℤ) := int_dvd_sub_of_emod_eq h1
-    have hd2 : (2 : ℤ) ^ r ∣ (n₂ : ℤ) - (n₁ : ℤ) := int_dvd_sub_of_emod_eq h2
-    have hsub : d₂ - d₁ = ((n₂' : ℤ) - (n₁' : ℤ)) - ((n₂ : ℤ) - (n₁ : ℤ)) := by dsimp [d₁, d₂]; ring
-    rw [hsub]
-    rcases dvd_sub hd1 hd2 with ⟨a, ha⟩
+    have hr' : d₂ % (2 : ℤ) ^ r = d₁ % (2 : ℤ) ^ r := hr.symm
+    rcases int_dvd_sub_of_emod_eq hr' with ⟨a, ha⟩
     exact ⟨a, by rw [ha, mul_comm]⟩
   obtain ⟨a, hmod⟩ := hmod_r
   have hsepR : 2 * R < (2 : ℝ) ^ r := by
@@ -1382,7 +1376,7 @@ theorem wrap_separation_failure_witness {σ H₀ : ℝ} {k : ℕ}
     hX_ne, hZ_ne, hXZ_ne, hH_ok, htp_lt, hX_hi, hZX_ratio⟩
 
 /-- Helper: for `z ∈ [1/1024, 1023/1024]`, `-Real.logb 2 z ≤ 10` and `-Real.logb 2 (1 - z) ≤ 10`. -/
-private lemma neg_logb2_le_ten {z : ℝ} (hz1 : (1 : ℝ) / 1024 ≤ z) (hz2 : z ≤ 1023 / 1024) :
+lemma neg_logb2_le_ten {z : ℝ} (hz1 : (1 : ℝ) / 1024 ≤ z) (hz2 : z ≤ 1023 / 1024) :
     -Real.logb 2 z ≤ 10 ∧ -Real.logb 2 (1 - z) ≤ 10 := by
   have h10 : Real.logb 2 ((1 : ℝ) / 1024) = -10 := by
     have hpow : ((1 : ℝ) / 1024) = (2 : ℝ) ^ (-10 : ℝ) := by
@@ -1395,7 +1389,7 @@ private lemma neg_logb2_le_ten {z : ℝ} (hz1 : (1 : ℝ) / 1024 ≤ z) (hz2 : z
     linarith
 
 /-- Helper: for `q ∈ [1/1024, 1023/1024]`, `(2 : ℝ) ^ (-10 : ℝ) ≤ couplingLambda q`. -/
-private lemma couplingLambda_ge_two_neg_ten {q : ℝ} (hq1 : (1 : ℝ) / 1024 ≤ q) (hq2 : q ≤ 1023 / 1024) :
+lemma couplingLambda_ge_two_neg_ten {q : ℝ} (hq1 : (1 : ℝ) / 1024 ≤ q) (hq2 : q ≤ 1023 / 1024) :
     (2 : ℝ) ^ (-10 : ℝ) ≤ couplingLambda q := by
   unfold couplingLambda
   have hprod : (1 : ℝ) / 1024 * (1 / 1024) ≤ q * (1 - q) :=
@@ -1409,7 +1403,7 @@ private lemma couplingLambda_ge_two_neg_ten {q : ℝ} (hq1 : (1 : ℝ) / 1024 �
   linarith
 
 /-- Helper: exact per-slice far-pair exponent bound `≤ 2^(F * k + 30)`. -/
-private lemma slice_far_bound {k r L m sr j : ℕ} {ρ len pref suf x xi q : ℝ}
+lemma slice_far_bound {k r L m sr j : ℕ} {ρ len pref suf x xi q : ℝ}
     {A : Finset ℕ}
     (hrL : r + L = k) (hsr_le_r : sr ≤ r) (hjL : j ≤ L)
     (hAsub_Ico : A ⊆ Finset.Ico (2 ^ k) (2 ^ (k + 1)))
@@ -1491,7 +1485,7 @@ private lemma slice_far_bound {k r L m sr j : ℕ} {ρ len pref suf x xi q : ℝ
   linarith
 
 /-- Helper: binomial switch sum bound for `slice_near_bound`. -/
-private lemma slice_near_binom_sum {k L j H : ℕ} {len suf xi w₁ w₀ : ℝ}
+lemma slice_near_binom_sum {k L j H : ℕ} {len suf xi w₁ w₀ : ℝ}
     (hLk : L ≤ k)
     (hH : H = Nat.ceil (xi * (L : ℝ)))
     (hxi0 : 0 < xi)
@@ -1825,7 +1819,12 @@ private lemma good_shell_slice_collision_branch {σ v δ ρ len pref suf d_r U N
       (hAs n₁ hn₁) (hAs n₁' hn₁') (hAs n₂ hn₂) (hAs n₂' hn₂')
     rw [← hm_eq] at hsep'
     rw [← hδ_eq, ← hr_eq] at hsep'
-    exact hsep' hm1 hm2 hr1 hr2
+    have h1 : (n₁ : ℤ) % (2 : ℤ) ^ r = (n₂ : ℤ) % (2 : ℤ) ^ r := by exact_mod_cast hr1
+    have h2 : (n₁' : ℤ) % (2 : ℤ) ^ r = (n₂' : ℤ) % (2 : ℤ) ^ r := by exact_mod_cast hr2
+    have hshift : ((n₁' : ℤ) - (n₁ : ℤ)) % (2 : ℤ) ^ r =
+        ((n₂' : ℤ) - (n₂ : ℤ)) % (2 : ℤ) ^ r := by
+      rw [Int.sub_emod, h2, h1, ← Int.sub_emod]
+    exact hsep' hm1 hm2 hshift
   set H : ℕ := Nat.ceil (xi * (L : ℝ))
   have hFar_le : (farCollisions A (fun n => T^[k] n % 2 ^ m) r L H : ℝ) ≤ (2 : ℝ) ^ (F * (k : ℝ) + 30) := by
     rw [hF_eq]

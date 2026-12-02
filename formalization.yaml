@@ -2,22 +2,25 @@
 version: "v0.4"
 
 project:
-  name: "Classical 3x+1 Collatz Infinite Stopping Times: Two-Window Upper Bound N_T(X) = O(X^0.94476)"
+  name: "Classical 3x+1 Collatz Infinite Stopping Times: Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476)"
   description: >-
-    Lean 4 + Mathlib formalization proving the two-window ineffective upper
-    bounds N_T(X) = O(X^0.94476) (via a 401-leaf decide +kernel BSP cover) and
-    N_T(X) = O(X^0.945) (via a 202-leaf BSP cover) for the count N_T(X) of
-    positive integers 1 <= n <= X with infinite stopping time under the
-    shortcut Collatz map T(n) = n/2 (n even), (3n+1)/2 (n odd). Both four-part
-    master theorems parameterize the quantitative three-place {infinity, 2, 3}
-    Subspace Theorem explicitly via ThreePlaceSubspaceHypothesis (never
-    axiomatized; instantiated outside Lean by Evertse and Ferretti 2013
-    Theorem 3.1 with R < 10^58 tight and R < 10^43 wide). Also proves
-    unconditionally the all-shell bound N_k <= 2^(0.94995558 k) for k >= 24,
-    the exact k-step shortcut affine formula, the 2-adic shell parity-word
-    bijection, and the shifted Bernoulli tree suffix coupling bound. Companion
-    working draft and exact zero-float checker archive are published at
-    https://mathdiscoveries.org/results/collatz-two-window-non-descent.
+    Proves in Lean 4 the ineffective two-window upper
+    bounds N_T(X) = O(X^0.94476) (401-leaf decide +kernel BSP cover) and
+    N_T(X) = O(X^0.945) (202-leaf BSP cover), plus the Stage-1 fixed-height
+    bound #N_k = O(2^(0.9484 k)) and N_T(X) = O(X^0.9484), for the count N_T(X)
+    of positive integers 1 <= n <= X with infinite stopping time under the
+    shortcut Collatz map T(n) = n/2 (n even), (3n+1)/2 (n odd). The three
+    conditional master theorems parameterize the quantitative three-place
+    {infinity, 2, 3} Subspace Theorem explicitly via
+    ThreePlaceSubspaceHypothesis (never axiomatized; instantiated outside Lean
+    by Evertse and Ferretti 2013 Theorem 3.1). Unconditionally formalizes the
+    all-shell bound N_k <= 2^(0.94995558 k) (k >= 24), the k-step affine
+    identity, 2-adic shell parity bijection, shifted Bernoulli tree suffix
+    coupling bound, wrap-separation failure witness, all three parts of the
+    pigeonhole and structural-obstruction proposition, and the continuous
+    saddle sharpness and five-slack trade-off curve. Companion manuscript and
+    verification archive:
+    https://mathdiscoveries.org/results/collatz-two-window-non-descent
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -32,18 +35,26 @@ sources:
   - title: "Breaking the One-Window Barrier for Classical Collatz Infinite Stopping Times"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/collatz-two-window-non-descent"
+    id: "https://doi.org/10.5281/zenodo.24758732"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/collatz-two-window-non-descent"
+    location: "https://doi.org/10.5281/zenodo.24758732"
     relationship: other
     author_endorsement: participated
     note: >-
-      Working draft (Draft 3, 17 pp.) and Lean 4 library generated and checked
-      by AI research agents built and directed by Tyler B. Hughes. Covers 7 of
-      10 main results in Lean 4 + Mathlib (143 declarations, zero sorry, zero
-      native_decide, standard axioms only), with the two master theorems
-      parameterized explicitly by ThreePlaceSubspaceHypothesis. No human
-      mathematician has yet refereed the proof.
+      Companion manuscript (version 3, 17 pp.; errata for Proposition 6(a)-(b),
+      Table 2, and Open Question #4 queued for version 4 are logged in
+      sources/claims.md and BARRIERS.md) and Lean 4 library generated and
+      checked by AI systems. Covers all 10 numbered manuscript topics (11
+      numbered mathematical results — Theorems 1, 2, 4, Propositions 5 and
+      6(a)-(b), Lemmas 10-14 — plus 8 non-vacuity checks = 19 compared
+      Challenge.lean declarations; 308 verified declarations in Verify.lean:
+      289 library CollatzTwoWindow.* declarations plus 19
+      CollatzTwoWindowChallenge.* API bridge declarations across 19 Lean source
+      files, zero sorry outside Challenge.lean, zero native_decide, standard
+      axioms only), with Theorems 1, 2, and 4 parameterized explicitly by
+      ThreePlaceSubspaceHypothesis. No human mathematician has yet refereed the
+      proof.
+      Companion page: https://mathdiscoveries.org/results/collatz-two-window-non-descent.
   - title: "A further improvement of the Quantitative Subspace Theorem"
     authors:
       - "Jan-Hendrik Evertse"
@@ -92,14 +103,32 @@ related_formalizations: []
 
 status:
   scope: >-
-    Lean 4 + Mathlib formalization (CollatzTwoWindow, 143 declarations across
-    10 files, zero sorry, zero native_decide, standard axioms only). Proves the
-    0.94476 tight-slack and 0.945 wide-slack four-part master theorems
+    Lean 4 + Mathlib formalization (CollatzTwoWindow, 308 verified declarations
+    in Verify.lean: 289 library CollatzTwoWindow.* declarations plus 19
+    CollatzTwoWindowChallenge.* API bridge declarations across 19 Lean source
+    files, zero sorry outside Challenge.lean, zero native_decide, standard
+    axioms only). Covers all 10 numbered topics of the companion manuscript
+    (11 numbered results plus 8 non-vacuity checks = 19 compared declarations):
+    the 0.94476 tight-slack and 0.945 wide-slack four-part master theorems
+    (Theorems 1-2) and the 0.9484 Stage-1 fixed-height bound (Theorem 4)
     parameterized explicitly by ThreePlaceSubspaceHypothesis, plus
     unconditional proofs of the all-shell bound N_k <= 2^(0.94995558 k)
-    (k >= 24), affine trajectory, 2-adic shell parity bijection, and shifted
-    Bernoulli suffix coupling bound. Does not formalize the quantitative p-adic
-    Subspace Theorem itself.
+    (k >= 24, Lemma 14), exact k-step affine trajectory (Lemma 10), 2-adic
+    shell parity bijection (Lemma 11), shifted Bernoulli suffix coupling bound
+    (Lemma 12), wrap-separation failure witness (Lemma 13), all 12 conjuncts of
+    Proposition 5 (onset floors, k = 300,000,000 cutoff, dyadic-subgroup prefix
+    equivalence, constrained saddle (p*, q*) and pair-count exponent
+    log_2(P_k)/k -> E, shift-1 coalescence and autocorrelation, cycle-lemma and
+    self-collision floors), and Proposition 6(a)-(b) (exact continuous saddle
+    sharpness at (0.01030, 0.00806) and (0.010300, 0.008046), plus across all
+    five slacks sigma in {10^-7, 10^-4, 10^-3, 5*10^-3, 10^-2}, the arithmetic
+    of the transcribed Evertse-Ferretti line-cap formula ef2013Cap, five
+    pure-kernel 2D BSP uniform covers with targets 0.94476, 0.9449, 0.9452,
+    0.9463, 0.9476, five matching 2D minimax ridge peak lower bounds, and the
+    labeled single-slice direct evaluation at (0.00660, 0.00400),
+    sigma = 10^-2), plus 8 non-vacuity checks. Does not formalize the
+    quantitative p-adic Subspace Theorem itself (explicitly parameterized as
+    ThreePlaceSubspaceHypothesis) or link ef2013Cap to R inside Lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -108,72 +137,167 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents built and directed by Tyler B. Hughes."
+      framework: "AI systems"
+      tool_setup: "Generated and checked by AI systems."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
+        hardware: "local machine and GCP compute"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    Generated and checked by AI research agents built and directed by Tyler B.
-    Hughes. No human mathematician has yet refereed the proof.
+    Generated and checked by AI systems. No human mathematician has yet
+    refereed the proof.
 
 fidelity:
   divergences: >-
-    None on the 8 compared statements: all 7 Lean-covered main results of
-    Draft 3 (Theorems 1-2 parameterized by ThreePlaceSubspaceHypothesis and
-    unconditional Lemmas 10-14) match the manuscript statements verbatim, and
-    the remaining 3 of 10 main results (Theorem 4, Proposition 5, Proposition 6)
-    are explicitly kept outside Lean 4.
+    The quantitative three-place {infinity, 2, 3} Subspace Theorem
+    (Schlickewei 1990/1992; Evertse-Ferretti 2013, Theorem 3.1) is not in
+    Mathlib and is passed explicitly as the atomic structure hypothesis
+    ThreePlaceSubspaceHypothesis (never axiomatized); instantiating R < 10^58
+    / R < 10^43 and linking the transcribed formula ef2013Cap to R remain
+    outside Lean. Against the canonical claim specification
+    sources/claims.md, all 19 compared Challenge.lean declarations cover all
+    10 numbered topics (11 numbered results plus 8 non-vacuity checks),
+    superseding the earlier version 3 trust boundary (which left Theorem 4 and
+    Proposition 5 written and Proposition 6 certificate-only). Relative to the
+    frozen companion manuscript version 3, prop_saddle_sharpness and
+    prop_saddle_tradeoff expose two numerical/scope errata in version 3's
+    Proposition 6(a)-(b), Table 2, and Open Question #4 queued for version 4:
+    version 3 printed a degenerate interval [0.944756372, 0.944756372] and
+    attributed the 3.63e-6 collision-branch gap to the entire scheme
+    (scheme-level sharpness at the balanced minimax ridge (0.010300, 0.008046)
+    is < 3.82e-6), and version 3 reported single-slice values below the proved
+    2D minimax ridge peak > 0.947532 at sigma = 10^-2, (0.004701, 0.006898),
+    which settles Open Question #4 negatively while certifying all five
+    uniform 2D BSP covers (< 0.94476, 0.9449, 0.9452, 0.9463, 0.9476; uniform
+    sigma = 10^-2 saving > 0.002355 > 4.03e7 x Nashida) alongside the labeled
+    single-slice direct evaluation (< 0.94667843 at (0.00660, 0.00400)).
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+    - "AI review systems"
   notes: >-
-    Checked via CollatzTwoWindow/Verify.lean (143/143 public declarations,
-    zero sorry, zero native_decide, standard axioms only). The 98-declaration
-    v1 baseline passed independent blind adversarial Lean 4 audit (0 reds); the
-    45 additive v2 declarations (TightSlackCert* and BeyondBaseline.lean) pass
-    lake build, Verify.lean, and line-by-line statement-fidelity checks and
-    await a second blind Lean audit. No human mathematician
-    has yet refereed the proof.
+    Checked via CollatzTwoWindow/Verify.lean (308/308 declarations across 19
+    Lean source files: 289 library CollatzTwoWindow.* plus 19
+    CollatzTwoWindowChallenge.* API bridge declarations, zero sorry outside
+    Challenge.lean, zero native_decide, standard 3 axioms only), Palomar
+    Comparator kernel-Expr check across all 19/19 Challenge.lean declarations
+    (PASS), Sanity.lean non-vacuity and 46-definition affirmative/negative
+    calibration suite (102 kernel-checked Sanity theorems), and independent
+    cross-family blind statement-fidelity auditing (CollatzTwoWindow/fidelity.json
+    and CollatzTwoWindow/audit.md). No human mathematician has yet refereed the
+    proof.
 
 alignment:
   namespace: "CollatzTwoWindowChallenge"
   theorems:
     - name: "collatz_two_window_tight_094476_master"
       informal: >-
-        Tight-slack 0.94476 four-part master bound (Draft 3 Theorem 1):
-        parameterized by ThreePlaceSubspaceHypothesis (1/20000000) H_0 R with
+        Tight-slack 0.94476 four-part master bound (Theorem 1): parameterized
+        by ThreePlaceSubspaceHypothesis (1/20000000) H_0 R with
         H_0 <= 2^((49597/100000) * 2^40), proves shellNeverDrops k <= 2^(0.94476 k)
         outside R bands [K_i, 3.041 K_i], N_T(X) <= 5 X^0.94476 for X >= 2^(2^41)
-        outside [2^(K_i), (2^(K_i))^3.06], a good integer in every power window
-        [X_1, X_1^(3.2^(R+1))], and eventual N_T(X) <= C X^0.94476.
+        outside [2^(K_i), (2^(K_i))^3.06], a good integer x in every window
+        [X_1, X_1^(3.2^(R+1))] with real X_1 >= 2^(2^41), and
+        N_T(X) <= C X^0.94476 for every integer X >= 1 (some C > 0).
     - name: "collatz_two_window_wide_0945_master"
       informal: >-
-        Wide-slack 0.945 four-part master bound (Draft 3 Theorem 2) under
+        Wide-slack 0.945 four-part master bound (Theorem 2) under
         ThreePlaceSubspaceHypothesis (1/20000) H_0 R via the 202-leaf BSP cover.
     - name: "all_shell_neverDrops_le"
       informal: >-
-        Unconditional all-shell bound (Draft 3 Lemma 14): shellNeverDrops k <=
+        Unconditional all-shell bound (Lemma 14): shellNeverDrops k <=
         2^(0.94995558 k) for every k >= 24.
     - name: "two_pow_mul_iterate"
       informal: >-
-        Exact k-step shortcut affine formula (Draft 3 Lemma 10):
+        Exact k-step shortcut affine formula (Lemma 10):
         2^k * T^[k] n = 3^(oddCount k n) * n + affineOffset k n.
     - name: "parityWord_bijective_shell"
       informal: >-
-        Exact 2-adic parity-word bijection (Draft 3 Lemma 11) from the dyadic
+        Exact 2-adic parity-word bijection (Lemma 11) from the dyadic
         shell [2^k, 2^(k+1)) onto Fin k -> Bool.
     - name: "suffix_shifted_bernoulli_far_bound"
       informal: >-
-        Shifted Bernoulli tree suffix far-pair bound (Draft 3 Lemma 12):
+        Shifted Bernoulli tree suffix far-pair bound (Lemma 12):
         sum of geometric-mean suffix tilted weights at Hamming distance >= H
         is at most (2 * sqrt(q * (1 - q)))^H.
     - name: "neverDrops_one"
       informal: "Non-vacuity sanity check: n = 1 has infinite stopping time."
     - name: "not_neverDrops_three"
       informal: "Non-vacuity sanity check: n = 3 has finite stopping time (T^[4] 3 = 2 < 3)."
+    - name: "collatz_stage1_fixed_height_master"
+      informal: >-
+        Stage-1 fixed-height shell bound (Theorem 4): parameterized by
+        ThreePlaceSubspaceHypothesis (1/20000) H_0 R with
+        H_0 <= 2^((49597/100000) * 2^40), there are k_0 >= 1 and C > 0 such that
+        the number of n in [2^k, 2^(k+1)) with T^[j] n >= 2^((1 - 10^-7) k) for
+        all j <= k + floor(0.515 k) is at most C 2^(0.9484 k) for every k >= k_0,
+        and N_T(X) <= C X^0.9484 for every X >= 1.
+    - name: "prop_limits"
+      informal: >-
+        Proposition 5, unconditional: (a) candidate-shift pigeonhole onset
+        floors k_0 > 200061, 400290, 92000000 and 290000000 and the
+        k = 300000000 cutoff #candidates / 2^r < 2^-56; (b) the dyadic-subgroup
+        and shared-prefix equivalence at h = floor(H k); the exact balanced-slice
+        pair exponent: with p = log_3 2, H = H_2(p) and theta = 1 - H, the saddle
+        (p*, q*) of max {H H_2(u) + 2 theta H_2(v) : H u + theta v = p} exists,
+        with p* = q*^2 / (q*^2 + (1 - q*)^2) and 0.5683675 < q* < 0.5683676; its
+        value E = H H_2(p*) + 2 theta H_2(q*) lies in (0.998695, 0.998698) and
+        exceeds 1 - theta^2; and the number P_k of ordered pairs of the balanced
+        slice A_{k, ceil(p k)} differing by an element of the dyadic subgroup
+        G_k = 2^floor(H k) Z / 2^k Z satisfies P_k <= 2 (k + 1) 2^(E k) for every
+        k, c 2^(E k) <= (k + 1)^6 P_k for every k >= k_0 (some c > 0), and
+        log_2(P_k) / k -> E; the coalescence
+        T^3(8t+4) = T^3(8t+5) = 3t+2 and the shift-1 bound
+        G_k(1) >= u (1 + u)^(k-3); (c) the cycle-lemma floor
+        C(k, ceil(p k)) / k <= #A_k, the Cauchy-Schwarz floor
+        sqrt(|S| C(A, f)) >= 2^((H/2) k - log_2(k+1) - 1) for k >= 10, and
+        0.4749775 < H/2 < 0.474978.
+    - name: "three_mem_stage1Survivors_one"
+      informal: "Non-vacuity sanity check: 3 lies in the Stage-1 survivor set at k = 1."
+    - name: "three_mem_firstWindowSurvivors_one"
+      informal: "Non-vacuity sanity check: 3 lies in the first-window survivor set A_1."
+    - name: "zero_mem_candidateShifts"
+      informal: "Non-vacuity sanity check: 0 is a candidate shift for every (k, s, m, e)."
+    - name: "twoWindowEligible_200061"
+      informal: "Non-vacuity sanity check: the slice s = 126225 at k = 200061 is two-window eligible."
+    - name: "stage1Eligible_400290"
+      informal: "Non-vacuity sanity check: the slice s = 253363 at k = 400290 is Stage-1 eligible."
+    - name: "wrap_separation_failure_witness"
+      informal: >-
+        Wrap-separation failure witness (Lemma 13, unconditional): at any shell
+        k >= 2^40 for sigma in {10^-4, 10^-7} and H_0 <= 2^((49597/100000) * 2^40),
+        either HasWrapSeparation sigma k holds or there exist nonzero non-diagonal
+        integers (X, Z) whose primitive reduction satisfies the 3-place
+        {infinity, 2, 3} Subspace inequality at delta_ST = sigma / 2 with
+        |X| <= 2^(1.50801 k) and |(Z / X) - 1| <= 2^(-0.49597 k).
+    - name: "three_mem_twoWindowSurvivors_one"
+      informal: "Non-vacuity sanity check: 3 lies in the two-window survivor set S_1."
+    - name: "prop_saddle_sharpness"
+      informal: >-
+        Proposition 6(a), continuous saddle sharpness of 0.94476 (unconditional):
+        at the critical ridge (0.01030, 0.00806) with sigma = 10^-7, there exists
+        a unique crossing xi* in (0, 2 y (1 - y)) of the Gibbs-optimal near and
+        far Cauchy-Schwarz branches enclosed in (0.944756372, 0.944756373) (within
+        3.63 * 10^-6 of 0.94476) and globally optimal over all valid collision
+        tilt tuples, with contDirect > 0.94475578; and at the balanced minimax
+        ridge (0.010300, 0.008046), every valid tilt tuple gives
+        min(U, max((N + M_2)/2, (F + M_2)/2)) > 0.94475618.
+    - name: "prop_saddle_tradeoff"
+      informal: >-
+        Proposition 6(b), quantitative sigma-trade-off curve (unconditional):
+        across sigma in {10^-7, 10^-4, 10^-3, 5*10^-3, 10^-2}, verifies the
+        arithmetic of the transcribed Evertse-Ferretti (2013, Theorem 3.1,
+        n = 2) exceptional-line cap formula ef2013Cap (< 10^58, < 10^43,
+        < 10^38, < 10^34, < 10^32 < 3*10^32) with > 10^10x drop and 4Q collapse
+        from 80,000 to 800 (without linking ef2013Cap to R inside Lean); proves
+        pure-kernel 2D uniform BSP covers across [-10^-7, 0.012] x [-10^-7, 1]
+        at targets 0.94476, 0.9449, 0.9452, 0.9463, 0.9476 (uniform
+        sigma = 10^-2 saving > 0.002355 > 4.03 * 10^7 x Nashida); proves
+        matching global 2D minimax ridge peak lower bounds (> 0.94475618,
+        0.944783, 0.945038, 0.946162, 0.947532); and proves the labeled
+        single-slice direct evaluation (< 0.94667843, single-slice difference
+        > 0.003277 > 5.6 * 10^7 x Nashida) at (0.00660, 0.00400),
+        sigma = 10^-2.

@@ -7,6 +7,7 @@ import CollatzTwoWindow
 Runs `#print axioms` on 100% of public `theorem` and `lemma` declarations across all
 modules in `CollatzTwoWindow` (`missing = []`, `extra = []`, `dups = []`). -/
 
+
 -- ShortcutCoding.lean (46 declarations)
 #print axioms CollatzTwoWindow.neverDrops_iff_not_finiteStoppingTime
 #print axioms CollatzTwoWindow.T_even
@@ -128,7 +129,8 @@ modules in `CollatzTwoWindow` (`missing = []`, `extra = []`, `dups = []`). -/
 #print axioms CollatzTwoWindow.tight_slack_005524_uniform_bound
 #print axioms CollatzTwoWindow.wide_slack_0055_uniform_bound_with_floor
 
--- BeyondBaseline.lean (32 declarations)
+-- BeyondBaseline.lean (46 declarations)
+#print axioms CollatzTwoWindow.rpow_neg_crossEntropy_nat
 #print axioms CollatzTwoWindow.binom_le_two_rpow_crossEntropy
 #print axioms CollatzTwoWindow.crossEntropy_far_algebraic_identity
 #print axioms CollatzTwoWindow.card_shell_prefix_suffix_slice
@@ -138,10 +140,23 @@ modules in `CollatzTwoWindow` (`missing = []`, `extra = []`, `dups = []`). -/
 #print axioms CollatzTwoWindow.card_farCollisions_slice_le
 #print axioms CollatzTwoWindow.card_nearCollisions_slice_le
 #print axioms CollatzTwoWindow.shellNeverDrops_le_twoWindowSurvivors
+#print axioms CollatzTwoWindow.oddCount_ge_of_rpow_le_three_pow
+#print axioms CollatzTwoWindow.oddCount_lt_of_three_pow_lt_rpow
+#print axioms CollatzTwoWindow.card_shell_filter_ge_le
 #print axioms CollatzTwoWindow.all_shell_twoWindowSurvivors_le
 #print axioms CollatzTwoWindow.all_shell_neverDrops_le
 #print axioms CollatzTwoWindow.high_product_tail_card_le
+#print axioms CollatzTwoWindow.nat_le_two_rpow_small
+#print axioms CollatzTwoWindow.int_dvd_sub_of_emod_eq
+#print axioms CollatzTwoWindow.cast_ge_two_pow_40
+#print axioms CollatzTwoWindow.wrap_failure_slope_and_norm
+#print axioms CollatzTwoWindow.wrap_failure_lhs_lt
+#print axioms CollatzTwoWindow.wrap_failure_primitive_bounds
 #print axioms CollatzTwoWindow.wrap_separation_failure_witness
+#print axioms CollatzTwoWindow.neg_logb2_le_ten
+#print axioms CollatzTwoWindow.couplingLambda_ge_two_neg_ten
+#print axioms CollatzTwoWindow.slice_far_bound
+#print axioms CollatzTwoWindow.slice_near_binom_sum
 #print axioms CollatzTwoWindow.good_shell_twoWindowSurvivors_le
 #print axioms CollatzTwoWindow.collatz_two_window_wide_0945_covering
 #print axioms CollatzTwoWindow.collatz_two_window_wide_0945_master
@@ -161,3 +176,164 @@ modules in `CollatzTwoWindow` (`missing = []`, `extra = []`, `dups = []`). -/
 #print axioms CollatzTwoWindow.schlickewei_1990_vs_1992_eq
 #print axioms CollatzTwoWindow.evertse_1996_line_counts
 #print axioms CollatzTwoWindow.evertse_ferretti_n3_vs_n2_ratio
+
+-- Stage1.lean (17 declarations)
+#print axioms CollatzTwoWindow.mem_stage1Survivors
+#print axioms CollatzTwoWindow.stage1Survivors_subset
+#print axioms CollatzTwoWindow.shellNeverDrops_le_stage1Survivors
+#print axioms CollatzTwoWindow.fh_slack
+#print axioms CollatzTwoWindow.affineOffset_le_of_fixed_height
+#print axioms CollatzTwoWindow.fh_offset_div_le
+#print axioms CollatzTwoWindow.fh_three_pow_lower
+#print axioms CollatzTwoWindow.fh_three_pow_lower_k
+#print axioms CollatzTwoWindow.ten_mul_le_seven_mul_of_three_pow_lt
+#print axioms CollatzTwoWindow.fh_high_product_tail_card_le
+#print axioms CollatzTwoWindow.crossEntropy_le_add_perturb
+#print axioms CollatzTwoWindow.wide_slack_widened_bound
+#print axioms CollatzTwoWindow.fh_wrap_separation_failure_witness
+#print axioms CollatzTwoWindow.fixedHeight_good_shell_le
+#print axioms CollatzTwoWindow.stage1_good_shell_le
+#print axioms CollatzTwoWindow.collatz_stage1_covering
+#print axioms CollatzTwoWindow.collatz_stage1_fixed_height_master
+
+-- Limits.lean (74 declarations)
+#print axioms CollatzTwoWindow.log2_three_sharp_bounds
+#print axioms CollatzTwoWindow.three_pow_eq_two_rpow
+#print axioms CollatzTwoWindow.not_canInjectShifts_of_card_lt
+#print axioms CollatzTwoWindow.candidateShifts_card_ge
+#print axioms CollatzTwoWindow.candidateShifts_card_le
+#print axioms CollatzTwoWindow.not_canInjectShifts_of_log_margin
+#print axioms CollatzTwoWindow.pigeonhole_floor_wide_200061
+#print axioms CollatzTwoWindow.pigeonhole_floor_tight_92M
+#print axioms CollatzTwoWindow.pigeonhole_floor_stage1_wide_400290
+#print axioms CollatzTwoWindow.pigeonhole_floor_stage1_orig_290M
+#print axioms CollatzTwoWindow.div_p_mul_eq
+#print axioms CollatzTwoWindow.twoWindowEligible_of
+#print axioms CollatzTwoWindow.stage1Eligible_of
+#print axioms CollatzTwoWindow.wide_onset_floor
+#print axioms CollatzTwoWindow.tight_onset_floor
+#print axioms CollatzTwoWindow.stage1_wide_onset_floor
+#print axioms CollatzTwoWindow.stage1_orig_onset_floor
+#print axioms CollatzTwoWindow.tight_candidate_ratio_cutoff_300M
+#print axioms CollatzTwoWindow.dyadic_subgroup_iff_parityWord
+#print axioms CollatzTwoWindow.shift_one_autocorrelation_rpow
+#print axioms CollatzTwoWindow.oddCount_eq_card_range
+#print axioms CollatzTwoWindow.cyclicCount_add
+#print axioms CollatzTwoWindow.cyclicCount_shift
+#print axioms CollatzTwoWindow.cyclicCount_zero_eq
+#print axioms CollatzTwoWindow.rotateSet_prefix
+#print axioms CollatzTwoWindow.rotateSet_card
+#print axioms CollatzTwoWindow.rotateSet_rotateSet
+#print axioms CollatzTwoWindow.choose_le_mul_card_goodWords
+#print axioms CollatzTwoWindow.card_goodWords_le
+#print axioms CollatzTwoWindow.binom_mode_ge
+#print axioms CollatzTwoWindow.two_rpow_crossEntropy_le_binom
+#print axioms CollatzTwoWindow.binEntropy_le_crossEntropy
+#print axioms CollatzTwoWindow.choose_div_le_card_firstWindowSurvivors
+#print axioms CollatzTwoWindow.cauchy_schwarz_floor_half_entropy
+#print axioms CollatzTwoWindow.floor_entropy_mul_le
+#print axioms CollatzTwoWindow.card_oddSet
+#print axioms CollatzTwoWindow.oddSet_subset_range
+#print axioms CollatzTwoWindow.oddSet_filter_lt
+#print axioms CollatzTwoWindow.oddSet_eq_iff_parityWord
+#print axioms CollatzTwoWindow.eq_of_oddSet_eq_shell
+#print axioms CollatzTwoWindow.oddSet_split
+#print axioms CollatzTwoWindow.card_oddSet_split
+#print axioms CollatzTwoWindow.mem_survivorSlice
+#print axioms CollatzTwoWindow.card_prefixPairs_le
+#print axioms CollatzTwoWindow.choose_le_two_rpow_crossEntropy
+#print axioms CollatzTwoWindow.choose_le_mul_card_tailWords
+#print axioms CollatzTwoWindow.union_image_filter_lt
+#print axioms CollatzTwoWindow.card_union_image_filter_lt_add
+#print axioms CollatzTwoWindow.union_mem_goodWords
+#print axioms CollatzTwoWindow.shellOf_mem_Ico
+#print axioms CollatzTwoWindow.oddSet_shellOf
+#print axioms CollatzTwoWindow.shellOf_mem_survivorSlice
+#print axioms CollatzTwoWindow.card_prefixPairs_ge
+#print axioms CollatzTwoWindow.choose_ge_two_rpow_crossEntropy
+#print axioms CollatzTwoWindow.binEntropy_le_crossEntropy_of_mem
+#print axioms CollatzTwoWindow.crossEntropy_saddle
+#print axioms CollatzTwoWindow.crossEntropy_eq_logodds
+#print axioms CollatzTwoWindow.saddle_value_eq
+#print axioms CollatzTwoWindow.crossEntropy_pair_sum
+#print axioms CollatzTwoWindow.saddle_root_exists
+#print axioms CollatzTwoWindow.saddle_p_bounds
+#print axioms CollatzTwoWindow.neg_logb2_ge_of_le_cert
+#print axioms CollatzTwoWindow.neg_logb2_le_of_ge_cert
+#print axioms CollatzTwoWindow.saddle_value_bounds
+#print axioms CollatzTwoWindow.one_sub_theta_sq_lt
+#print axioms CollatzTwoWindow.saddle_optimal
+#print axioms CollatzTwoWindow.saddle_log_bounds
+#print axioms CollatzTwoWindow.dyadicPairCount_eq
+#print axioms CollatzTwoWindow.dyadicPairCount_le_of
+#print axioms CollatzTwoWindow.dyadicPairCount_ge_of
+#print axioms CollatzTwoWindow.tendsto_logb_succ_div
+#print axioms CollatzTwoWindow.tendsto_logb_div_of_bounds
+#print axioms CollatzTwoWindow.dyadic_pair_exponent
+#print axioms CollatzTwoWindow.prop_limits
+
+-- Saddle.lean (32 declarations)
+#print axioms CollatzTwoWindow.atanh7_log_gt_of_nat
+#print axioms CollatzTwoWindow.atanh7_log_lt_of_nat
+#print axioms CollatzTwoWindow.real_log_two_13d
+#print axioms CollatzTwoWindow.real_log_three_13d
+#print axioms CollatzTwoWindow.log3_two_11d
+#print axioms CollatzTwoWindow.neg_logb2_nat_bounds_13
+#print axioms CollatzTwoWindow.neg_logb2_ge_of_nat_13
+#print axioms CollatzTwoWindow.neg_logb2_le_of_nat_13
+#print axioms CollatzTwoWindow.lagarias_entropy_10d
+#print axioms CollatzTwoWindow.scaled_binEntropy_le_crossEntropy
+#print axioms CollatzTwoWindow.crossEntropy_nat_tilt
+#print axioms CollatzTwoWindow.sliceNear_mono_xi
+#print axioms CollatzTwoWindow.sliceNear_strictMono_xi
+#print axioms CollatzTwoWindow.sliceFar_anti_xi
+#print axioms CollatzTwoWindow.sliceDirect_ge_contDirect
+#print axioms CollatzTwoWindow.sliceMenu_ge_contMenu
+#print axioms CollatzTwoWindow.sliceNear_add_menu_ge_contNearMenu
+#print axioms CollatzTwoWindow.sliceFar_add_menu_ge_contFarMenu
+#print axioms CollatzTwoWindow.cont_attained_at_natural_tilts
+#print axioms CollatzTwoWindow.sliceColl_ge_min_cont
+#print axioms CollatzTwoWindow.contNearMenu_strictMono
+#print axioms CollatzTwoWindow.contFarMenu_anti
+#print axioms CollatzTwoWindow.exists_unique_crossing_saddle
+#print axioms CollatzTwoWindow.tradeoffBSP_1e3_ok
+#print axioms CollatzTwoWindow.tradeoffBSP_5e3_ok
+#print axioms CollatzTwoWindow.tradeoffBSP_1e2_ok
+#print axioms CollatzTwoWindow.tradeoff_1e3_uniform_bound
+#print axioms CollatzTwoWindow.tradeoff_5e3_uniform_bound
+#print axioms CollatzTwoWindow.tradeoff_1e2_uniform_bound
+#print axioms CollatzTwoWindow.ef2013Cap_tradeoff_bounds
+#print axioms CollatzTwoWindow.prop_saddle_sharpness
+#print axioms CollatzTwoWindow.prop_saddle_tradeoff
+
+-- Witnesses.lean (9 declarations)
+#print axioms CollatzTwoWindow.neverDrops_one
+#print axioms CollatzTwoWindow.not_neverDrops_three
+#print axioms CollatzTwoWindow.three_mem_stage1Survivors_one
+#print axioms CollatzTwoWindow.three_mem_firstWindowSurvivors_one
+#print axioms CollatzTwoWindow.mem_twoWindowSurvivors
+#print axioms CollatzTwoWindow.three_mem_twoWindowSurvivors_one
+#print axioms CollatzTwoWindow.zero_mem_candidateShifts
+#print axioms CollatzTwoWindow.twoWindowEligible_200061
+#print axioms CollatzTwoWindow.stage1Eligible_400290
+
+-- Challenge/Solution API bridge declarations (API.lean)
+#print axioms CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master
+#print axioms CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master
+#print axioms CollatzTwoWindowChallenge.all_shell_neverDrops_le
+#print axioms CollatzTwoWindowChallenge.two_pow_mul_iterate
+#print axioms CollatzTwoWindowChallenge.parityWord_bijective_shell
+#print axioms CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound
+#print axioms CollatzTwoWindowChallenge.neverDrops_one
+#print axioms CollatzTwoWindowChallenge.not_neverDrops_three
+#print axioms CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master
+#print axioms CollatzTwoWindowChallenge.prop_limits
+#print axioms CollatzTwoWindowChallenge.three_mem_stage1Survivors_one
+#print axioms CollatzTwoWindowChallenge.three_mem_firstWindowSurvivors_one
+#print axioms CollatzTwoWindowChallenge.zero_mem_candidateShifts
+#print axioms CollatzTwoWindowChallenge.twoWindowEligible_200061
+#print axioms CollatzTwoWindowChallenge.stage1Eligible_400290
+#print axioms CollatzTwoWindowChallenge.wrap_separation_failure_witness
+#print axioms CollatzTwoWindowChallenge.three_mem_twoWindowSurvivors_one
+#print axioms CollatzTwoWindowChallenge.prop_saddle_sharpness
+#print axioms CollatzTwoWindowChallenge.prop_saddle_tradeoff

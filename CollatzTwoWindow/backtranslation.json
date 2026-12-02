@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "0d255647363d558b1d4021ce9744e9e6e9e63b07829f736ec5492f91a56b2223",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "CollatzTwoWindowChallenge.CanInjectShifts",
+      "english": "CanInjectShifts (k s m r : ℕ) (e : ℝ) : Prop := Set.InjOn (fun d : ℤ => d % 2^r) (candidateShifts k s m e): reduction modulo 2^r (Int Euclidean modulo, result in [0, 2^r)) is injective on the candidate shift set, i.e. no two distinct candidate shifts are congruent mod 2^r."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "english": "HasWrapSeparation (σ : ℝ) (k : ℕ) : Prop. Let m := (508·k)/1000 (Nat floor) and p := log 2/log 3. For every s ≤ k with 2^((1−10^−7)k) ≤ 3^s and 3^s < 2^(1.012k) (i.e. TwoWindowEligible k s together with s ≤ k), let δ := s/(p·k) − 1 (real; equals −1 at k = 0 via division by 0) and r := ⌈(0.492 + δ + 3·10^−7 + σ)·k⌉₊. Then for all n₁, n₁', n₂, n₂' ∈ twoWindowSurvivors k that each have oddCount k = s, if T^[k] n₁ ≡ T^[k] n₁' (mod 2^m) and T^[k] n₂ ≡ T^[k] n₂' (mod 2^m) (Nat modulo) and the integer differences satisfy (n₁' − n₁) ≡ (n₂' − n₂) (mod 2^r) (Int Euclidean modulo, casts ℕ → ℤ), then n₁' − n₁ = n₂' − n₂ exactly in ℤ. In words: among same-odd-count two-window survivors, differences of pairs that collide mod 2^m after k steps are determined by their residue mod 2^r."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.N_T",
+      "english": "N_T (X : ℕ) : ℕ = number of n in the closed interval Finset.Icc 1 X (so 1 ≤ n ≤ X) with NeverDrops n. The starting value 0 is excluded; n = 1 is always counted when X ≥ 1, so N_T X ≥ 1 for X ≥ 1 and N_T 0 = 0."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.NeverDrops",
+      "english": "NeverDrops (n : ℕ) : Prop := ∀ j : ℕ, 1 ≤ j → n ≤ T^[j] n. Weak inequality: n never falls strictly below its starting value at any positive iterate. Edge cases: NeverDrops 0 holds (T 0 = 0), and NeverDrops 1 holds because the orbit of 1 is 2, 1, 2, 1, ... and 1 ≤ 1 is allowed by ≤."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.Stage1Eligible",
+      "english": "Stage1Eligible (k s : ℕ) : Prop := 2^((1 − 1/10^7)·k) ≤ 3^s ∧ 3^s ≤ 2^((1 + 32/10^4)·k), with k cast ℕ → ℝ, real rpow base 2 and natural power 3^s in ℝ. Both inequalities are weak (≤). Equivalently s·log₂3 lies in [(1 − 10^−7)k, 1.0032k]. No s ≤ k requirement."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.T",
+      "english": "T : ℕ → ℕ, the shortcut Collatz map on naturals: T n = n / 2 (Nat floor division) if n % 2 = 0, else (3n + 1) / 2 (Nat floor division, exact because 3n+1 is even when n is odd). Edge: T 0 = 0, so 0 is a fixed point; T 1 = 2, T 2 = 1. T^[j] denotes the j-fold iterate (T^[0] = id)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis",
+      "english": "structure ThreePlaceSubspaceHypothesis (δ H₀ : ℝ) (R : ℕ) : Type, a data-carrying structure (not a Prop and not proved anywhere in the packet) that the master theorems take as a HYPOTHESIS PARAMETER (hsub). Constructor mk with two fields: (1) slopes : Fin R → ℚ, a list of R rational slopes; (2) covers : ∀ x z : ℤ, Int.gcd x z = 1 → x ≠ 0 → z ≠ 0 → x ≠ z → H₀ ≤ max |(x:ℝ)| |(z:ℝ)| → threePlaceProduct x z < ((x:ℝ)^2 + (z:ℝ)^2)^(−δ/2) → ∃ i : Fin R, (z : ℚ)/(x : ℚ) = slopes i. In words: every coprime pair of nonzero distinct integers of height max(|x|,|z|) at least H₀ whose three-place product |x−z|·|z|·|xz|₂·|xz|₃ is strictly below (x²+z²)^(−δ/2) (real rpow) has its ratio z/x among the R given slopes. The packet supplies no inhabitant and no proof that any inhabitant exists for given (δ, H₀, R); theorems taking hsub are conditional on it. The strict inequality and weak H₀ ≤ max are as stated; δ and H₀ are arbitrary reals; R = 0 would assert there are no such pairs at all."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.TwoWindowEligible",
+      "english": "TwoWindowEligible (k s : ℕ) : Prop := 2^((1 − 1/10^7)·k) ≤ 3^s ∧ 3^s < 2^((1012/1000)·k), k cast ℕ → ℝ; lower inequality weak (≤), upper inequality strict (<). I.e. s·log₂3 ∈ [(1 − 10^−7)k, 1.012k)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.affineOffset",
+      "english": "affineOffset (k : ℕ) (x : ℕ) : ℕ, structural recursion on k: affineOffset 0 x = 0; affineOffset (k+1) x = 3 · affineOffset k x + 2^k if T^[k] x is odd (T^[k] x % 2 = 1), otherwise affineOffset k x. It is the natural-number additive offset of the affine form of T^[k] (see two_pow_mul_iterate)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.balancedSlice",
+      "english": "balancedSlice (k : ℕ) : Finset ℕ = {n ∈ firstWindowSurvivors k | oddCount k n = ⌈(log 2 / log 3)·k⌉₊} (Nat.ceil of a real; Real.log natural log). These are first-window survivors whose total odd count over k steps is exactly the minimum ⌈k·log₃2⌉. For k = 0 it is {1}."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.binEntropy",
+      "english": "binEntropy (p : ℝ) : ℝ = crossEntropy 1 p p = −p·logb 2 p − (1 − p)·logb 2 (1 − p), the binary entropy in bits. binEntropy 0 = binEntropy 1 = 0 (since Real.logb 2 0 = 0); for p ∉ [0,1] it is a junk value computed with log|·|. At p = log 2 / log 3 ≈ 0.630930 it is ≈ 0.9499555."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.candidateShifts",
+      "english": "candidateShifts (k s m : ℕ) (e : ℝ) : Finset ℤ = {d ∈ Finset.Ioo (−2^k) (2^k) | ∃ ν : ℤ, |(ν:ℝ)| ≤ shiftCenterBound s m ∧ |(d:ℝ) − (ν:ℝ)·shiftSpacing k s m| ≤ shiftRadius k e}: integers d strictly between −2^k and 2^k that lie within real distance k·2^(e k) of some integer multiple ν·2^(k+m)/3^s with |ν| ≤ (3/4)·3^s/2^m. Casts ℤ → ℝ. Always contains 0 (take ν = 0)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.collisionCount",
+      "english": "collisionCount {α β} [DecidableEq β] (A : Finset α) (f : α → β) : ℕ = number of ordered pairs (a, b) ∈ A ×ˢ A with f a = f b. It includes the |A| diagonal pairs (a, a), so collisionCount A f ≥ |A|."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.contDirect",
+      "english": "contDirect (σ δ d_r p : ℝ) : ℝ = sliceRho·binEntropy(slicePref/sliceRho) + sliceLen·binEntropy(sliceSuf/sliceLen) (real division; division by 0 gives 0, binEntropy 0 = 0). The entropy-optimised value of sliceDirect."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.contFarMenu",
+      "english": "contFarMenu (σ δ d_r p xi : ℝ) : ℝ, with y := sliceSuf/sliceLen: ( 2·sliceRho·binEntropy(slicePref/sliceRho) + xi·sliceLen + (1 − xi)·sliceLen·binEntropy((y − xi/2)/(1 − xi)) + contMenu δ p ) / 2. At xi = 1 the inner real division by 0 gives binEntropy 0 = 0 (junk but harmless since multiplied by 0)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.contMenu",
+      "english": "contMenu (δ p : ℝ) : ℝ = (508/1000) · binEntropy (p·(508/1000 − δ − (1/10^7)·(1508/1000)) / (508/1000)): the entropy-optimised value of sliceMenu (its infimum over z₂ when the count is in range)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.contNearMenu",
+      "english": "contNearMenu (σ δ d_r p xi : ℝ) : ℝ, with y := sliceSuf/sliceLen: ( contDirect + sliceSuf·binEntropy(xi/(2y)) + (sliceLen − sliceSuf)·binEntropy(xi/(2(1 − y))) + max 0 (sliceRho + d_r − 0.508) + 10^−7 + contMenu δ p ) / 2. Entropy-optimised average of the near branch and the menu term."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.couplingLambda",
+      "english": "couplingLambda (p : ℝ) : ℝ = 2 · √(p · (1 − p)), using Real.sqrt (which returns 0 on negative inputs, so for p outside [0,1] the value is 0). For p ∈ (0,1) it lies in (0,1], equal to 1 at p = 1/2 (the Bhattacharyya coefficient of Bernoulli(p) against Bernoulli(1−p) per position)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.crossEntropy",
+      "english": "crossEntropy (a j z : ℝ) : ℝ = j · (−logb 2 z) + (a − j) · (−logb 2 (1 − z)), base-2 cross-entropy in bits of a length-a word with j ones against a Bernoulli(z) model. Real.logb 2 uses Real.log, which returns 0 at 0 and log|x| for negative x, so for z ∉ (0,1) the value is junk (e.g. z = 0 gives (a − j)·(−logb 2 1) = 0 for the first term). No constraint 0 ≤ j ≤ a is imposed; if j > a or j < 0 the function is unbounded below in z ∈ (0,1)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "english": "dyadicPairCount (k : ℕ) : ℕ = number of ordered pairs (q₁, q₂) ∈ balancedSlice k ×ˢ balancedSlice k such that, in ZMod (2^k), the difference (q₁ : ZMod 2^k) − (q₂ : ZMod 2^k) lies in AddSubgroup.zmultiples of the image of 2^⌊binEntropy(log 2/log 3)·k⌋₊ (Nat.floor of a real). Since ⌊H k⌋ ≤ k (H ≈ 0.94996), this is the condition q₁ ≡ q₂ (mod 2^⌊Hk⌋). Edge: if the floor equalled k the generator would be 0 in ZMod 2^k and the condition would collapse to q₁ ≡ q₂ mod 2^k; for k = 0, ZMod 1 is trivial and the count is 1 (the pair (1,1))."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.ef2013Cap",
+      "english": "ef2013Cap (Q : ℕ) : ℝ = 4 · C(32Q + 10, 2) · 10^9 · 2^18 · (2Q)^3 · log(18Q) · log(2Q·log 9), with the binomial coefficient computed in ℕ and cast to ℝ, Q cast ℕ → ℝ, and Real.log the natural logarithm (log 0 = 0, so ef2013Cap 0 = 0). It is an explicit real-valued function of Q; the packet itself attaches no meaning beyond this formula."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.firstWindowSurvivors",
+      "english": "firstWindowSurvivors (k : ℕ) : Finset ℕ = {n ∈ [2^k, 2^(k+1)) (Finset.Ico) | ∀ i ≤ k, 2^i ≤ 3^(oddCount i n)}, with the inequality evaluated in ℕ (no casts). It is the shell elements whose parity prefixes of every length i ≤ k have at least i·log₃2 odd steps (the multiplicative factor 3^oddCount/2^i never drops below 1). For k = 0: {1}."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.hammingDist",
+      "english": "hammingDist (k : ℕ) (a b : ℕ) : ℕ, structural recursion on k: hammingDist 0 a b = 0; hammingDist (k+1) a b = hammingDist k a b + (1 if stepParity (T^[k] a) ≠ stepParity (T^[k] b) else 0). It counts the indices i < k at which the parity words of a and b differ."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.oddCount",
+      "english": "oddCount (k : ℕ) (x : ℕ) : ℕ, defined by structural recursion on k: oddCount 0 x = 0 and oddCount (k+1) x = oddCount k x + (1 if T^[k] x % 2 = 1 else 0). It is the number of odd values among x, T x, ..., T^[k-1] x; always 0 ≤ oddCount k x ≤ k."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.padicAbs",
+      "english": "padicAbs (p : ℕ) (x : ℤ) : ℝ = 0 if x = 0, else ((p : ℝ)^(padicValNat p |x|))⁻¹, i.e. the p-adic absolute value p^(−v_p(x)) computed through padicValNat on x.natAbs (cast ℕ → ℝ). Returns 0 at x = 0 (Real inverse of 0 is never reached). For p = 0 or 1, padicValNat is 0 and the value is 1 for x ≠ 0; the packet uses only p = 2 and p = 3."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.parityWord",
+      "english": "parityWord (k : ℕ) (n : ℕ) : Fin k → Bool, the length-k parity word of n: index i ↦ stepParity (T^[i] n), i.e. the odd/even pattern of n, T n, ..., T^[k-1] n. For k = 0 it is the empty function Fin 0 → Bool."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.shellNeverDrops",
+      "english": "shellNeverDrops (k : ℕ) : ℕ = number of n in the half-open dyadic shell Finset.Ico (2^k) (2^(k+1)) (2^k ≤ n < 2^(k+1)) with NeverDrops n. For k = 0 the shell is {1}, so shellNeverDrops 0 = 1."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.shiftCenterBound",
+      "english": "shiftCenterBound (s m : ℕ) : ℝ = (3/4) · 3^s / 2^m (real division, natural powers in ℝ)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.shiftRadius",
+      "english": "shiftRadius (k : ℕ) (e : ℝ) : ℝ = (k:ℝ) · 2^(e·k) (real rpow; cast ℕ → ℝ). Equals 0 at k = 0."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.shiftSpacing",
+      "english": "shiftSpacing (k s m : ℕ) : ℝ = 2^(k+m) / 3^s (real division, natural powers in ℝ)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceDirect",
+      "english": "sliceDirect (σ δ d_r p x y : ℝ) : ℝ = crossEntropy (sliceRho σ δ) (slicePref σ δ d_r p) x + crossEntropy (sliceLen σ δ) (sliceSuf σ δ d_r p) y: a two-block cross-entropy with free model parameters x and y. When the counts lie in range its infimum over x, y ∈ (0,1) is contDirect (attained at x = pref/rho, y = suf/len); out of range (e.g. slicePref > sliceRho) it is unbounded below."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceFar",
+      "english": "sliceFar (σ δ d_r p x xi q : ℝ) : ℝ = 2·crossEntropy (sliceRho) (slicePref) x + xi·sliceLen + crossEntropy (sliceLen − xi·sliceLen) (sliceSuf − xi·sliceLen/2) q, i.e. total length sliceLen·(1 − xi) and count sliceSuf − xi·sliceLen/2. Note the factor 2 on the prefix block and the linear term xi·sliceLen. No constraints on xi or q are built in; for xi ∉ [0,1] the last cross-entropy has out-of-range counts and is unbounded below in q."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceLen",
+      "english": "sliceLen (σ δ : ℝ) : ℝ = 1 − sliceRho σ δ = 0.508 − δ − 3·10^−7 − σ."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceMenu",
+      "english": "sliceMenu (δ p z₂ : ℝ) : ℝ = crossEntropy (508/1000) (p·(508/1000 − δ − (1/10^7)·(1508/1000))) z₂: a single-block cross-entropy of length 0.508 with count p·(0.508 − δ − 1.508·10^−7) against parameter z₂. Independent of σ and d_r."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceNear",
+      "english": "sliceNear (σ δ d_r p x y xi w₁ w₀ : ℝ) : ℝ = sliceDirect σ δ d_r p x y + crossEntropy (sliceSuf) (xi·sliceLen/2) w₁ + crossEntropy (sliceLen − sliceSuf) (xi·sliceLen/2) w₀ + max 0 (sliceRho + d_r − 508/1000) + 1/10^7 (all slice functions evaluated at σ δ d_r p). No constraints on xi, w₁, w₀ are built in."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.slicePref",
+      "english": "slicePref (σ δ d_r p : ℝ) : ℝ = p · (sliceRho σ δ + d_r)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceRho",
+      "english": "sliceRho (σ δ : ℝ) : ℝ = 492/1000 + δ + 3/10^7 + σ (a real affine expression; no constraints on σ, δ)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.sliceSuf",
+      "english": "sliceSuf (σ δ d_r p : ℝ) : ℝ = p·(1 + δ) − slicePref σ δ d_r p = p·(1 + δ − sliceRho σ δ − d_r)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.stage1Survivors",
+      "english": "stage1Survivors (k : ℕ) : Finset ℕ = {n ∈ [2^k, 2^(k+1)) | ∀ j ≤ k + (515·k)/1000, 2^((1 − 1/10^7)·k) ≤ (T^[j] n : ℝ)} with (515·k)/1000 Nat floor division (⌊0.515k⌋). Note the threshold 2^((1−10^−7)k) depends on k only, not on j: the orbit values themselves (not a parity-count ratio) must stay at least 2^((1−10^−7)k) for all j ≤ k + ⌊0.515k⌋."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.stepParity",
+      "english": "stepParity : ℕ → Bool, stepParity n = decide (n % 2 = 1): true exactly when n is odd (Nat modulo)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.suffixHammingDist",
+      "english": "suffixHammingDist (r L a b : ℕ) : ℕ = hammingDist L (T^[r] a) (T^[r] b): the Hamming distance between the length-L parity words of a and b taken after first applying T r times (parity positions r, ..., r+L-1 of the original orbits)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.suffixTiltedMass",
+      "english": "suffixTiltedMass (p : ℝ) (r L n : ℕ) : ℝ = tiltedMass p L (T^[r] n): the Bernoulli(p) weight of the length-L parity word starting at the r-th iterate of n."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.threePlaceProduct",
+      "english": "threePlaceProduct (X Z : ℤ) : ℝ = |X − Z| · |Z| · padicAbs 2 (X·Z) · padicAbs 3 (X·Z), with Int.cast ℤ → ℝ for the archimedean factors. It is asymmetric in X and Z (no archimedean |X| factor). It equals 0 when X = Z, Z = 0, or X = 0 (because padicAbs of 0 is 0)."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.tiltedMass",
+      "english": "tiltedMass (p : ℝ) (k n : ℕ) : ℝ = p^(oddCount k n) · (1 − p)^(k − oddCount k n), with natural-number exponents (Monoid power, no rpow). The exponent k − oddCount k n is Nat truncating subtraction, but it is never truncated because oddCount k n ≤ k. No restriction on p is built in (p ∈ ℝ arbitrary). It is the Bernoulli(p) probability weight of n's length-k parity word."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "english": "twoWindowSplitR (σ : ℝ) (k s : ℕ) : ℕ = ⌈(492/1000 + (s/((log 2/log 3)·k) − 1) + 3/10^7 + σ)·k⌉₊ (Nat.ceil; casts ℕ → ℝ). With δ := s/(k·log₃2) − 1 this is ⌈(0.492 + δ + 3·10^−7 + σ)k⌉₊ = ⌈sliceRho σ δ · k⌉₊. Edge: at k = 0 the real division s/0 is 0 and the whole value is ⌈0⌉₊ = 0; Nat.ceil sends negative reals to 0."
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.twoWindowSurvivors",
+      "english": "twoWindowSurvivors (k : ℕ) : Finset ℕ = {n ∈ [2^k, 2^(k+1)) | ∀ i ≤ k + (508·k)/1000, 2^((1 − 1/10^7)·i) ≤ 3^(oddCount i n)} where (508·k)/1000 is Nat floor division (⌊0.508k⌋), i is cast ℕ → ℝ, 2^(·) is real rpow and 3^(oddCount i n) is a natural power in ℝ. The prefix condition is slackened by the factor (1 − 10^−7) and extended past k into a second window of length ⌊0.508k⌋. For k = 1 the extra window is empty (⌊0.508⌋ = 0)."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.all_shell_neverDrops_le",
+      "english": "For every natural k ≥ 24, (shellNeverDrops k : ℝ) ≤ 2^((94995558/10^8)·k), i.e. the number of never-dropping n in [2^k, 2^(k+1)) is at most 2^(0.94995558k). Unconditional (no hypothesis structure). The exponent 0.94995558 is just above binEntropy(log 2/log 3) ≈ 0.94995553."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+      "english": "For all real H₀ and natural R with H₀ ≤ 2^((49597/100000)·2^40) (real rpow; only an upper bound on H₀, no lower bound; since a smaller H₀ makes the hypothesis structure stronger, the theorem's weakest-hypothesis instance is H₀ = 2^(0.49597·2^40)), and for every hypothesis structure hsub : ThreePlaceSubspaceHypothesis (1/20000) H₀ R (δ = 1/20000, so the covered pairs satisfy threePlaceProduct x z < (x²+z²)^(−1/40000)), both: (a) there exist k₀ ≥ 1 and a real C > 0 such that for every k ≥ k₀, |stage1Survivors k| ≤ C·2^((9484/10000)·k); and (b) there exists a real C > 0 such that for every natural X ≥ 1, N_T X ≤ C·X^(9484/10000) (real rpow). Both constants k₀ and C are existential (not explicit) and may depend on hsub. The whole theorem is conditional on the hypothesis structure being inhabited; the packet does not supply an inhabitant."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+      "english": "Identical shape to collatz_two_window_wide_0945_master but with hypothesis structure hsub : ThreePlaceSubspaceHypothesis (1/20000000) H₀ R (δ = 1/20000000 = 5·10^−8, a much weaker gap requirement (x²+z²)^(−2.5·10^−8)) and exponent 94476/10^5 = 0.94476. For all real H₀ and natural R with H₀ ≤ 2^((49597/100000)·2^40) (real rpow; only an upper bound on H₀, no lower bound; since a smaller H₀ makes the hypothesis structure stronger, the theorem's weakest-hypothesis instance is H₀ = 2^(0.49597·2^40)), and every such hsub, there exists leftEnds : Fin R → ℕ with: (1) all leftEnds i ≥ 2^40; (2) for every natural k ≥ 2^40 outside every window [leftEnds i, 3.041·leftEnds i], shellNeverDrops k ≤ 2^(0.94476·k); (3) for every natural X ≥ 2^(2·2^40) outside every window [2^(leftEnds i), (2^(leftEnds i))^3.06], N_T X ≤ 5·X^0.94476; (4) for every real X₁ ≥ 2^(2·2^40) there is a natural x with X₁ ≤ x ≤ X₁^(3.2^(R+1)) and N_T x ≤ 5·x^0.94476; (5) there is a real C > 0 with N_T X ≤ C·X^0.94476 for all natural X ≥ 1 (non-explicit C). All inequalities on counts are weak (≤); window membership uses weak bounds on both ends. Conditional on hsub being inhabited; the packet provides no inhabitant."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+      "english": "For all real H₀ and natural R with H₀ ≤ 2^((49597/100000)·2^40) (real rpow; only an upper bound on H₀, no lower bound; since a smaller H₀ makes the hypothesis structure stronger, the theorem's weakest-hypothesis instance is H₀ = 2^(0.49597·2^40)), and every hsub : ThreePlaceSubspaceHypothesis (1/20000) H₀ R (δ = 1/20000): there exists leftEnds : Fin R → ℕ such that (1) every leftEnds i ≥ 2^40; (2) for every natural k ≥ 2^40 that lies in NO exceptional window [leftEnds i, 3.041·leftEnds i] (i.e. for all i, ¬(leftEnds i ≤ k ∧ (k:ℝ) ≤ (3041/1000)·leftEnds i)), shellNeverDrops k ≤ 2^((945/1000)·k); (3) for every natural X ≥ 2^(2·2^40) that lies in no exceptional window [2^(leftEnds i), (2^(leftEnds i))^(306/100)] (real rpow, both ends inclusive), N_T X ≤ 5·X^(945/1000); (4) for every real X₁ ≥ 2^(2·2^40) there is a natural x with X₁ ≤ x ≤ X₁^((32/10)^(R+1)) and N_T x ≤ 5·x^(945/1000) (a good scale in every range [X₁, X₁^(3.2^(R+1))]); and (5) there is a real C > 0 with N_T X ≤ C·X^(945/1000) for every natural X ≥ 1 (non-explicit constant, which can absorb the finitely many bounded exceptional windows). The number R of exceptional windows equals the number of slopes in hsub; the window positions leftEnds are existential (not explicit). Conditional on hsub being inhabited."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.neverDrops_one",
+      "english": "NeverDrops 1: for every j ≥ 1, 1 ≤ T^[j] 1. True because the orbit of 1 under T alternates 2, 1, 2, 1, ... and the defining inequality is weak (≤). This is a non-vacuity witness showing NeverDrops is satisfiable by a positive integer; it is the trivial cycle, not a nontrivial never-dropping orbit."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.not_neverDrops_three",
+      "english": "¬ NeverDrops 3: some positive iterate of 3 is strictly below 3 (orbit 3 → 5 → 8 → 4 → 2, so T^[4] 3 = 2 < 3). A non-triviality witness showing NeverDrops is not identically true."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.parityWord_bijective_shell",
+      "english": "For every k ∈ ℕ, the map Fin (2^k) → (Fin k → Bool), r ↦ parityWord k (2^k + r), is a bijection. I.e. as n ranges over the dyadic shell [2^k, 2^(k+1)), the length-k parity words of n under T take every one of the 2^k Boolean words exactly once."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_limits",
+      "english": "A conjunction of 12 statements. (1) For every k₀: if for all k ≥ k₀ and all s with TwoWindowEligible k s, CanInjectShifts k s ⌊0.508k⌋ (twoWindowSplitR (1/10^4) k s) (1/10^7) holds, then 200061 < k₀. (2) For every k₀: if for all k ≥ k₀ and all s with Stage1Eligible k s, CanInjectShifts k s ⌊0.515k⌋ ⌈0.4882501·k⌉₊ (1/10^7) holds, then 400290 < k₀. (3) Same as (1) with σ = 1/10^7 in twoWindowSplitR: then 92000000 < k₀. (4) Same as (2) with r = ⌈0.4882002·k⌉₊: then 290000000 < k₀. [(1)–(4) only say that no uniform injectivity threshold k₀ at or below the stated number exists, i.e. injectivity fails at some k ≥ k₀ for every such k₀; they do not assert that any threshold works.] (5) For every s ∈ ℕ with 2^((1−10^−7)·300000000) ≤ 3^s (only a lower bound on s; no upper bound and no s ≤ k), |candidateShifts 300000000 s 152400000 (1/10^7)| / 2^(twoWindowSplitR (1/10^7) 300000000 s) < 2^(−56) (real division, strict). (6) For all naturals k, a, b, with f := ⌊binEntropy(log 2/log 3)·k⌋₊: f ≤ k, and ((a : ZMod 2^k) − (b : ZMod 2^k) ∈ zmultiples (2^f : ZMod 2^k)) ↔ parityWord f a = parityWord f b; i.e. a ≡ b mod 2^f iff a and b have the same length-f parity word (a, b arbitrary naturals, not restricted to a shell). (7) With p := log 2/log 3, H := binEntropy p ≈ 0.94996, θ := 1 − H: there exist reals p_s, q_s ∈ (0,1) with p_s = q_s²/(q_s² + (1−q_s)²) and H·p_s + θ·q_s = p such that, writing V := H·binEntropy p_s + 2θ·binEntropy q_s: 1 − θ² < V; V is the maximum of H·binEntropy u + 2θ·binEntropy v over all u, v ∈ [0,1] (closed) with H·u + θ·v = p; 0.5683675 < q_s < 0.5683676; 0.998695 < V < 0.998698; for every k ∈ ℕ (including k = 0), dyadicPairCount k ≤ 2(k+1)·2^(V·k); there exist k₀ and c > 0 with c·2^(V·k) ≤ (k+1)^6 · dyadicPairCount k for all k ≥ k₀; and log₂(dyadicPairCount k)/k → V as k → ∞ (Real.logb, which is 0 at 0; division by k = 0 gives 0, irrelevant to the limit). (8) For every t ∈ ℕ: T^[3](8t+4) = 3t+2 and T^[3](8t+5) = 3t+2 (a merging of two orbits after three steps). (9) Shift-1 autocorrelation: for every natural k ≥ 3 and every real u > 0 (strict), u·(1+u)^(k−3) ≤ Σ_{n=0}^{2^k − 1} u^((oddCount k n + oddCount k (n+1))/2), where the exponent is the natural sum cast to ℝ then divided by 2 (real rpow), the sum includes n = 0, and k − 3 is Nat subtraction (not truncated since k ≥ 3). (10) For every k ≥ 1: C(k, ⌈k·log 2/log 3⌉₊)/k ≤ |firstWindowSurvivors k| (real division). (11) For every k ≥ 10, every type β with decidable equality, every A : Finset ℕ containing firstWindowSurvivors k, every S : Finset β with |S| ≥ 1, and every f : ℕ → β: 2^((H/2)·k − log₂(k+1) − 1) ≤ √(|S| · collisionCount A f). Note S and f are UNCOUPLED (f need not map A into S), so since collisionCount A f ≥ |A| ≥ |firstWindowSurvivors k| and |S| ≥ 1, the statement is equivalent in strength to the cardinality lower bound |firstWindowSurvivors k| ≥ 2^(Hk − 2log₂(k+1) − 2); it does not express a Cauchy–Schwarz bound tied to the image size of f. (12) 0.4749775 < binEntropy(log 2/log 3)/2 < 0.474978."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "english": "Let p := log 2/log 3 and σ := 1/10^7. Two conjuncts. (A) At δ := 103/10000 = 0.0103 and d_r := 806/100000 = 0.00806, with y := sliceSuf/sliceLen (≈ 0.63377): there is a real ξ_s with 0 < ξ_s < 2y(1−y) (≈ 0.4642) such that contNearMenu σ δ d_r p ξ_s = contFarMenu σ δ d_r p ξ_s, and ξ_s is the UNIQUE such crossing in the open interval (0, 2y(1−y)); moreover 0.944756372 < contNearMenu(ξ_s) < 0.944756373; 0.94476 − contNearMenu(ξ_s) < 3.63·10^−6; 0.94475578 < contDirect σ δ d_r p; and for all reals x, y, ξ, w₁, w₀, q, z₂ with x, y, w₁, w₀, q, z₂ ∈ (0,1) (open), w₁ + w₀ ≤ 1, and ξ UNRESTRICTED in ℝ: contNearMenu(ξ_s) ≤ max((sliceNear σ δ d_r p x y ξ w₁ w₀ + sliceMenu δ p z₂)/2, (sliceFar σ δ d_r p x ξ q + sliceMenu δ p z₂)/2) (weak ≤; no min with sliceDirect in this clause). (B) At δ = 10300/10^6 = 0.0103 but a DIFFERENT d_r = 8046/10^6 = 0.008046: for all x, y, ξ, w₁, w₀, q, z₂ with the same constraints (ξ ∈ ℝ unrestricted, z₂ ∈ (0,1)): 0.94475618 < min(sliceDirect σ 0.0103 0.008046 p x y, max((sliceNear … + sliceMenu …)/2, (sliceFar … + sliceMenu …)/2)) (strict). The two conjuncts use different d_r values (0.00806 vs 0.008046)."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "english": "Let p := log 2/log 3. Five conjunct blocks. (A) Numeric facts about ef2013Cap: ef2013Cap 20000000 < 10^58; ef2013Cap 20000 < 10^43; ef2013Cap 2000 < 10^38; ef2013Cap 400 < 10^34; ef2013Cap 200 < 10^32; ef2013Cap 200 < 3·10^32 (redundant given the previous); 10^10 < ef2013Cap 20000 / ef2013Cap 200; and the trivial arithmetic identities 4·20000 = 80000 and 4·200 = 800. (B) For every δ with −10^−7 ≤ δ ≤ 0.012 and every d_r with −10^−7 ≤ d_r ≤ 1, and for each of five σ values, there EXIST x, y, xi, w₁, w₀, q ∈ (0,1) with w₁ + w₀ ≤ 1 and z₂ with 1/2 ≤ z₂ < 1 such that min(sliceDirect σ δ d_r p x y, max((sliceNear σ δ d_r p x y xi w₁ w₀ + sliceMenu δ p z₂)/2, (sliceFar σ δ d_r p x xi q + sliceMenu δ p z₂)/2)) is strictly below: 0.94476 for σ = 10^−7; 0.9449 for σ = 10^−4; 0.9452 for σ = 10^−3; 0.9463 for σ = 5·10^−3; 0.9476 for σ = 10^−2. (Existential tilt xi ∈ (0,1) and z₂ ∈ [1/2,1). Because min is used, the existential is met as soon as sliceDirect alone is below the threshold; and for d_r large enough that slicePref > sliceRho (roughly d_r > 0.29) the cross-entropy is unbounded below in x, so those parts of the box are satisfied by out-of-range junk values.) (C) 0.002355 < binEntropy p − 0.9476 and 40300000·(584/10^13) < binEntropy p − 0.9476. (D) For all x, y, xi, w₁, w₀, q, z₂ with x, y, w₁, w₀, q, z₂ ∈ (0,1), w₁ + w₀ ≤ 1, xi ∈ ℝ unrestricted: strict lower bounds min(sliceDirect, max(near-avg, far-avg)) > c at five specific parameter points (σ, δ, d_r, c): (10^−7, 0.0103, 0.008046, 0.94475618), (10^−4, 0.010219, 0.008483, 0.944783), (10^−3, 0.009711, 0.008377, 0.945038), (5·10^−3, 0.007491, 0.007466, 0.946162), (10^−2, 0.004701, 0.006898, 0.947532). (E) There exist x, y ∈ (0,1) with sliceDirect (10^−2) (66/10000) (400/100000) p x y < 0.94667843, and binEntropy p minus that value > 0.003277, and 56000000·(584/10^13) < binEntropy p minus that value. Block (D)'s lower bounds hold only at the listed single (δ, d_r) points, while block (B)'s upper bounds range over the whole (δ, d_r) box."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.stage1Eligible_400290",
+      "english": "Stage1Eligible 400290 253363: 2^((1−10^−7)·400290) ≤ 3^253363 ≤ 2^((1 + 0.0032)·400290). A concrete eligible pair (k, s) = (400290, 253363); numerically the upper inequality has slack only about 0.074 in the base-2 exponent."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
+      "english": "For every real q with 0 < q < 1 and all naturals r, L, a, d, H: the sum, over those u ∈ {0, ..., 2^L − 1} for which H ≤ suffixHammingDist r L (a + u·2^r) (a + u·2^r + d), of √(suffixTiltedMass q r L (a + u·2^r) · suffixTiltedMass q r L (a + u·2^r + d)) is at most couplingLambda q ^ H = (2√(q(1−q)))^H. The progression is a + u·2^r with step 2^r and the shift d is a non-negative natural; strict bounds 0 < q < 1; the Hamming filter is a weak ≥ H. (A Bhattacharyya-type bound: pairs whose post-r-step parity words differ in at least H places have total geometric-mean Bernoulli(q) mass at most λ(q)^H.)"
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_firstWindowSurvivors_one",
+      "english": "3 ∈ firstWindowSurvivors 1: 3 lies in the shell [2, 4) and satisfies 2^i ≤ 3^(oddCount i 3) for i = 0, 1 (1 ≤ 1 and 2 ≤ 3). Non-emptiness witness at the degenerate size k = 1."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_stage1Survivors_one",
+      "english": "3 ∈ stage1Survivors 1: at k = 1, j ranges over j ≤ 1 + ⌊515/1000⌋ = 1, and 2^(1−10^−7) ≤ T^[j] 3 ∈ {3, 5}. Non-emptiness witness at k = 1 only (degenerate second window)."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_twoWindowSurvivors_one",
+      "english": "3 ∈ twoWindowSurvivors 1: at k = 1 the second window has length ⌊508·1/1000⌋ = 0, so the condition is only for i ≤ 1: 2^((1−10^−7)·i) ≤ 3^(oddCount i 3), true for i = 0, 1. Non-emptiness witness at k = 1 only (the second window is empty there, so it does not exercise the second-window constraint)."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.twoWindowEligible_200061",
+      "english": "TwoWindowEligible 200061 126225: 2^((1−10^−7)·200061) ≤ 3^126225 < 2^(1.012·200061). A concrete eligible pair (k, s) = (200061, 126225); numerically 126225·log₂3 exceeds the lower exponent by about 0.91 and is far below the upper one."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.two_pow_mul_iterate",
+      "english": "For all k, n ∈ ℕ: 2^k · T^[k] n = 3^(oddCount k n) · n + affineOffset k n, an identity in ℕ. The k-step shortcut Collatz iterate is the affine map n ↦ (3^(number of odd steps)·n + offset)/2^k, with the offset given by the affineOffset recursion."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "english": "For all reals σ, H₀ and naturals k with (σ = 1/10^4 or σ = 1/10^7), H₀ ≤ 2^((49597/100000)·2^40) (only an upper bound; the H₀ clause of the second disjunct is easier for smaller H₀, so the strongest instance is H₀ = 2^(0.49597·2^40)), and k ≥ 2^40: EITHER HasWrapSeparation σ k holds, OR there exist integers X, Z with X ≠ 0, Z ≠ 0, X ≠ Z such that, writing g := Int.gcd X Z (a natural, cast ℕ → ℤ → ℝ; g ≥ 1 since X ≠ 0): (i) H₀ ≤ max(|X/g|, |Z/g|) with REAL division of the casts; (ii) threePlaceProduct X Z (of the UNREDUCED pair) < ((X / g : ℤ)² + (Z / g : ℤ)²)^(−(σ/2)/2) with INTEGER division X / g, Z / g (exact because g divides X and Z, so it agrees with the real quotient) then cast ℤ → ℝ, exponent −σ/4 (corresponding to δ = σ/2 in ThreePlaceSubspaceHypothesis: 1/20000 for σ = 10^−4, 1/20000000 for σ = 10^−7); (iii) |X| ≤ 2^((150801/100000)·k); (iv) |Z/X − 1| ≤ 2^(−(49597/100000)·k) (real division). No coprimality is required of (X, Z) itself; the height and right-hand side use the reduced pair while the three-place product uses the unreduced pair (which is ≥ the reduced pair's product, so (ii) implies the corresponding inequality for the reduced pair). Unconditional (no hypothesis structure); stated as a disjunction, so it does not by itself assert wrap separation."
+    },
+    {
+      "lean_theorem": "CollatzTwoWindowChallenge.zero_mem_candidateShifts",
+      "english": "For all k, s, m ∈ ℕ and e ∈ ℝ, 0 ∈ candidateShifts k s m e. (Take ν = 0: |0| ≤ (3/4)·3^s/2^m and |0 − 0| ≤ k·2^(ek); and −2^k < 0 < 2^k.) Non-emptiness of every candidate shift set; it holds trivially for all parameters, including e negative and k = 0."
+    }
+  ]
+}

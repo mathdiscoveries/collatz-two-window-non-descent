@@ -1,0 +1,989 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.CanInjectShifts",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℝ → Prop",
+      "value": "fun (k s m r : ℕ) (e : ℝ) => Set.InjOn (fun (d : ℤ) => d % 2 ^ r) ↑(CollatzTwoWindowChallenge.candidateShifts k s m e)",
+      "value_typed": "fun (k s m r : ℕ) (e : ℝ) =>\n  Set.InjOn (fun (d : ℤ) => d % 2 ^ r) (↑(CollatzTwoWindowChallenge.candidateShifts k s m e) : Set ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "type": "ℝ → ℕ → Prop",
+      "value": "fun (σ : ℝ) (k : ℕ) =>\n  have m := 508 * k / 1000;\n  have p := Real.log 2 / Real.log 3;\n  ∀ s ≤ k,\n    2 ^ ((1 - 1 / 10 ^ 7) * ↑k) ≤ 3 ^ s →\n      3 ^ s < 2 ^ (1012 / 1000 * ↑k) →\n        have δ := ↑s / (p * ↑k) - 1;\n        have r := ⌈(492 / 1000 + δ + 3 / 10 ^ 7 + σ) * ↑k⌉₊;\n        ∀ n₁ ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n          ∀ n₁' ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n            ∀ n₂ ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n              ∀ n₂' ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n                CollatzTwoWindowChallenge.oddCount k n₁ = s →\n                  CollatzTwoWindowChallenge.oddCount k n₁' = s →\n                    CollatzTwoWindowChallenge.oddCount k n₂ = s →\n                      CollatzTwoWindowChallenge.oddCount k n₂' = s →\n                        CollatzTwoWindowChallenge.T^[k] n₁ % 2 ^ m = CollatzTwoWindowChallenge.T^[k] n₁' % 2 ^ m →\n                          CollatzTwoWindowChallenge.T^[k] n₂ % 2 ^ m = CollatzTwoWindowChallenge.T^[k] n₂' % 2 ^ m →\n                            (↑n₁' - ↑n₁) % 2 ^ r = (↑n₂' - ↑n₂) % 2 ^ r → ↑n₁' - ↑n₁ = ↑n₂' - ↑n₂",
+      "value_typed": "fun (σ : ℝ) (k : ℕ) =>\n  have m := 508 * k / 1000;\n  have p := Real.log 2 / Real.log 3;\n  ∀ s ≤ k,\n    2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ 3 ^ s →\n      3 ^ s < 2 ^ (1012 / 1000 * (↑k : ℝ)) →\n        have δ := (↑s : ℝ) / (p * (↑k : ℝ)) - 1;\n        have r := ⌈(492 / 1000 + δ + 3 / 10 ^ 7 + σ) * (↑k : ℝ)⌉₊;\n        ∀ n₁ ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n          ∀ n₁' ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n            ∀ n₂ ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n              ∀ n₂' ∈ CollatzTwoWindowChallenge.twoWindowSurvivors k,\n                CollatzTwoWindowChallenge.oddCount k n₁ = s →\n                  CollatzTwoWindowChallenge.oddCount k n₁' = s →\n                    CollatzTwoWindowChallenge.oddCount k n₂ = s →\n                      CollatzTwoWindowChallenge.oddCount k n₂' = s →\n                        CollatzTwoWindowChallenge.T^[k] n₁ % 2 ^ m = CollatzTwoWindowChallenge.T^[k] n₁' % 2 ^ m →\n                          CollatzTwoWindowChallenge.T^[k] n₂ % 2 ^ m = CollatzTwoWindowChallenge.T^[k] n₂' % 2 ^ m →\n                            ((↑n₁' : ℤ) - (↑n₁ : ℤ)) % 2 ^ r = ((↑n₂' : ℤ) - (↑n₂ : ℤ)) % 2 ^ r →\n                              (↑n₁' : ℤ) - (↑n₁ : ℤ) = (↑n₂' : ℤ) - (↑n₂ : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.N_T",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => (Finset.filter CollatzTwoWindowChallenge.NeverDrops (Finset.Icc 1 X)).card"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.NeverDrops",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∀ (j : ℕ), 1 ≤ j → n ≤ CollatzTwoWindowChallenge.T^[j] n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CollatzTwoWindowChallenge.Stage1Eligible.eq_1",
+          "statement": "∀ (k s : ℕ), CollatzTwoWindowChallenge.Stage1Eligible k s = (2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ 3 ^ s ∧ 3 ^ s ≤ 2 ^ ((1 + 32 / 10 ^ 4) * (↑k : ℝ)))"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.Stage1Eligible",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k s : ℕ) => 2 ^ ((1 - 1 / 10 ^ 7) * ↑k) ≤ 3 ^ s ∧ 3 ^ s ≤ 2 ^ ((1 + 32 / 10 ^ 4) * ↑k)",
+      "value_typed": "fun (k s : ℕ) => 2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ 3 ^ s ∧ 3 ^ s ≤ 2 ^ ((1 + 32 / 10 ^ 4) * (↑k : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.T",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "slopes",
+              "type": "Fin R → ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "covers",
+              "type": "∀ (x z : ℤ), x.gcd z = 1 → x ≠ 0 → z ≠ 0 → x ≠ z → H₀ ≤ max |↑x| |↑z| → CollatzTwoWindowChallenge.threePlaceProduct x z < (↑x ^ 2 + ↑z ^ 2) ^ (-δ / 2) → ∃ (i : Fin R), ↑z / ↑x = slopes i",
+              "type_typed": "∀ (x z : ℤ), x.gcd z = 1 → x ≠ 0 → z ≠ 0 → x ≠ z → H₀ ≤ max |(↑x : ℝ)| |(↑z : ℝ)| → CollatzTwoWindowChallenge.threePlaceProduct x z < ((↑x : ℝ) ^ 2 + (↑z : ℝ) ^ 2) ^ (-δ / 2) → ∃ (i : Fin R), (↑z : ℚ) / (↑x : ℚ) = slopes i"
+            }
+          ],
+          "name": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk",
+          "type": "{δ H₀ : ℝ} →\n  {R : ℕ} →\n    (slopes : Fin R → ℚ) →\n      (∀ (x z : ℤ),\n          x.gcd z = 1 →\n            x ≠ 0 →\n              z ≠ 0 →\n                x ≠ z →\n                  H₀ ≤ max |↑x| |↑z| →\n                    CollatzTwoWindowChallenge.threePlaceProduct x z < (↑x ^ 2 + ↑z ^ 2) ^ (-δ / 2) →\n                      ∃ (i : Fin R), ↑z / ↑x = slopes i) →\n        CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis δ H₀ R"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "slopes",
+          "projection": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.slopes",
+          "type": "Fin R → ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "covers",
+          "projection": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.covers",
+          "type": "∀ (x z : ℤ), x.gcd z = 1 → x ≠ 0 → z ≠ 0 → x ≠ z → H₀ ≤ max |↑x| |↑z| → CollatzTwoWindowChallenge.threePlaceProduct x z < (↑x ^ 2 + ↑z ^ 2) ^ (-δ / 2) → ∃ (i : Fin R), ↑z / ↑x = slopes i",
+          "type_typed": "∀ (x z : ℤ), x.gcd z = 1 → x ≠ 0 → z ≠ 0 → x ≠ z → H₀ ≤ max |(↑x : ℝ)| |(↑z : ℝ)| → CollatzTwoWindowChallenge.threePlaceProduct x z < ((↑x : ℝ) ^ 2 + (↑z : ℝ) ^ 2) ^ (-δ / 2) → ∃ (i : Fin R), (↑z : ℚ) / (↑x : ℚ) = slopes i"
+        }
+      ],
+      "kind": "structure",
+      "name": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis",
+      "type": "ℝ → ℝ → ℕ → Type"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CollatzTwoWindowChallenge.TwoWindowEligible.eq_1",
+          "statement": "∀ (k s : ℕ), CollatzTwoWindowChallenge.TwoWindowEligible k s = (2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ 3 ^ s ∧ 3 ^ s < 2 ^ (1012 / 1000 * (↑k : ℝ)))"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.TwoWindowEligible",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k s : ℕ) => 2 ^ ((1 - 1 / 10 ^ 7) * ↑k) ≤ 3 ^ s ∧ 3 ^ s < 2 ^ (1012 / 1000 * ↑k)",
+      "value_typed": "fun (k s : ℕ) => 2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ 3 ^ s ∧ 3 ^ s < 2 ^ (1012 / 1000 * (↑k : ℝ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.affineOffset.eq_1",
+          "statement": "∀ (x : ℕ), CollatzTwoWindowChallenge.affineOffset 0 x = 0"
+        },
+        {
+          "name": "CollatzTwoWindowChallenge.affineOffset.eq_2",
+          "statement": "∀ (x k : ℕ), CollatzTwoWindowChallenge.affineOffset k.succ x = if CollatzTwoWindowChallenge.T^[k] x % 2 = 1 then 3 * CollatzTwoWindowChallenge.affineOffset k x + 2 ^ k else CollatzTwoWindowChallenge.affineOffset k x"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.affineOffset",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x CollatzTwoWindowChallenge.affineOffset._f x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.balancedSlice",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (k : ℕ) =>\n  {n ∈ CollatzTwoWindowChallenge.firstWindowSurvivors k |\n    CollatzTwoWindowChallenge.oddCount k n = ⌈Real.log 2 / Real.log 3 * ↑k⌉₊}",
+      "value_typed": "fun (k : ℕ) =>\n  {n ∈ CollatzTwoWindowChallenge.firstWindowSurvivors k |\n    CollatzTwoWindowChallenge.oddCount k n = ⌈Real.log 2 / Real.log 3 * (↑k : ℝ)⌉₊}"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.binEntropy",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => CollatzTwoWindowChallenge.crossEntropy 1 p p"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.candidateShifts",
+      "type": "ℕ → ℕ → ℕ → ℝ → Finset ℤ",
+      "value": "fun (k s m : ℕ) (e : ℝ) =>\n  {d ∈ Finset.Ioo (-2 ^ k) (2 ^ k) |\n    ∃ (ν : ℤ),\n      |↑ν| ≤ CollatzTwoWindowChallenge.shiftCenterBound s m ∧\n        |↑d - ↑ν * CollatzTwoWindowChallenge.shiftSpacing k s m| ≤ CollatzTwoWindowChallenge.shiftRadius k e}",
+      "value_typed": "fun (k s m : ℕ) (e : ℝ) =>\n  {d ∈ Finset.Ioo (-2 ^ k) (2 ^ k) |\n    ∃ (ν : ℤ),\n      |(↑ν : ℝ)| ≤ CollatzTwoWindowChallenge.shiftCenterBound s m ∧\n        |(↑d : ℝ) - (↑ν : ℝ) * CollatzTwoWindowChallenge.shiftSpacing k s m| ≤\n          CollatzTwoWindowChallenge.shiftRadius k e}"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.collisionCount",
+      "type": "{α : Type u_1} → {β : Type u_2} → [DecidableEq β] → Finset α → (α → β) → ℕ",
+      "value": "fun {α : Type u_1} {β : Type u_2} [DecidableEq β] (A : Finset α) (f : α → β) => {p ∈ A ×ˢ A | f p.1 = f p.2}.card"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.contDirect",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p : ℝ) =>\n  CollatzTwoWindowChallenge.sliceRho σ δ *\n      CollatzTwoWindowChallenge.binEntropy\n        (CollatzTwoWindowChallenge.slicePref σ δ d_r p / CollatzTwoWindowChallenge.sliceRho σ δ) +\n    CollatzTwoWindowChallenge.sliceLen σ δ *\n      CollatzTwoWindowChallenge.binEntropy\n        (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.contFarMenu",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p xi : ℝ) =>\n  have y := CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ;\n  (2 *\n            (CollatzTwoWindowChallenge.sliceRho σ δ *\n              CollatzTwoWindowChallenge.binEntropy\n                (CollatzTwoWindowChallenge.slicePref σ δ d_r p / CollatzTwoWindowChallenge.sliceRho σ δ)) +\n          xi * CollatzTwoWindowChallenge.sliceLen σ δ +\n        (1 - xi) * CollatzTwoWindowChallenge.sliceLen σ δ *\n          CollatzTwoWindowChallenge.binEntropy ((y - xi / 2) / (1 - xi)) +\n      CollatzTwoWindowChallenge.contMenu δ p) /\n    2"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.contMenu",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (δ p : ℝ) =>\n  508 / 1000 * CollatzTwoWindowChallenge.binEntropy (p * (508 / 1000 - δ - 1 / 10 ^ 7 * (1508 / 1000)) / (508 / 1000))"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.contNearMenu",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p xi : ℝ) =>\n  have y := CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ;\n  (CollatzTwoWindowChallenge.contDirect σ δ d_r p +\n              CollatzTwoWindowChallenge.sliceSuf σ δ d_r p * CollatzTwoWindowChallenge.binEntropy (xi / (2 * y)) +\n            (CollatzTwoWindowChallenge.sliceLen σ δ - CollatzTwoWindowChallenge.sliceSuf σ δ d_r p) *\n              CollatzTwoWindowChallenge.binEntropy (xi / (2 * (1 - y))) +\n          max 0 (CollatzTwoWindowChallenge.sliceRho σ δ + d_r - 508 / 1000) +\n        1 / 10 ^ 7 +\n      CollatzTwoWindowChallenge.contMenu δ p) /\n    2"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.couplingLambda.eq_1",
+          "statement": "∀ (p : ℝ), CollatzTwoWindowChallenge.couplingLambda p = 2 * √(p * (1 - p))"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.couplingLambda",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => 2 * √(p * (1 - p))"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.crossEntropy",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a j z : ℝ) => j * -Real.logb 2 z + (a - j) * -Real.logb 2 (1 - z)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod (2 ^ k)",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) =>\n  {q ∈ CollatzTwoWindowChallenge.balancedSlice k ×ˢ CollatzTwoWindowChallenge.balancedSlice k |\n      ↑q.1 - ↑q.2 ∈\n        AddSubgroup.zmultiples ↑(2 ^ ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * ↑k⌋₊)}.card",
+      "value_typed": "fun (k : ℕ) =>\n  {q ∈ CollatzTwoWindowChallenge.balancedSlice k ×ˢ CollatzTwoWindowChallenge.balancedSlice k |\n      (↑q.1 : ZMod (2 ^ k)) - (↑q.2 : ZMod (2 ^ k)) ∈\n        AddSubgroup.zmultiples\n          (↑(2 ^ ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * (↑k : ℝ)⌋₊) : ZMod (2 ^ k))}.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CollatzTwoWindowChallenge.ef2013Cap.eq_1",
+          "statement": "∀ (Q : ℕ), CollatzTwoWindowChallenge.ef2013Cap Q = 4 * (↑((32 * Q + 10).choose 2) : ℝ) * 10 ^ 9 * 2 ^ 18 * (2 * (↑Q : ℝ)) ^ 3 * Real.log (18 * (↑Q : ℝ)) * Real.log (2 * (↑Q : ℝ) * Real.log 9)"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.ef2013Cap",
+      "type": "ℕ → ℝ",
+      "value": "fun (Q : ℕ) =>\n  4 * ↑((32 * Q + 10).choose 2) * 10 ^ 9 * 2 ^ 18 * (2 * ↑Q) ^ 3 * Real.log (18 * ↑Q) * Real.log (2 * ↑Q * Real.log 9)",
+      "value_typed": "fun (Q : ℕ) =>\n  4 * (↑((32 * Q + 10).choose 2) : ℝ) * 10 ^ 9 * 2 ^ 18 * (2 * (↑Q : ℝ)) ^ 3 * Real.log (18 * (↑Q : ℝ)) *\n    Real.log (2 * (↑Q : ℝ) * Real.log 9)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.firstWindowSurvivors",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (k : ℕ) => {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) | ∀ i ≤ k, 2 ^ i ≤ 3 ^ CollatzTwoWindowChallenge.oddCount i n}"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.hammingDist.eq_1",
+          "statement": "∀ (x x_1 : ℕ), CollatzTwoWindowChallenge.hammingDist 0 x x_1 = 0"
+        },
+        {
+          "name": "CollatzTwoWindowChallenge.hammingDist.eq_2",
+          "statement": "∀ (x x_1 k : ℕ), CollatzTwoWindowChallenge.hammingDist k.succ x x_1 = CollatzTwoWindowChallenge.hammingDist k x x_1 + if CollatzTwoWindowChallenge.stepParity (CollatzTwoWindowChallenge.T^[k] x) ≠ CollatzTwoWindowChallenge.stepParity (CollatzTwoWindowChallenge.T^[k] x_1) then 1 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.hammingDist",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 x_2 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℕ) x CollatzTwoWindowChallenge.hammingDist._f x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.oddCount.eq_1",
+          "statement": "∀ (x : ℕ), CollatzTwoWindowChallenge.oddCount 0 x = 0"
+        },
+        {
+          "name": "CollatzTwoWindowChallenge.oddCount.eq_2",
+          "statement": "∀ (x k : ℕ), CollatzTwoWindowChallenge.oddCount k.succ x = CollatzTwoWindowChallenge.oddCount k x + if CollatzTwoWindowChallenge.T^[k] x % 2 = 1 then 1 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.oddCount",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x CollatzTwoWindowChallenge.oddCount._f x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.padicAbs",
+      "type": "ℕ → ℤ → ℝ",
+      "value": "fun (p : ℕ) (x : ℤ) => if x = 0 then 0 else (↑p ^ padicValNat p x.natAbs)⁻¹",
+      "value_typed": "fun (p : ℕ) (x : ℤ) => if x = 0 then 0 else ((↑p : ℝ) ^ padicValNat p x.natAbs)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.parityWord",
+      "type": "(k : ℕ) → ℕ → Fin k → Bool",
+      "value": "fun (k n : ℕ) (i : Fin k) => CollatzTwoWindowChallenge.stepParity (CollatzTwoWindowChallenge.T^[↑i] n)",
+      "value_typed": "fun (k n : ℕ) (i : Fin k) => CollatzTwoWindowChallenge.stepParity (CollatzTwoWindowChallenge.T^[(↑i : ℕ)] n)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.shellNeverDrops",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => (Finset.filter CollatzTwoWindowChallenge.NeverDrops (Finset.Ico (2 ^ k) (2 ^ (k + 1)))).card"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.shiftCenterBound.eq_1",
+          "statement": "∀ (s m : ℕ), CollatzTwoWindowChallenge.shiftCenterBound s m = 3 / 4 * 3 ^ s / 2 ^ m"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.shiftCenterBound",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (s m : ℕ) => 3 / 4 * 3 ^ s / 2 ^ m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.shiftRadius",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (k : ℕ) (e : ℝ) => ↑k * 2 ^ (e * ↑k)",
+      "value_typed": "fun (k : ℕ) (e : ℝ) => (↑k : ℝ) * 2 ^ (e * (↑k : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.shiftSpacing",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (k s m : ℕ) => 2 ^ (k + m) / 3 ^ s"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceDirect",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p x y : ℝ) =>\n  CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceRho σ δ)\n      (CollatzTwoWindowChallenge.slicePref σ δ d_r p) x +\n    CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceLen σ δ)\n      (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p) y"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceFar",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p x xi q : ℝ) =>\n  2 *\n        CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceRho σ δ)\n          (CollatzTwoWindowChallenge.slicePref σ δ d_r p) x +\n      xi * CollatzTwoWindowChallenge.sliceLen σ δ +\n    CollatzTwoWindowChallenge.crossEntropy\n      (CollatzTwoWindowChallenge.sliceLen σ δ - xi * CollatzTwoWindowChallenge.sliceLen σ δ)\n      (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p - xi * CollatzTwoWindowChallenge.sliceLen σ δ / 2) q"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceLen",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ δ : ℝ) => 1 - CollatzTwoWindowChallenge.sliceRho σ δ"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.sliceMenu.eq_1",
+          "statement": "∀ (δ p z₂ : ℝ), CollatzTwoWindowChallenge.sliceMenu δ p z₂ = CollatzTwoWindowChallenge.crossEntropy (508 / 1000) (p * (508 / 1000 - δ - 1 / 10 ^ 7 * (1508 / 1000))) z₂"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceMenu",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (δ p z₂ : ℝ) =>\n  CollatzTwoWindowChallenge.crossEntropy (508 / 1000) (p * (508 / 1000 - δ - 1 / 10 ^ 7 * (1508 / 1000))) z₂"
+    },
+    {
+      "equations": [
+        {
+          "name": "CollatzTwoWindowChallenge.sliceNear.eq_1",
+          "statement": "∀ (σ δ d_r p x y xi w₁ w₀ : ℝ), CollatzTwoWindowChallenge.sliceNear σ δ d_r p x y xi w₁ w₀ = CollatzTwoWindowChallenge.sliceDirect σ δ d_r p x y + CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p) (xi * CollatzTwoWindowChallenge.sliceLen σ δ / 2) w₁ + CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceLen σ δ - CollatzTwoWindowChallenge.sliceSuf σ δ d_r p) (xi * CollatzTwoWindowChallenge.sliceLen σ δ / 2) w₀ + max 0 (CollatzTwoWindowChallenge.sliceRho σ δ + d_r - 508 / 1000) + 1 / 10 ^ 7"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceNear",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p x y xi w₁ w₀ : ℝ) =>\n  CollatzTwoWindowChallenge.sliceDirect σ δ d_r p x y +\n          CollatzTwoWindowChallenge.crossEntropy (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p)\n            (xi * CollatzTwoWindowChallenge.sliceLen σ δ / 2) w₁ +\n        CollatzTwoWindowChallenge.crossEntropy\n          (CollatzTwoWindowChallenge.sliceLen σ δ - CollatzTwoWindowChallenge.sliceSuf σ δ d_r p)\n          (xi * CollatzTwoWindowChallenge.sliceLen σ δ / 2) w₀ +\n      max 0 (CollatzTwoWindowChallenge.sliceRho σ δ + d_r - 508 / 1000) +\n    1 / 10 ^ 7"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.slicePref",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p : ℝ) => p * (CollatzTwoWindowChallenge.sliceRho σ δ + d_r)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceRho",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ δ : ℝ) => 492 / 1000 + δ + 3 / 10 ^ 7 + σ"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.sliceSuf",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ δ d_r p : ℝ) => p * (1 + δ) - CollatzTwoWindowChallenge.slicePref σ δ d_r p"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CollatzTwoWindowChallenge.stage1Survivors.eq_1",
+          "statement": "∀ (k : ℕ), CollatzTwoWindowChallenge.stage1Survivors k = {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) | ∀ j ≤ k + 515 * k / 1000, 2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ (↑(CollatzTwoWindowChallenge.T^[j] n) : ℝ)}"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.stage1Survivors",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ j ≤ k + 515 * k / 1000, 2 ^ ((1 - 1 / 10 ^ 7) * ↑k) ≤ ↑(CollatzTwoWindowChallenge.T^[j] n)}",
+      "value_typed": "fun (k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ j ≤ k + 515 * k / 1000, 2 ^ ((1 - 1 / 10 ^ 7) * (↑k : ℝ)) ≤ (↑(CollatzTwoWindowChallenge.T^[j] n) : ℝ)}"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.stepParity",
+      "type": "ℕ → Bool",
+      "value": "fun (n : ℕ) => decide (n % 2 = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.suffixHammingDist",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (r L a b : ℕ) =>\n  CollatzTwoWindowChallenge.hammingDist L (CollatzTwoWindowChallenge.T^[r] a) (CollatzTwoWindowChallenge.T^[r] b)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.suffixTiltedMass",
+      "type": "ℝ → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (p : ℝ) (r L n : ℕ) => CollatzTwoWindowChallenge.tiltedMass p L (CollatzTwoWindowChallenge.T^[r] n)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.threePlaceProduct",
+      "type": "ℤ → ℤ → ℝ",
+      "value": "fun (X Z : ℤ) =>\n  |↑X - ↑Z| * |↑Z| * CollatzTwoWindowChallenge.padicAbs 2 (X * Z) * CollatzTwoWindowChallenge.padicAbs 3 (X * Z)",
+      "value_typed": "fun (X Z : ℤ) =>\n  |(↑X : ℝ) - (↑Z : ℝ)| * |(↑Z : ℝ)| * CollatzTwoWindowChallenge.padicAbs 2 (X * Z) *\n    CollatzTwoWindowChallenge.padicAbs 3 (X * Z)"
+    },
+    {
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.tiltedMass",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (p : ℝ) (k n : ℕ) =>\n  p ^ CollatzTwoWindowChallenge.oddCount k n * (1 - p) ^ (k - CollatzTwoWindowChallenge.oddCount k n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CollatzTwoWindowChallenge.twoWindowSplitR.eq_1",
+          "statement": "∀ (σ : ℝ) (k s : ℕ), CollatzTwoWindowChallenge.twoWindowSplitR σ k s = ⌈(492 / 1000 + ((↑s : ℝ) / (Real.log 2 / Real.log 3 * (↑k : ℝ)) - 1) + 3 / 10 ^ 7 + σ) * (↑k : ℝ)⌉₊"
+        }
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "type": "ℝ → ℕ → ℕ → ℕ",
+      "value": "fun (σ : ℝ) (k s : ℕ) => ⌈(492 / 1000 + (↑s / (Real.log 2 / Real.log 3 * ↑k) - 1) + 3 / 10 ^ 7 + σ) * ↑k⌉₊",
+      "value_typed": "fun (σ : ℝ) (k s : ℕ) =>\n  ⌈(492 / 1000 + ((↑s : ℝ) / (Real.log 2 / Real.log 3 * (↑k : ℝ)) - 1) + 3 / 10 ^ 7 + σ) * (↑k : ℝ)⌉₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CollatzTwoWindowChallenge.twoWindowSurvivors",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ i ≤ k + 508 * k / 1000, 2 ^ ((1 - 1 / 10 ^ 7) * ↑i) ≤ 3 ^ CollatzTwoWindowChallenge.oddCount i n}",
+      "value_typed": "fun (k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ i ≤ k + 508 * k / 1000, 2 ^ ((1 - 1 / 10 ^ 7) * (↑i : ℝ)) ≤ 3 ^ CollatzTwoWindowChallenge.oddCount i n}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CollatzTwoWindowChallenge.CanInjectShifts",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.Stage1Eligible",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.T",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.T",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk.inj",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk.injEq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.TwoWindowEligible",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.all_shell_neverDrops_le",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.balancedSlice",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.balancedSlice",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.contDirect",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.contFarMenu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.contMenu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.contNearMenu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.couplingLambda",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.crossEntropy",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.ef2013Cap",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.padicAbs",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "details": [
+        "Real.log",
+        "Real.logb",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.shiftCenterBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.shiftSpacing",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.sliceFar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.sliceMenu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.sliceNear",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.sliceRho",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.stage1Survivors",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.stepParity",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.tiltedMass",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSurvivors",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CollatzTwoWindowChallenge.all_shell_neverDrops_le",
+      "statement": "∀ {k : ℕ}, 24 ≤ k → ↑(CollatzTwoWindowChallenge.shellNeverDrops k) ≤ 2 ^ (94995558 / 10 ^ 8 * ↑k)",
+      "statement_sha256": "d9cef8ce0ecef3ccae0a9f59ecd3e239a6be501044ccc54a2ee159733b8f267f",
+      "statement_typed": "∀ {k : ℕ}, 24 ≤ k → (↑(CollatzTwoWindowChallenge.shellNeverDrops k) : ℝ) ≤ 2 ^ (94995558 / 10 ^ 8 * (↑k : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+      "statement": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * ↑(2 ^ 40)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000) H₀ R), (∃ (k₀ : ℕ), 1 ≤ k₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (k : ℕ), k₀ ≤ k → ↑(CollatzTwoWindowChallenge.stage1Survivors k).card ≤ C * 2 ^ (9484 / 10000 * ↑k)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → ↑(CollatzTwoWindowChallenge.N_T X) ≤ C * ↑X ^ (9484 / 10000)",
+      "statement_sha256": "f86a4983bf1c5d12b100a6e543c907a64bac4113621008af0709e70f5d26939d",
+      "statement_typed": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * (↑(2 ^ 40) : ℝ)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000) H₀ R), (∃ (k₀ : ℕ), 1 ≤ k₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (k : ℕ), k₀ ≤ k → (↑(CollatzTwoWindowChallenge.stage1Survivors k).card : ℝ) ≤ C * 2 ^ (9484 / 10000 * (↑k : ℝ))) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → (↑(CollatzTwoWindowChallenge.N_T X) : ℝ) ≤ C * (↑X : ℝ) ^ (9484 / 10000)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+      "statement": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * ↑(2 ^ 40)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000000) H₀ R), ∃ (leftEnds : Fin R → ℕ), (∀ (i : Fin R), 2 ^ 40 ≤ leftEnds i) ∧ (∀ (k : ℕ), 2 ^ 40 ≤ k → (∀ (i : Fin R), ¬(leftEnds i ≤ k ∧ ↑k ≤ 3041 / 1000 * ↑(leftEnds i))) → ↑(CollatzTwoWindowChallenge.shellNeverDrops k) ≤ 2 ^ (94476 / 10 ^ 5 * ↑k)) ∧ (∀ (X : ℕ), 2 ^ (2 * 2 ^ 40) ≤ X → (∀ (i : Fin R), ¬(2 ^ leftEnds i ≤ ↑X ∧ ↑X ≤ (2 ^ leftEnds i) ^ (306 / 100))) → ↑(CollatzTwoWindowChallenge.N_T X) ≤ 5 * ↑X ^ (94476 / 10 ^ 5)) ∧ (∀ (X₁ : ℝ), ↑(2 ^ (2 * 2 ^ 40)) ≤ X₁ → ∃ (x : ℕ), X₁ ≤ ↑x ∧ ↑x ≤ X₁ ^ (32 / 10) ^ (R + 1) ∧ ↑(CollatzTwoWindowChallenge.N_T x) ≤ 5 * ↑x ^ (94476 / 10 ^ 5)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → ↑(CollatzTwoWindowChallenge.N_T X) ≤ C * ↑X ^ (94476 / 10 ^ 5)",
+      "statement_sha256": "4001cd74bb8f4d0b85da01f7483f774bd2aba95dc3b27561cc433bc27a710d67",
+      "statement_typed": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * (↑(2 ^ 40) : ℝ)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000000) H₀ R), ∃ (leftEnds : Fin R → ℕ), (∀ (i : Fin R), 2 ^ 40 ≤ leftEnds i) ∧ (∀ (k : ℕ), 2 ^ 40 ≤ k → (∀ (i : Fin R), ¬(leftEnds i ≤ k ∧ (↑k : ℝ) ≤ 3041 / 1000 * (↑(leftEnds i) : ℝ))) → (↑(CollatzTwoWindowChallenge.shellNeverDrops k) : ℝ) ≤ 2 ^ (94476 / 10 ^ 5 * (↑k : ℝ))) ∧ (∀ (X : ℕ), 2 ^ (2 * 2 ^ 40) ≤ X → (∀ (i : Fin R), ¬(2 ^ leftEnds i ≤ (↑X : ℝ) ∧ (↑X : ℝ) ≤ (2 ^ leftEnds i) ^ (306 / 100))) → (↑(CollatzTwoWindowChallenge.N_T X) : ℝ) ≤ 5 * (↑X : ℝ) ^ (94476 / 10 ^ 5)) ∧ (∀ (X₁ : ℝ), (↑(2 ^ (2 * 2 ^ 40)) : ℝ) ≤ X₁ → ∃ (x : ℕ), X₁ ≤ (↑x : ℝ) ∧ (↑x : ℝ) ≤ X₁ ^ (32 / 10) ^ (R + 1) ∧ (↑(CollatzTwoWindowChallenge.N_T x) : ℝ) ≤ 5 * (↑x : ℝ) ^ (94476 / 10 ^ 5)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → (↑(CollatzTwoWindowChallenge.N_T X) : ℝ) ≤ C * (↑X : ℝ) ^ (94476 / 10 ^ 5)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+      "statement": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * ↑(2 ^ 40)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000) H₀ R), ∃ (leftEnds : Fin R → ℕ), (∀ (i : Fin R), 2 ^ 40 ≤ leftEnds i) ∧ (∀ (k : ℕ), 2 ^ 40 ≤ k → (∀ (i : Fin R), ¬(leftEnds i ≤ k ∧ ↑k ≤ 3041 / 1000 * ↑(leftEnds i))) → ↑(CollatzTwoWindowChallenge.shellNeverDrops k) ≤ 2 ^ (945 / 1000 * ↑k)) ∧ (∀ (X : ℕ), 2 ^ (2 * 2 ^ 40) ≤ X → (∀ (i : Fin R), ¬(2 ^ leftEnds i ≤ ↑X ∧ ↑X ≤ (2 ^ leftEnds i) ^ (306 / 100))) → ↑(CollatzTwoWindowChallenge.N_T X) ≤ 5 * ↑X ^ (945 / 1000)) ∧ (∀ (X₁ : ℝ), ↑(2 ^ (2 * 2 ^ 40)) ≤ X₁ → ∃ (x : ℕ), X₁ ≤ ↑x ∧ ↑x ≤ X₁ ^ (32 / 10) ^ (R + 1) ∧ ↑(CollatzTwoWindowChallenge.N_T x) ≤ 5 * ↑x ^ (945 / 1000)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → ↑(CollatzTwoWindowChallenge.N_T X) ≤ C * ↑X ^ (945 / 1000)",
+      "statement_sha256": "753cf567660a4c7a6d1a40f7f66ec85bcdf9fca94260bd2c5bea359c6061870e",
+      "statement_typed": "∀ {H₀ : ℝ} {R : ℕ}, H₀ ≤ 2 ^ (49597 / 100000 * (↑(2 ^ 40) : ℝ)) → ∀ (hsub : CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis (1 / 20000) H₀ R), ∃ (leftEnds : Fin R → ℕ), (∀ (i : Fin R), 2 ^ 40 ≤ leftEnds i) ∧ (∀ (k : ℕ), 2 ^ 40 ≤ k → (∀ (i : Fin R), ¬(leftEnds i ≤ k ∧ (↑k : ℝ) ≤ 3041 / 1000 * (↑(leftEnds i) : ℝ))) → (↑(CollatzTwoWindowChallenge.shellNeverDrops k) : ℝ) ≤ 2 ^ (945 / 1000 * (↑k : ℝ))) ∧ (∀ (X : ℕ), 2 ^ (2 * 2 ^ 40) ≤ X → (∀ (i : Fin R), ¬(2 ^ leftEnds i ≤ (↑X : ℝ) ∧ (↑X : ℝ) ≤ (2 ^ leftEnds i) ^ (306 / 100))) → (↑(CollatzTwoWindowChallenge.N_T X) : ℝ) ≤ 5 * (↑X : ℝ) ^ (945 / 1000)) ∧ (∀ (X₁ : ℝ), (↑(2 ^ (2 * 2 ^ 40)) : ℝ) ≤ X₁ → ∃ (x : ℕ), X₁ ≤ (↑x : ℝ) ∧ (↑x : ℝ) ≤ X₁ ^ (32 / 10) ^ (R + 1) ∧ (↑(CollatzTwoWindowChallenge.N_T x) : ℝ) ≤ 5 * (↑x : ℝ) ^ (945 / 1000)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → (↑(CollatzTwoWindowChallenge.N_T X) : ℝ) ≤ C * (↑X : ℝ) ^ (945 / 1000)"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.neverDrops_one",
+      "statement": "CollatzTwoWindowChallenge.NeverDrops 1",
+      "statement_sha256": "796965ea4bec3a0cf5b84d5c76049968fc86b88b64fe95ccbdd10eb5b7810afc"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.not_neverDrops_three",
+      "statement": "¬CollatzTwoWindowChallenge.NeverDrops 3",
+      "statement_sha256": "1fdbd9a31431c1cb4d40a680b90168c7aa1aebc92b4e8db8f03dbc1a1beb10a5"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.parityWord_bijective_shell",
+      "statement": "∀ (k : ℕ), Function.Bijective fun (r : Fin (2 ^ k)) => CollatzTwoWindowChallenge.parityWord k (2 ^ k + ↑r)",
+      "statement_sha256": "0b3d09302da25996d864bfe985d2d131dac459d389c0666a6d0aa4f316ecaee7",
+      "statement_typed": "∀ (k : ℕ), Function.Bijective fun (r : Fin (2 ^ k)) => CollatzTwoWindowChallenge.parityWord k (2 ^ k + (↑r : ℕ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod (2 ^ k)",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CollatzTwoWindowChallenge.prop_limits",
+      "statement": "(∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.TwoWindowEligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (508 * k / 1000) (CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 4) k s) (1 / 10 ^ 7)) → 200061 < k₀) ∧\n  (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.Stage1Eligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (515 * k / 1000) ⌈4882501 / 10 ^ 7 * ↑k⌉₊ (1 / 10 ^ 7)) → 400290 < k₀) ∧\n    (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.TwoWindowEligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (508 * k / 1000) (CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 7) k s) (1 / 10 ^ 7)) → 92000000 < k₀) ∧\n      (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.Stage1Eligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (515 * k / 1000) ⌈4882002 / 10 ^ 7 * ↑k⌉₊ (1 / 10 ^ 7)) → 290000000 < k₀) ∧\n        (∀ (s : ℕ), 2 ^ ((1 - 1 / 10 ^ 7) * ↑300000000) ≤ 3 ^ s → ↑(CollatzTwoWindowChallenge.candidateShifts 300000000 s (508 * 300000000 / 1000) (1 / 10 ^ 7)).card / 2 ^ CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 7) 300000000 s < 2 ^ (-56)) ∧\n          (∀ (k a b : ℕ), ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * ↑k⌋₊ ≤ k ∧ (↑a - ↑b ∈ AddSubgroup.zmultiples ↑(2 ^ ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * ↑k⌋₊) ↔ CollatzTwoWindowChallenge.parityWord ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * ↑k⌋₊ a = CollatzTwoWindowChallenge.parityWord ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * ↑k⌋₊ b)) ∧\n            (have p := Real.log 2 / Real.log 3;\n              have H := CollatzTwoWindowChallenge.binEntropy p;\n              have θ := 1 - H;\n              ∃ (p_s : ℝ) (q_s : ℝ), 0 < p_s ∧ p_s < 1 ∧ 0 < q_s ∧ q_s < 1 ∧ p_s = q_s ^ 2 / (q_s ^ 2 + (1 - q_s) ^ 2) ∧ H * p_s + θ * q_s = p ∧ 1 - θ ^ 2 < H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s ∧ (∀ (u v : ℝ), 0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 → H * u + θ * v = p → H * CollatzTwoWindowChallenge.binEntropy u + 2 * θ * CollatzTwoWindowChallenge.binEntropy v ≤ H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) ∧ (5683675 / 10 ^ 7 < q_s ∧ q_s < 5683676 / 10 ^ 7) ∧ (998695 / 10 ^ 6 < H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s ∧ H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s < 998698 / 10 ^ 6) ∧ (∀ (k : ℕ), ↑(CollatzTwoWindowChallenge.dyadicPairCount k) ≤ 2 * (↑k + 1) * 2 ^ ((H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) * ↑k)) ∧ (∃ (k₀ : ℕ) (c : ℝ), 0 < c ∧ ∀ (k : ℕ), k₀ ≤ k → c * 2 ^ ((H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) * ↑k) ≤ (↑k + 1) ^ 6 * ↑(CollatzTwoWindowChallenge.dyadicPairCount k)) ∧ Filter.Tendsto (fun (k : ℕ) => Real.logb 2 ↑(CollatzTwoWindowChallenge.dyadicPairCount k) / ↑k) Filter.atTop (nhds (H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s))) ∧\n              (∀ (t : ℕ), CollatzTwoWindowChallenge.T^[3] (8 * t + 4) = 3 * t + 2 ∧ CollatzTwoWindowChallenge.T^[3] (8 * t + 5) = 3 * t + 2) ∧ (∀ (k : ℕ), 3 ≤ k → ∀ (u : ℝ), 0 < u → u * (1 + u) ^ (k - 3) ≤ ∑ n ∈ Finset.range (2 ^ k), u ^ (↑(CollatzTwoWindowChallenge.oddCount k n + CollatzTwoWindowChallenge.oddCount k (n + 1)) / 2)) ∧ (∀ (k : ℕ), 1 ≤ k → ↑(k.choose ⌈Real.log 2 / Real.log 3 * ↑k⌉₊) / ↑k ≤ ↑(CollatzTwoWindowChallenge.firstWindowSurvivors k).card) ∧ (∀ (k : ℕ), 10 ≤ k → ∀ (β : Type) [inst : DecidableEq β] (A : Finset ℕ), CollatzTwoWindowChallenge.firstWindowSurvivors k ⊆ A → ∀ (S : Finset β), 1 ≤ S.card → ∀ (f : ℕ → β), 2 ^ (CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 * ↑k - Real.logb 2 (↑k + 1) - 1) ≤ √(↑S.card * ↑(CollatzTwoWindowChallenge.collisionCount A f))) ∧ 4749775 / 10 ^ 7 < CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 ∧ CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 < 474978 / 10 ^ 6",
+      "statement_sha256": "83a4c898d0f82c92fad7d2674b13dab31c8197d3ca4307621546d5693338f9d4",
+      "statement_typed": "(∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.TwoWindowEligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (508 * k / 1000) (CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 4) k s) (1 / 10 ^ 7)) → 200061 < k₀) ∧\n  (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.Stage1Eligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (515 * k / 1000) ⌈4882501 / 10 ^ 7 * (↑k : ℝ)⌉₊ (1 / 10 ^ 7)) → 400290 < k₀) ∧\n    (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.TwoWindowEligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (508 * k / 1000) (CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 7) k s) (1 / 10 ^ 7)) → 92000000 < k₀) ∧\n      (∀ (k₀ : ℕ), (∀ (k : ℕ), k₀ ≤ k → ∀ (s : ℕ), CollatzTwoWindowChallenge.Stage1Eligible k s → CollatzTwoWindowChallenge.CanInjectShifts k s (515 * k / 1000) ⌈4882002 / 10 ^ 7 * (↑k : ℝ)⌉₊ (1 / 10 ^ 7)) → 290000000 < k₀) ∧\n        (∀ (s : ℕ), 2 ^ ((1 - 1 / 10 ^ 7) * (↑300000000 : ℝ)) ≤ 3 ^ s → (↑(CollatzTwoWindowChallenge.candidateShifts 300000000 s (508 * 300000000 / 1000) (1 / 10 ^ 7)).card : ℝ) / 2 ^ CollatzTwoWindowChallenge.twoWindowSplitR (1 / 10 ^ 7) 300000000 s < 2 ^ (-56)) ∧\n          (∀ (k a b : ℕ), ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * (↑k : ℝ)⌋₊ ≤ k ∧ ((↑a : ZMod (2 ^ k)) - (↑b : ZMod (2 ^ k)) ∈ AddSubgroup.zmultiples (↑(2 ^ ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * (↑k : ℝ)⌋₊) : ZMod (2 ^ k)) ↔ CollatzTwoWindowChallenge.parityWord ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * (↑k : ℝ)⌋₊ a = CollatzTwoWindowChallenge.parityWord ⌊CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) * (↑k : ℝ)⌋₊ b)) ∧\n            (have p := Real.log 2 / Real.log 3;\n              have H := CollatzTwoWindowChallenge.binEntropy p;\n              have θ := 1 - H;\n              ∃ (p_s : ℝ) (q_s : ℝ), 0 < p_s ∧ p_s < 1 ∧ 0 < q_s ∧ q_s < 1 ∧ p_s = q_s ^ 2 / (q_s ^ 2 + (1 - q_s) ^ 2) ∧ H * p_s + θ * q_s = p ∧ 1 - θ ^ 2 < H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s ∧ (∀ (u v : ℝ), 0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 → H * u + θ * v = p → H * CollatzTwoWindowChallenge.binEntropy u + 2 * θ * CollatzTwoWindowChallenge.binEntropy v ≤ H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) ∧ (5683675 / 10 ^ 7 < q_s ∧ q_s < 5683676 / 10 ^ 7) ∧ (998695 / 10 ^ 6 < H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s ∧ H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s < 998698 / 10 ^ 6) ∧ (∀ (k : ℕ), (↑(CollatzTwoWindowChallenge.dyadicPairCount k) : ℝ) ≤ 2 * ((↑k : ℝ) + 1) * 2 ^ ((H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) * (↑k : ℝ))) ∧ (∃ (k₀ : ℕ) (c : ℝ), 0 < c ∧ ∀ (k : ℕ), k₀ ≤ k → c * 2 ^ ((H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s) * (↑k : ℝ)) ≤ ((↑k : ℝ) + 1) ^ 6 * (↑(CollatzTwoWindowChallenge.dyadicPairCount k) : ℝ)) ∧ Filter.Tendsto (fun (k : ℕ) => Real.logb 2 (↑(CollatzTwoWindowChallenge.dyadicPairCount k) : ℝ) / (↑k : ℝ)) Filter.atTop (nhds (H * CollatzTwoWindowChallenge.binEntropy p_s + 2 * θ * CollatzTwoWindowChallenge.binEntropy q_s))) ∧\n              (∀ (t : ℕ), CollatzTwoWindowChallenge.T^[3] (8 * t + 4) = 3 * t + 2 ∧ CollatzTwoWindowChallenge.T^[3] (8 * t + 5) = 3 * t + 2) ∧ (∀ (k : ℕ), 3 ≤ k → ∀ (u : ℝ), 0 < u → u * (1 + u) ^ (k - 3) ≤ ∑ n ∈ Finset.range (2 ^ k), u ^ ((↑(CollatzTwoWindowChallenge.oddCount k n + CollatzTwoWindowChallenge.oddCount k (n + 1)) : ℝ) / 2)) ∧ (∀ (k : ℕ), 1 ≤ k → (↑(k.choose ⌈Real.log 2 / Real.log 3 * (↑k : ℝ)⌉₊) : ℝ) / (↑k : ℝ) ≤ (↑(CollatzTwoWindowChallenge.firstWindowSurvivors k).card : ℝ)) ∧ (∀ (k : ℕ), 10 ≤ k → ∀ (β : Type) [inst : DecidableEq β] (A : Finset ℕ), CollatzTwoWindowChallenge.firstWindowSurvivors k ⊆ A → ∀ (S : Finset β), 1 ≤ S.card → ∀ (f : ℕ → β), 2 ^ (CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 * (↑k : ℝ) - Real.logb 2 ((↑k : ℝ) + 1) - 1) ≤ √((↑S.card : ℝ) * (↑(CollatzTwoWindowChallenge.collisionCount A f) : ℝ))) ∧ 4749775 / 10 ^ 7 < CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 ∧ CollatzTwoWindowChallenge.binEntropy (Real.log 2 / Real.log 3) / 2 < 474978 / 10 ^ 6"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "statement": "have p := Real.log 2 / Real.log 3;\nhave σ := 1 / 10 ^ 7;\n(have δ := 103 / 10000;\n  have d_r := 806 / 100000;\n  ∃ (ξ_s : ℝ), 0 < ξ_s ∧ ξ_s < 2 * (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ) * (1 - CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ) ∧ CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ_s = CollatzTwoWindowChallenge.contFarMenu σ δ d_r p ξ_s ∧ (∀ (ξ' : ℝ), 0 < ξ' → ξ' < 2 * (CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ) * (1 - CollatzTwoWindowChallenge.sliceSuf σ δ d_r p / CollatzTwoWindowChallenge.sliceLen σ δ) → CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ' = CollatzTwoWindowChallenge.contFarMenu σ δ d_r p ξ' → ξ' = ξ_s) ∧ 944756372 / 10 ^ 9 < CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ_s ∧ CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ_s < 944756373 / 10 ^ 9 ∧ 94476 / 10 ^ 5 - CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ_s < 363 / 10 ^ 8 ∧ 94475578 / 10 ^ 8 < CollatzTwoWindowChallenge.contDirect σ δ d_r p ∧ ∀ (x y ξ w₁ w₀ q z₂ : ℝ), 0 < x → x < 1 → 0 < y → y < 1 → 0 < w₁ → w₁ < 1 → 0 < w₀ → w₀ < 1 → w₁ + w₀ ≤ 1 → 0 < q → q < 1 → 0 < z₂ → z₂ < 1 → CollatzTwoWindowChallenge.contNearMenu σ δ d_r p ξ_s ≤ max ((CollatzTwoWindowChallenge.sliceNear σ δ d_r p x y ξ w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar σ δ d_r p x ξ q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) ∧\n  ∀ (x y ξ w₁ w₀ q z₂ : ℝ), 0 < x → x < 1 → 0 < y → y < 1 → 0 < w₁ → w₁ < 1 → 0 < w₀ → w₀ < 1 → w₁ + w₀ ≤ 1 → 0 < q → q < 1 → 0 < z₂ → z₂ < 1 → 94475618 / 10 ^ 8 < min (CollatzTwoWindowChallenge.sliceDirect σ (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear σ (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x y ξ w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (10300 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar σ (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x ξ q + CollatzTwoWindowChallenge.sliceMenu (10300 / 10 ^ 6) p z₂) / 2))",
+      "statement_sha256": "19887c32dcb2ddefec75f8b24f5da4c24ee1f1a6343f83514213ff85ec65fc34"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "statement": "have p := Real.log 2 / Real.log 3;\n(CollatzTwoWindowChallenge.ef2013Cap 20000000 < 10 ^ 58 ∧ CollatzTwoWindowChallenge.ef2013Cap 20000 < 10 ^ 43 ∧ CollatzTwoWindowChallenge.ef2013Cap 2000 < 10 ^ 38 ∧ CollatzTwoWindowChallenge.ef2013Cap 400 < 10 ^ 34 ∧ CollatzTwoWindowChallenge.ef2013Cap 200 < 10 ^ 32 ∧ CollatzTwoWindowChallenge.ef2013Cap 200 < 3 * 10 ^ 32 ∧ 10 ^ 10 < CollatzTwoWindowChallenge.ef2013Cap 20000 / CollatzTwoWindowChallenge.ef2013Cap 200 ∧ 4 * 20000 = 80000 ∧ 4 * 200 = 800) ∧ (∀ (δ d_r : ℝ), -(1 / 10 ^ 7) ≤ δ ∧ δ ≤ 12 / 1000 → -(1 / 10 ^ 7) ≤ d_r ∧ d_r ≤ 1 → (∃ (x : ℝ) (y : ℝ) (xi : ℝ) (w₁ : ℝ) (w₀ : ℝ) (q : ℝ) (z₂ : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ 0 < xi ∧ xi < 1 ∧ 0 < w₁ ∧ w₁ < 1 ∧ 0 < w₀ ∧ w₀ < 1 ∧ w₁ + w₀ ≤ 1 ∧ 0 < q ∧ q < 1 ∧ 1 / 2 ≤ z₂ ∧ z₂ < 1 ∧ min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 7) δ d_r p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 7) δ d_r p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 7) δ d_r p x xi q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) < 94476 / 10 ^ 5) ∧ (∃ (x : ℝ) (y : ℝ) (xi : ℝ) (w₁ : ℝ) (w₀ : ℝ) (q : ℝ) (z₂ : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ 0 < xi ∧ xi < 1 ∧ 0 < w₁ ∧ w₁ < 1 ∧ 0 < w₀ ∧ w₀ < 1 ∧ w₁ + w₀ ≤ 1 ∧ 0 < q ∧ q < 1 ∧ 1 / 2 ≤ z₂ ∧ z₂ < 1 ∧ min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 4) δ d_r p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 4) δ d_r p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 4) δ d_r p x xi q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) < 9449 / 10000) ∧ (∃ (x : ℝ) (y : ℝ) (xi : ℝ) (w₁ : ℝ) (w₀ : ℝ) (q : ℝ) (z₂ : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ 0 < xi ∧ xi < 1 ∧ 0 < w₁ ∧ w₁ < 1 ∧ 0 < w₀ ∧ w₀ < 1 ∧ w₁ + w₀ ≤ 1 ∧ 0 < q ∧ q < 1 ∧ 1 / 2 ≤ z₂ ∧ z₂ < 1 ∧ min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 3) δ d_r p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 3) δ d_r p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 3) δ d_r p x xi q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) < 9452 / 10000) ∧ (∃ (x : ℝ) (y : ℝ) (xi : ℝ) (w₁ : ℝ) (w₀ : ℝ) (q : ℝ) (z₂ : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ 0 < xi ∧ xi < 1 ∧ 0 < w₁ ∧ w₁ < 1 ∧ 0 < w₀ ∧ w₀ < 1 ∧ w₁ + w₀ ≤ 1 ∧ 0 < q ∧ q < 1 ∧ 1 / 2 ≤ z₂ ∧ z₂ < 1 ∧ min (CollatzTwoWindowChallenge.sliceDirect (5 / 10 ^ 3) δ d_r p x y) (max ((CollatzTwoWindowChallenge.sliceNear (5 / 10 ^ 3) δ d_r p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (5 / 10 ^ 3) δ d_r p x xi q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) < 9463 / 10000) ∧ ∃ (x : ℝ) (y : ℝ) (xi : ℝ) (w₁ : ℝ) (w₀ : ℝ) (q : ℝ) (z₂ : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ 0 < xi ∧ xi < 1 ∧ 0 < w₁ ∧ w₁ < 1 ∧ 0 < w₀ ∧ w₀ < 1 ∧ w₁ + w₀ ≤ 1 ∧ 0 < q ∧ q < 1 ∧ 1 / 2 ≤ z₂ ∧ z₂ < 1 ∧ min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 2) δ d_r p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 2) δ d_r p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 2) δ d_r p x xi q + CollatzTwoWindowChallenge.sliceMenu δ p z₂) / 2)) < 9476 / 10000) ∧ (2355 / 10 ^ 6 < CollatzTwoWindowChallenge.binEntropy p - 9476 / 10000 ∧ 40300000 * (584 / 10 ^ 13) < CollatzTwoWindowChallenge.binEntropy p - 9476 / 10000) ∧ (∀ (x y xi w₁ w₀ q z₂ : ℝ), 0 < x → x < 1 → 0 < y → y < 1 → 0 < w₁ → w₁ < 1 → 0 < w₀ → w₀ < 1 → w₁ + w₀ ≤ 1 → 0 < q → q < 1 → 0 < z₂ → z₂ < 1 → 94475618 / 10 ^ 8 < min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 7) (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 7) (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (10300 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 7) (10300 / 10 ^ 6) (8046 / 10 ^ 6) p x xi q + CollatzTwoWindowChallenge.sliceMenu (10300 / 10 ^ 6) p z₂) / 2)) ∧ 944783 / 10 ^ 6 < min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 4) (10219 / 10 ^ 6) (8483 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 4) (10219 / 10 ^ 6) (8483 / 10 ^ 6) p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (10219 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 4) (10219 / 10 ^ 6) (8483 / 10 ^ 6) p x xi q + CollatzTwoWindowChallenge.sliceMenu (10219 / 10 ^ 6) p z₂) / 2)) ∧ 945038 / 10 ^ 6 < min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 3) (9711 / 10 ^ 6) (8377 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 3) (9711 / 10 ^ 6) (8377 / 10 ^ 6) p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (9711 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 3) (9711 / 10 ^ 6) (8377 / 10 ^ 6) p x xi q + CollatzTwoWindowChallenge.sliceMenu (9711 / 10 ^ 6) p z₂) / 2)) ∧ 946162 / 10 ^ 6 < min (CollatzTwoWindowChallenge.sliceDirect (5 / 10 ^ 3) (7491 / 10 ^ 6) (7466 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear (5 / 10 ^ 3) (7491 / 10 ^ 6) (7466 / 10 ^ 6) p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (7491 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (5 / 10 ^ 3) (7491 / 10 ^ 6) (7466 / 10 ^ 6) p x xi q + CollatzTwoWindowChallenge.sliceMenu (7491 / 10 ^ 6) p z₂) / 2)) ∧ 947532 / 10 ^ 6 < min (CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 2) (4701 / 10 ^ 6) (6898 / 10 ^ 6) p x y) (max ((CollatzTwoWindowChallenge.sliceNear (1 / 10 ^ 2) (4701 / 10 ^ 6) (6898 / 10 ^ 6) p x y xi w₁ w₀ + CollatzTwoWindowChallenge.sliceMenu (4701 / 10 ^ 6) p z₂) / 2) ((CollatzTwoWindowChallenge.sliceFar (1 / 10 ^ 2) (4701 / 10 ^ 6) (6898 / 10 ^ 6) p x xi q + CollatzTwoWindowChallenge.sliceMenu (4701 / 10 ^ 6) p z₂) / 2))) ∧ ∃ (x : ℝ) (y : ℝ), 0 < x ∧ x < 1 ∧ 0 < y ∧ y < 1 ∧ CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 2) (66 / 10000) (400 / 100000) p x y < 94667843 / 10 ^ 8 ∧ 3277 / 10 ^ 6 < CollatzTwoWindowChallenge.binEntropy p - CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 2) (66 / 10000) (400 / 100000) p x y ∧ 56000000 * (584 / 10 ^ 13) < CollatzTwoWindowChallenge.binEntropy p - CollatzTwoWindowChallenge.sliceDirect (1 / 10 ^ 2) (66 / 10000) (400 / 100000) p x y",
+      "statement_sha256": "e6914d219f36565cbabaa9b27a1d359961324755b52e5bb43240086d2d4121f5"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.stage1Eligible_400290",
+      "statement": "CollatzTwoWindowChallenge.Stage1Eligible 400290 253363",
+      "statement_sha256": "88c260cadd361e0b17ca971a2feaca4bb19475243b446e6bcb816bfd8e042a2c"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
+      "statement": "∀ {q : ℝ}, 0 < q → q < 1 → ∀ (r L a d H : ℕ), ∑ u ∈ Finset.range (2 ^ L) with H ≤ CollatzTwoWindowChallenge.suffixHammingDist r L (a + u * 2 ^ r) (a + u * 2 ^ r + d), √(CollatzTwoWindowChallenge.suffixTiltedMass q r L (a + u * 2 ^ r) * CollatzTwoWindowChallenge.suffixTiltedMass q r L (a + u * 2 ^ r + d)) ≤ CollatzTwoWindowChallenge.couplingLambda q ^ H",
+      "statement_sha256": "eb64258e46ae3acd856491119853aff85224fb86e130cfb9c0c7e9d4cd2c9e93"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.three_mem_firstWindowSurvivors_one",
+      "statement": "3 ∈ CollatzTwoWindowChallenge.firstWindowSurvivors 1",
+      "statement_sha256": "4cd9fcad8fb3d07857cf5102cb2a7631f277601430dbc5695fd365abd1de906f"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.three_mem_stage1Survivors_one",
+      "statement": "3 ∈ CollatzTwoWindowChallenge.stage1Survivors 1",
+      "statement_sha256": "36c6439e8a5fec428cc811c7ecac39b21373a3b594f736fad7bec1ceaf24be29"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.three_mem_twoWindowSurvivors_one",
+      "statement": "3 ∈ CollatzTwoWindowChallenge.twoWindowSurvivors 1",
+      "statement_sha256": "62f6519d036cf6419c77f3ed5b235c5ad95cd5d84ec2e00f156a6ad08604362a"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.twoWindowEligible_200061",
+      "statement": "CollatzTwoWindowChallenge.TwoWindowEligible 200061 126225",
+      "statement_sha256": "a3b287a1a6ac41aa0be405c2d96ac97e2b23105cde3b68f12ca71ae8f0e1efed"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.two_pow_mul_iterate",
+      "statement": "∀ (k n : ℕ), 2 ^ k * CollatzTwoWindowChallenge.T^[k] n = 3 ^ CollatzTwoWindowChallenge.oddCount k n * n + CollatzTwoWindowChallenge.affineOffset k n",
+      "statement_sha256": "ee6c53ac04feb416b77f1ccd500ea3bb83174899a942819b9c8f4cbe8e78cf72"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "statement": "∀ {σ H₀ : ℝ} {k : ℕ}, σ = 1 / 10 ^ 4 ∨ σ = 1 / 10 ^ 7 → H₀ ≤ 2 ^ (49597 / 100000 * ↑(2 ^ 40)) → 2 ^ 40 ≤ k → CollatzTwoWindowChallenge.HasWrapSeparation σ k ∨ ∃ (X : ℤ) (Z : ℤ), X ≠ 0 ∧ Z ≠ 0 ∧ X ≠ Z ∧ H₀ ≤ max |↑X / ↑↑(X.gcd Z)| |↑Z / ↑↑(X.gcd Z)| ∧ CollatzTwoWindowChallenge.threePlaceProduct X Z < (↑(X / ↑(X.gcd Z)) ^ 2 + ↑(Z / ↑(X.gcd Z)) ^ 2) ^ (-(σ / 2) / 2) ∧ |↑X| ≤ 2 ^ (150801 / 100000 * ↑k) ∧ |↑Z / ↑X - 1| ≤ 2 ^ (-(49597 / 100000) * ↑k)",
+      "statement_sha256": "f438a9ed517bf5a5f23181561cfc00d39636f5e8004e0cda367021479446f828",
+      "statement_typed": "∀ {σ H₀ : ℝ} {k : ℕ}, σ = 1 / 10 ^ 4 ∨ σ = 1 / 10 ^ 7 → H₀ ≤ 2 ^ (49597 / 100000 * (↑(2 ^ 40) : ℝ)) → 2 ^ 40 ≤ k → CollatzTwoWindowChallenge.HasWrapSeparation σ k ∨ ∃ (X : ℤ) (Z : ℤ), X ≠ 0 ∧ Z ≠ 0 ∧ X ≠ Z ∧ H₀ ≤ max |(↑X : ℝ) / (↑(↑(X.gcd Z) : ℤ) : ℝ)| |(↑Z : ℝ) / (↑(↑(X.gcd Z) : ℤ) : ℝ)| ∧ CollatzTwoWindowChallenge.threePlaceProduct X Z < ((↑(X / (↑(X.gcd Z) : ℤ)) : ℝ) ^ 2 + (↑(Z / (↑(X.gcd Z) : ℤ)) : ℝ) ^ 2) ^ (-(σ / 2) / 2) ∧ |(↑X : ℝ)| ≤ 2 ^ (150801 / 100000 * (↑k : ℝ)) ∧ |(↑Z : ℝ) / (↑X : ℝ) - 1| ≤ 2 ^ (-(49597 / 100000) * (↑k : ℝ))"
+    },
+    {
+      "name": "CollatzTwoWindowChallenge.zero_mem_candidateShifts",
+      "statement": "∀ (k s m : ℕ) (e : ℝ), 0 ∈ CollatzTwoWindowChallenge.candidateShifts k s m e",
+      "statement_sha256": "bf2361b47a5eb7873c21c8a6038d10ae71a00578f1d7d4c2e682bcba46301949"
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "schema_version": 2,
+  "target": "CollatzTwoWindow",
+  "sources_sha256": "3a7f2a2f8dbe8506856f1baaf4cdf2bbe2a1e6f1713665a14c47141be5d0fd9b",
+  "packet_sha256": "0d255647363d558b1d4021ce9744e9e6e9e63b07829f736ec5492f91a56b2223",
+  "first_reading_sha256": "b43bad29f0e045e8e6b0e091ddffe1e102df5bd59f0c3b6f1279f75eafb57e9f",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "b43bad29f0e045e8e6b0e091ddffe1e102df5bd59f0c3b6f1279f75eafb57e9f"
+    }
+  ],
+  "scope": "The 19 compared theorems of Challenge.lean (namespace CollatzTwoWindowChallenge), backed by 308 verified declarations in Verify.lean across 19 .lean files (289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations). They cover all 10 of 10 Draft 3 mathematical topics: 11 numbered results (Theorems 1, 2, 4; Propositions 5, 6(a), 6(b); Lemmas 10-14) and 8 definition-instance non-vacuity checks, superseding the 7/10 baseline of paper/draft3/trust-boundary.json. Theorems 1, 2 and 4 are conditional on the sole cited external literature hypothesis ThreePlaceSubspaceHypothesis (external_literature_not_in_mathlib); every other compared theorem is unconditional. Instantiating (H0, R) from Evertse-Ferretti (2013, Theorem 3.1) and linking ef2013Cap to R remain outside Lean.",
+  "external_hypotheses": [
+    {
+      "name": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "W. M. Schmidt, Norm form equations, Ann. of Math. (2) 96 (1972), 526-551; W. M. Schmidt, The subspace theorem in diophantine approximations, Compositio Math. 69 (1989), 121-173; H. P. Schlickewei, J. reine angew. Math. 406 (1990), 44-108 (doi:10.1515/crll.1990.406.44) and Compositio Math. 82 (1992), 245-273; J.-H. Evertse, An improvement of the quantitative Subspace theorem, Compositio Math. 101 (1996), 225-311; J.-H. Evertse and R. G. Ferretti, A further improvement of the Quantitative Subspace Theorem, Ann. of Math. (2) 177 (2013), no. 2, 513-590, Theorem 3.1, pp. 522-525, doi:10.4007/annals.2013.177.2.4 (instance n = 2, S = {infinity, 2, 3}, forms X - Z, Z at infinity and X, Z at 2 and 3, all with determinant 1).",
+      "barrier": "The quantitative S-adic Subspace Theorem is not in Mathlib: proving it needs adelic geometry of numbers, Schmidt successive-minima filtrations, Roth lemma and Vojta index machinery, and the Evertse-Ferretti quantitative subspace counting (BARRIERS.md, \"Sole Irreducible External Mathematical Barrier\"). The structure states only the result for n = 2, S = {infinity, 2, 3} on primitive integer pairs, with no Collatz, parity-word, coding or coupling content; every original reduction to it (wrap_separation_failure_witness and the master-theorem assembly) is proved in Lean. Instantiating (H0, R) and linking ef2013Cap to R stay outside Lean, as claims.md 1.3 and BARRIERS.md declare.",
+      "used_by": [
+        "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+        "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+        "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "informal_statement": "Assuming solely `Subspace₃(1 / 20,000,000, H₀, R)` with `H₀ ≤ 2^{(49597 / 100000) · 2^{40}}`, there exist `R` integer band endpoints `K_i ≥ 2^{40}` (`i ∈ Fin R`) such that: (i) for every integer `k ≥ 2^{40}` outside `⋃_i [K_i, 3.041 K_i]`, `shellNeverDrops(k) ≤ 2^{0.94476 k}`; (ii) for every integer `X ≥ 2^{2 · 2^{40}}` outside `⋃_i [2^{K_i}, (2^{K_i})^{3.06}]`, `N_T(X) ≤ 5 X^{0.94476}`; (iii) for every real `X₁ ≥ 2^{2 · 2^{40}}`, there exists an integer `x ∈ [X₁, X₁^{3.2^{R + 1}}]` with `N_T(x) ≤ 5 x^{0.94476}`; and (iv) there exists a constant `C > 0` such that `N_T(X) ≤ C X^{0.94476}` for every integer `X ≥ 1`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+      "lean_statement_sha256": "4001cd74bb8f4d0b85da01f7483f774bd2aba95dc3b27561cc433bc27a710d67",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.collatz_two_window_tight_094476_master_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 rendering, kernel statement and claims.md agree term by term: binders {H0 : R} {R : N}, the single cap hH0 : H0 <= 2^((49597/100000)*2^40) (upper bound only; a smaller H0 makes hsub a stronger assumption, so the weakest instance is the cap itself, which exceeds the Evertse-Ferretti H0 quoted in claims.md section 1.3), and hsub : ThreePlaceSubspaceHypothesis (1/20000000) H0 R with delta = sigma/2 for sigma = 10^-7, matching the exponent -(sigma/2)/2 produced by wrap_separation_failure_witness. It asserts: exists leftEnds : Fin R -> N with every leftEnds i >= 2^40; (i) shell bound 2^(0.94476 k) for every k >= 2^40 outside all [K_i, 3.041 K_i] (both ends inclusive, real comparison); (ii) N_T X <= 5 X^0.94476 for every natural X >= 2^(2*2^40) outside all [2^K_i, (2^K_i)^3.06]; (iii) every real X1 >= 2^(2*2^40) has a natural x in [X1, X1^(3.2^(R+1))] with N_T x <= 5 x^0.94476; (iv) exists C > 0 with N_T X <= C X^0.94476 for every X >= 1. The R of the band count is the R of hsub, as claimed. N_T counts Finset.Icc 1 X (so n = 0 is excluded) and NeverDrops uses the weak inequality n <= T^[j] n for j >= 1, so the trivial cycle n = 1 is counted; including it can only make the upper bounds harder, so the convention strengthens rather than weakens the statement. hsub is the sole external hypothesis (registered in external_hypotheses); non-vacuity of the remaining binders is witnessed in Sanity.lean."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "informal_statement": "Assuming solely `Subspace₃(1 / 20,000, H₀, R)` with `H₀ ≤ 2^{(49597 / 100000) · 2^{40}}`, there exist `R` integer band endpoints `K_i ≥ 2^{40}` (`i ∈ Fin R`) such that: (i) for every integer `k ≥ 2^{40}` outside `⋃_i [K_i, 3.041 K_i]`, `shellNeverDrops(k) ≤ 2^{0.945 k}`; (ii) for every integer `X ≥ 2^{2 · 2^{40}}` outside `⋃_i [2^{K_i}, (2^{K_i})^{3.06}]`, `N_T(X) ≤ 5 X^{0.945}`; (iii) for every real `X₁ ≥ 2^{2 · 2^{40}}`, there exists an integer `x ∈ [X₁, X₁^{3.2^{R + 1}}]` with `N_T(x) ≤ 5 x^{0.945}`; and (iv) there exists a constant `C > 0` such that `N_T(X) ≤ C X^{0.945}` for every integer `X ≥ 1`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+      "lean_statement_sha256": "753cf567660a4c7a6d1a40f7f66ec85bcdf9fca94260bd2c5bea359c6061870e",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.collatz_two_window_wide_0945_master_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 rendering, kernel statement and claims.md agree term by term: binders {H0 : R} {R : N}, the single cap hH0 : H0 <= 2^((49597/100000)*2^40) (upper bound only; a smaller H0 makes hsub a stronger assumption, so the weakest instance is the cap itself, which exceeds the Evertse-Ferretti H0 quoted in claims.md section 1.3), and hsub : ThreePlaceSubspaceHypothesis (1/20000) H0 R with delta = sigma/2 for sigma = 10^-4, matching the exponent -(sigma/2)/2 produced by wrap_separation_failure_witness. It asserts: exists leftEnds : Fin R -> N with every leftEnds i >= 2^40; (i) shell bound 2^(0.945 k) for every k >= 2^40 outside all [K_i, 3.041 K_i] (both ends inclusive, real comparison); (ii) N_T X <= 5 X^0.945 for every natural X >= 2^(2*2^40) outside all [2^K_i, (2^K_i)^3.06]; (iii) every real X1 >= 2^(2*2^40) has a natural x in [X1, X1^(3.2^(R+1))] with N_T x <= 5 x^0.945; (iv) exists C > 0 with N_T X <= C X^0.945 for every X >= 1. The R of the band count is the R of hsub, as claimed. N_T counts Finset.Icc 1 X (so n = 0 is excluded) and NeverDrops uses the weak inequality n <= T^[j] n for j >= 1, so the trivial cycle n = 1 is counted; including it can only make the upper bounds harder, so the convention strengthens rather than weakens the statement. hsub is the sole external hypothesis (registered in external_hypotheses); non-vacuity of the remaining binders is witnessed in Sanity.lean."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": true,
+      "informal_statement": "Unconditionally, for every integer `k ≥ 24`, `shellNeverDrops(k) ≤ 2^{(94995558 / 10^8) k}` (i.e., `2^{0.94995558 k}`).",
+      "lean_theorem": "CollatzTwoWindowChallenge.all_shell_neverDrops_le",
+      "lean_statement_sha256": "d9cef8ce0ecef3ccae0a9f59ecd3e239a6be501044ccc54a2ee159733b8f267f",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.all_shell_neverDrops_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unconditional; binder k with 24 <= k, bound (shellNeverDrops k : R) <= 2^((94995558/10^8) k), identical to claims.md Claim 3 and to the blind rendering. shellNeverDrops filters Finset.Ico (2^k) (2^(k+1)) by NeverDrops (weak inequality, j >= 1). The exponent 0.94995558 is above H2(log_3 2) = 0.9499555272 (recomputed), so it is the one-window entropy rate plus 5.3e-8."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "informal_statement": "Unconditionally, for all natural numbers `k` and `n`, `2^k · T^k(n) = 3^{s_k(n)} · n + B_k(n)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.two_pow_mul_iterate",
+      "lean_statement_sha256": "ee6c53ac04feb416b77f1ccd500ea3bb83174899a942819b9c8f4cbe8e78cf72",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.two_pow_mul_iterate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unconditional identity in N: 2^k * T^[k] n = 3^(oddCount k n) * n + affineOffset k n for all k, n. The recursions for oddCount (adds 1 when T^[k] n is odd) and affineOffset (B_{k+1} = 3 B_k + 2^k on an odd step) match claims.md section 1.1, and the induction step was re-derived by hand; brute force k < 14, n < 400 agrees. No subtraction or division in the statement."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "informal_statement": "Unconditionally, for every natural number `k`, the map `r ↦ parityWord k (2^k + r)` from `Fin (2^k)` to `Fin k → Bool` is a bijection.",
+      "lean_theorem": "CollatzTwoWindowChallenge.parityWord_bijective_shell",
+      "lean_statement_sha256": "0b3d09302da25996d864bfe985d2d131dac459d389c0666a6d0aa4f316ecaee7",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.parityWord_bijective_shell_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unconditional: Function.Bijective (fun r : Fin (2^k) => parityWord k (2^k + r.val)) for every k, matching claims.md Claim 5 verbatim (domain Fin (2^k), codomain Fin k -> Bool, equal cardinalities 2^k). Blind rendering identical. Brute force k < 15 agrees."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "informal_statement": "Unconditionally, for every real `q ∈ (0, 1)` and all natural numbers `r, L, a, d, H`, the sum over `u ∈ {0, …, 2^L - 1}` with `suffixHammingDist r L (a + u 2^r) (a + u 2^r + d) ≥ H` of `√(suffixTiltedMass q r L (a + u 2^r) · suffixTiltedMass q r L (a + u 2^r + d))` is at most `(λ(q))^H`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
+      "lean_statement_sha256": "eb64258e46ae3acd856491119853aff85224fb86e130cfb9c0c7e9d4cd2c9e93",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.suffix_shifted_bernoulli_far_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unconditional; 0 < q < 1 strict and naturals r, L, a, d, H. Sum over u in Finset.range (2^L) filtered by H <= suffixHammingDist r L (a + u 2^r) (a + u 2^r + d) of Real.sqrt of the product of the two suffix tilted masses is <= couplingLambda q ^ H = (2 sqrt(q(1-q)))^H. Matches claims.md Claim 6 term by term (progression step 2^r, shift d >= 0 natural, weak filter). tiltedMass uses k - oddCount k n in N, which never truncates since oddCount k n <= k. Brute force over a small grid agrees to 2.2e-16."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "informal_statement": "**Sanity 1 (`NeverDrops 1`):** `1` has infinite stopping time under `T` (`T(1) = 2`, `T(2) = 1`, so `T^j(1) ≥ 1` for all `j ≥ 1`).",
+      "lean_theorem": "CollatzTwoWindowChallenge.neverDrops_one",
+      "lean_statement_sha256": "796965ea4bec3a0cf5b84d5c76049968fc86b88b64fe95ccbdd10eb5b7810afc",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.neverDrops_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "NeverDrops 1 unfolds to forall j, 1 <= j -> 1 <= T^[j] 1 (two kernel binders, witnessed by neverDrops_one_nonvacuous). True via the 1 -> 2 -> 1 cycle and the weak inequality, exactly as claims.md Sanity 1 states. Definition-instance check, not a numbered result."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "informal_statement": "**Sanity 2 (`¬ NeverDrops 3`):** `3` has finite stopping time under `T` (`T^4(3) = 2 < 3`).",
+      "lean_theorem": "CollatzTwoWindowChallenge.not_neverDrops_three",
+      "lean_statement_sha256": "1fdbd9a31431c1cb4d40a680b90168c7aa1aebc92b4e8db8f03dbc1a1beb10a5",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed statement not NeverDrops 3; T^[4] 3 = 2 < 3 (3 -> 5 -> 8 -> 4 -> 2), matching claims.md Sanity 2. Binder-free, so no witness is named."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": true,
+      "informal_statement": "Assuming solely `Subspace₃(1 / 20,000, H₀, R)` with `H₀ ≤ 2^{(49597 / 100000) · 2^{40}}`, there exist `k₀ ≥ 1` and `C > 0` such that `#𝒩_k ≤ C · 2^{0.9484 k}` for every `k ≥ k₀`, and there exists `C > 0` such that `N_T(X) ≤ C · X^{0.9484}` for every integer `X ≥ 1`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+      "lean_statement_sha256": "f86a4983bf1c5d12b100a6e543c907a64bac4113621008af0709e70f5d26939d",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.collatz_stage1_fixed_height_master_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binders {H0 : R} {R : N}, hH0 : H0 <= 2^((49597/100000)*2^40) and hsub : ThreePlaceSubspaceHypothesis (1/20000) H0 R, matching claims.md Claim 7 (Theorem 4, which names Subspace3(1/20000, H0, R) explicitly, closing the Draft 3 N1 disclosure item). It asserts: (exists k0 >= 1, exists C > 0, forall k >= k0, #stage1Survivors k <= C 2^(0.9484 k)) and (exists C > 0, forall X >= 1, N_T X <= C X^0.9484), two independent constants as claimed. stage1Survivors uses j <= k + (515 k)/1000 (Nat floor = floor(0.515 k)) and the height threshold 2^((1 - 10^-7) k), exactly as section 1.4 defines the set."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "Unconditionally, with `p = ln 2 / ln 3`, `H = H_2(p)`, and `θ = 1 - H`: (a) Any rank `k₀` above which candidate shifts inject modulo `2^r` for all eligible slices exceeds `200,061` (two-window `σ = 10^{-4}`), `400,290` (Stage-1 `ρ₁ = 0.4882501`), `92,000,000` (two-window `σ = 10^{-7}`), and `290,000,000` (Stage-1 `ρ₁ = 0.4882002`); and at `k = 300,000,000`, for every `s` with `3^s ≥ 2^{(1 - 10^{-7}) k}`, `#candidateShifts(k, s, ⌊0.508 k⌋, 10^{-7}) / 2^{twoWindowSplitR(10^{-7}, k, s)} < 2^{-56}`. (b) For all `k, a, b ∈ ℕ`, `⌊H k⌋ ≤ k` and `(a - b) mod 2^k ∈ G_k` holds iff `parityWord ⌊H k⌋ a = parityWord ⌊H k⌋ b`; there exist `p_*, q_* ∈ (0, 1)` satisfying `p_* = q_*² / (q_*² + (1 - q_*)²)` and `H p_* + θ q_* = p` maximizing `H H_2(u) + 2 θ H_2(v)` over `u, v ∈ [0, 1]` with `H u + θ v = p`, with `q_* ∈ (0.5683675, 0.5683676)`, `E = H H_2(p_*) + 2 θ H_2(q_*) ∈ (0.998695, 0.998698)` exceeding `1 - θ²`, `P_k ≤ 2 (k + 1) 2^{E k}` for all `k`, `c 2^{E k} ≤ (k + 1)^6 P_k` for some `c > 0` and all `k ≥ k₀`, and `(log_2 P_k) / k → E` as `k → ∞`; for every `t ∈ ℕ`, `T^3(8t + 4) = T^3(8t + 5) = 3t + 2`; and for every `k ≥ 3` and every real `u > 0`, `u (1 + u)^{k - 3} ≤ ∑_{0 ≤ n < 2^k} u^{(s_k(n) + s_k(n + 1)) / 2}`. (c) For every `k ≥ 1`, `C(k, ⌈p k⌉) / k ≤ #A_k`; for every `k ≥ 10`, every `A ⊇ A_k`, every nonempty finite set `S`, and every map `f : ℕ → β`, `2^{(H / 2) k - log_2(k + 1) - 1} ≤ √(|S| · C(A, f))`; and `H / 2 ∈ (0.4749775, 0.474978)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_limits",
+      "lean_statement_sha256": "83a4c898d0f82c92fad7d2674b13dab31c8197d3ca4307621546d5693338f9d4",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "All 12 conjuncts checked against claims.md Claim 8 and the blind rendering. (a) Four onset floors are stated as: every k0 such that CanInjectShifts holds for all eligible (k, s) with k >= k0 satisfies k0 > N, which is exactly \"any rank above which shifts inject exceeds N\"; parameters m = floor(0.508 k), r = twoWindowSplitR(sigma, k, s), e = 10^-7 for the two-window rows and m = floor(0.515 k), r = ceil(rho1 k) for the Stage-1 rows, consistent with section 1.4. The k = 300,000,000 cutoff quantifies every s with 3^s >= 2^((1-10^-7) k) and no upper bound on 3^s, as claimed (recomputed ratio about 2^-60.9 at the lowest s). (b) floor(H k) <= k and the ZMod (2^k) zmultiples (2^floor(Hk)) membership of a - b iff equal parity words of length floor(H k), for arbitrary naturals a, b (subtraction is in ZMod, never truncated); the saddle (p*, q*) with p* = q*^2/(q*^2+(1-q*)^2), H p* + theta q* = p, maximality over the closed square, q* in (0.5683675, 0.5683676) (recomputed 0.5683675657), E in (0.998695, 0.998698) (recomputed 0.9986963312) > 1 - theta^2; P_k <= 2(k+1)2^(E k) for all k, c 2^(E k) <= (k+1)^6 P_k eventually, and logb 2 P_k / k -> E (logb 0 and division by k = 0 are inert for a limit at top); T^3(8t+4) = T^3(8t+5) = 3t+2; shift-1 autocorrelation for k >= 3 and real u > 0 with k - 3 guarded. (c) C(k, ceil(p k))/k <= #A_k for k >= 1; the floor 2^((H/2)k - log2(k+1) - 1) <= sqrt(|S| C(A, f)) for k >= 10, A containing A_k, every nonempty S and every f, with S and f uncoupled exactly as claims.md states; it follows from the diagonal self-collisions C(A, f) >= |A| together with the cycle-lemma floor, which is precisely the \"self-collision floor\" content and is stronger than a version tied to S = f(A); H/2 in (0.4749775, 0.474978) (recomputed 0.4749777636)."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "**Sanity 3 (`3 ∈ 𝒩_1`):** `3` belongs to the Stage-1 fixed-height survivor set `stage1Survivors(1)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_stage1Survivors_one",
+      "lean_statement_sha256": "36c6439e8a5fec428cc811c7ecac39b21373a3b594f736fad7bec1ceaf24be29",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed: 3 in stage1Survivors 1. At k = 1 the window is j <= 1 + floor(0.515) = 1 and T^[j] 3 in {3, 5} >= 2^(1 - 10^-7). Matches claims.md Sanity 3; degenerate size, as the blind reading notes, acceptable for a definition-instance check."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "**Sanity 4 (`3 ∈ A_1`):** `3` belongs to the untrimmed first-window survivor set `firstWindowSurvivors(1)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_firstWindowSurvivors_one",
+      "lean_statement_sha256": "4cd9fcad8fb3d07857cf5102cb2a7631f277601430dbc5695fd365abd1de906f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed: 3 in firstWindowSurvivors 1 (3 in [2, 4); 1 <= 3^0 and 2 <= 3^1 since oddCount 1 3 = 1). Matches claims.md Sanity 4."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "**Sanity 5 (`0 ∈ candidateShifts`):** For all `k, s, m ∈ ℕ` and `e ∈ ℝ`, `0` belongs to `candidateShifts(k, s, m, e)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.zero_mem_candidateShifts",
+      "lean_statement_sha256": "bf2361b47a5eb7873c21c8a6038d10ae71a00578f1d7d4c2e682bcba46301949",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.zero_mem_candidateShifts_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For all k, s, m : N and e : R, (0 : Z) in candidateShifts k s m e: 0 lies in the open interval (-2^k, 2^k) and nu = 0 meets both conditions since shiftCenterBound > 0 and shiftRadius = k 2^(e k) >= 0. Matches claims.md Sanity 5 verbatim, including e ranging over all reals."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "**Sanity 6 (`TwoWindowEligible 200061 126225`):** The witness slice `(k, s) = (200061, 126225)` satisfies `TwoWindowEligible(200061, 126225)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.twoWindowEligible_200061",
+      "lean_statement_sha256": "a3b287a1a6ac41aa0be405c2d96ac97e2b23105cde3b68f12ca71ae8f0e1efed",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed: TwoWindowEligible 200061 126225, i.e. 2^((1-10^-7) 200061) <= 3^126225 < 2^(1.012 * 200061). Recomputed log2 3^s = 200061.8917 against bounds 200060.9800 and 202461.7320. Matches claims.md Sanity 6."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "**Sanity 7 (`Stage1Eligible 400290 253363`):** The witness slice `(k, s) = (400290, 253363)` satisfies `Stage1Eligible(400290, 253363)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.stage1Eligible_400290",
+      "lean_statement_sha256": "88c260cadd361e0b17ca971a2feaca4bb19475243b446e6bcb816bfd8e042a2c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed: Stage1Eligible 400290 253363, i.e. 2^((1-10^-7) 400290) <= 3^253363 <= 2^(1.0032 * 400290). Recomputed log2 3^s = 401570.8541 against upper bound 401570.928 (slack 0.074) and lower bound 400289.9600. Matches claims.md Sanity 7."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "Unconditionally, for `σ ∈ {10^{-4}, 10^{-7}}`, `H₀ ≤ 2^{(49597 / 100000) · 2^{40}}`, and every integer shell `k ≥ 2^{40}`, either `Sep_σ(k)` (`HasWrapSeparation σ k`) holds or there exist nonzero integers `X ≠ Z` such that, letting `g = gcd(|X|, |Z|)`, `max(|X / g|, |Z / g|) ≥ H₀`, `threePlaceProduct(X, Z) < ((X / g)² + (Z / g)²)^{-(σ / 2) / 2}`, `|X| ≤ 2^{1.50801 k}`, and `|Z / X - 1| ≤ 2^{-0.49597 k}`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "lean_statement_sha256": "f438a9ed517bf5a5f23181561cfc00d39636f5e8004e0cda367021479446f828",
+      "nonvacuous_witness": "CollatzTwoWindowSanity.wrap_separation_failure_witness_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unconditional disjunction, binders sigma in {10^-4, 10^-7}, H0 <= 2^((49597/100000)*2^40), k >= 2^40: HasWrapSeparation sigma k or exists X, Z : Z with X != 0, Z != 0, X != Z, H0 <= max |X/g| |Z/g| (real division by g = Int.gcd X Z, exact and g >= 1 because X != 0), threePlaceProduct X Z < ((X/g)^2 + (Z/g)^2)^(-(sigma/2)/2) (Int division, exact), |X| <= 2^(1.50801 k), |Z/X - 1| <= 2^(-0.49597 k). Matches claims.md Claim 9 verbatim. HasWrapSeparation is the single shift congruence ((n1' - n1) mod 2^r) = ((n2' - n2) mod 2^r) on Int-cast differences (Euclidean emod, no Nat truncation), as claims.md section 1.4 and the RED-1 erratum item (claims.md section 4) require. Because threePlaceProduct(gx, gz) >= threePlaceProduct(x, z) for g >= 1, the primitive pair (X/g, Z/g) satisfies every covers premise of ThreePlaceSubspaceHypothesis at delta = sigma/2."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "**Sanity 8 (`3 ∈ S_1`):** `3` belongs to the two-window product-prefix survivor set `twoWindowSurvivors(1)`.",
+      "lean_theorem": "CollatzTwoWindowChallenge.three_mem_twoWindowSurvivors_one",
+      "lean_statement_sha256": "62f6519d036cf6419c77f3ed5b235c5ad95cd5d84ec2e00f156a6ad08604362a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed: 3 in twoWindowSurvivors 1. At k = 1 the window is i <= 1 + floor(0.508) = 1 and 2^((1-10^-7) i) <= 3^(oddCount i 3) holds for i = 0, 1. Matches claims.md Sanity 8; the second window is empty at k = 1, which is acceptable for a definition-instance check."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": true,
+      "informal_statement": "Unconditionally, at `σ = 10^{-7}` and `p = ln 2 / ln 3`: 1. At the critical ridge `(δ, d_r) = (0.01030, 0.00806)`, letting `y = J / ℓ`, there exists a unique crossing `ξ_* ∈ (0, 2 y (1 - y))` where `contNearMenu(σ, δ, d_r, p, ξ_*) = contFarMenu(σ, δ, d_r, p, ξ_*)`, satisfying `0.944756372 < contNearMenu(σ, δ, d_r, p, ξ_*) < 0.944756373` (hence collision-branch gap `0.94476 - V_coll < 3.63 × 10^{-6}`), `contDirect(σ, δ, d_r, p) > 0.94475578`, and `V_coll ≤ max((N + M₂)/2, (F + M₂)/2)` over all valid collision tilt tuples `(x, y, ξ, w₁, w₀, q, z₂)` (`x, y, w₁, w₀, q, z₂ ∈ (0, 1)`, `w₁ + w₀ ≤ 1`, `ξ ∈ ℝ`). 2. At the balanced minimax ridge `(δ, d_r) = (0.010300, 0.008046)`, for every valid tilt tuple `(x, y, ξ, w₁, w₀, q, z₂)` (`x, y, w₁, w₀, q, z₂ ∈ (0, 1)`, `w₁ + w₀ ≤ 1`, `ξ ∈ ℝ`), the full two-window slice exponent satisfies `min(U, max((N + M₂)/2, (F + M₂)/2)) > 0.94475618` (certifying scheme-level sharpness `0.94476 - V_scheme < 3.82 × 10^{-6} < 4.5 × 10^{-6}`).",
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "lean_statement_sha256": "19887c32dcb2ddefec75f8b24f5da4c24ee1f1a6343f83514213ff85ec65fc34",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Part 1 at sigma = 10^-7, (delta, d_r) = (0.0103, 0.00806): exists xi* in (0, 2y(1-y)) with y = sliceSuf/sliceLen, contNearMenu = contFarMenu at xi*, uniqueness of the crossing on that open interval, 0.944756372 < contNearMenu(xi*) < 0.944756373, 0.94476 - contNearMenu(xi*) < 3.63e-6, contDirect > 0.94475578, and contNearMenu(xi*) <= max((N+M2)/2, (F+M2)/2) for every tuple with x, y, w1, w0, q, z2 in (0, 1), w1 + w0 <= 1 and xi unrestricted in R, exactly as claims.md Claim 10 item 1 states. Part 2 at (0.010300, 0.008046): 0.94475618 < min(U, max(...)) for every such tuple, as item 2 states. Recomputed: one crossing at xi* = 0.3637702676, V_coll = 0.94475637267, contDirect = 0.94475578051 (margin about 5e-12), balanced-ridge min = 0.94475618119. The parenthetical 3.82e-6 scheme gap follows arithmetically from Part 2. The universal clause is kept true for xi outside the crossing range by the w1 + w0 <= 1 constraint, as the blind reading observed."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": true,
+      "informal_statement": "Unconditionally, with `p = ln 2 / ln 3`, across the five Subspace slacks `σ ∈ {10^{-7}, 10^{-4}, 10^{-3}, 5 · 10^{-3}, 10^{-2}}`: 1. **Transcribed Evertse–Ferretti line-cap arithmetic:** `ef2013Cap(20,000,000) < 10^{58}`, `ef2013Cap(20,000) < 10^{43}`, `ef2013Cap(2,000) < 10^{38}`, `ef2013Cap(400) < 10^{34}`, `ef2013Cap(200) < 10^{32} < 3 · 10^{32}`, `ef2013Cap(20,000) / ef2013Cap(200) > 10^{10}`, `4 · 20,000 = 80,000`, and `4 · 200 = 800`. 2. **Uniform 2D covers across all five slacks:** For every `(δ, d_r) ∈ [-10^{-7}, 0.012] × [-10^{-7}, 1]` and each `σ ∈ {10^{-7}, 10^{-4}, 10^{-3}, 5 · 10^{-3}, 10^{-2}}`, there exists a valid tilt tuple `(x, y, ξ, w₁, w₀, q, z₂)` (`x, y, ξ, w₁, w₀, q ∈ (0, 1)`, `w₁ + w₀ ≤ 1`, `z₂ ∈ [1/2, 1)`) giving `min(U, max((N + M₂)/2, (F + M₂)/2))` strictly below `0.94476`, `0.9449`, `0.9452`, `0.9463`, and `0.9476` respectively. 3. **Uniform 2D saving at `σ = 10^{-2}`:** `H_2(p) - 0.9476 > 0.002355` and `H_2(p) - 0.9476 > 40,300,000 × (5.84 × 10^{-11})` (`> 4.03 × 10^7 ×` Nashida's saving). 4. **Matching global 2D minimax ridge peak lower bounds across all five slacks:** For every valid tilt tuple (`x, y, w₁, w₀, q, z₂ ∈ (0, 1)`, `w₁ + w₀ ≤ 1`, `ξ ∈ ℝ`), `min(U, max((N + M₂)/2, (F + M₂)/2))` strictly exceeds `0.94475618` at `(σ, δ, d_r) = (10^{-7}, 0.010300, 0.008046)`, `0.944783` at `(10^{-4}, 0.010219, 0.008483)`, `0.945038` at `(10^{-3}, 0.009711, 0.008377)`, `0.946162` at `(5 · 10^{-3}, 0.007491, 0.007466)`, and `0.947532` at `(10^{-2}, 0.004701, 0.006898)` (settling negatively the question of whether a uniform 2D cover below `0.947` exists at `σ = 10^{-2}`). 5. **Labeled single-slice direct-branch evaluation at `(0.00660, 0.00400)`, `σ = 10^{-2}`:** There exist `x, y ∈ (0, 1)` with `sliceDirect(10^{-2}, 0.00660, 0.00400, p, x, y) < 94667843 / 10^8`, giving a single-slice direct difference `H_2(p) - sliceDirect > 0.003277 > 56,000,000 × (5.84 × 10^{-11})` (this is a single-slice direct-branch value only and does not yield a uniform 2D saving).",
+      "lean_theorem": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "lean_statement_sha256": "e6914d219f36565cbabaa9b27a1d359961324755b52e5bb43240086d2d4121f5",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Five blocks, each matching claims.md Claim 11 items 1-5. (1) ef2013Cap(Q) arithmetic for Q in {20000000, 20000, 2000, 400, 200} (recomputed 4.95e57, 2.00e42, 1.31e37, 2.92e33, 7.65e31; ratio 2.6e10 > 10^10) plus the stated trivial 4Q identities; no link from ef2013Cap to R is asserted, as claimed. (2) Five uniform covers: for every (delta, d_r) in [-10^-7, 0.012] x [-10^-7, 1] there exists a tuple with x, y, xi, w1, w0, q in (0, 1), w1 + w0 <= 1, z2 in [1/2, 1) and min(U, max(...)) below 0.94476, 0.9449, 0.9452, 0.9463, 0.9476. Where d_r is large enough that slicePref > sliceRho the prefix slice is empty and the tilt bound is satisfied for that reason; this is a property of the box claims.md names, not a divergence. (3) H2(p) - 0.9476 > 0.002355 and > 40300000 * 5.84e-11 (recomputed 0.0023555272). (4) Five universal ridge lower bounds with xi in R and z2 in (0, 1) (recomputed minima 0.9447561812, 0.9447830017, 0.9450385610, 0.9461626011, 0.9475328417, each above its bound), which with (2) settles Draft 3 Open Question 4 negatively as claimed. (5) exists x, y in (0, 1) with sliceDirect at (0.0066, 0.004), sigma = 10^-2, below 0.94667843 and H2(p) minus it above 0.003277 and above 5.6e7 * 5.84e-11 (recomputed Gibbs minimum 0.94667836608), labeled as a single-slice direct-branch value."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "CollatzTwoWindowChallenge.CanInjectShifts",
+      "justification": "Int.emod d % 2^r with 2^r > 0 is Euclidean, giving residues in [0, 2^r) for negative d too, so injectivity means distinct residues mod 2^r, as claimed."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) (claims.md 1.4); real divisions are the literal 1/10^7 and s / (p * k) inside delta. The only theorem using HasWrapSeparation (wrap_separation_failure_witness) has k >= 2^40, and p = log 2 / log 3 > 0, so the denominator p * k is nonzero on the guarded domain."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "justification": "Real.log 2 and Real.log 3 are logs of positive reals, so p = log_3 2 is the genuine value; no junk input."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "justification": "Nat % 2^m compares natural residues of T^[k] values; the shift test casts to Z before subtracting and uses Euclidean Int.emod, so equality of residues is exactly congruence mod 2^r of the signed shifts, matching claims.md 1.4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
+      "justification": "Static hit only: 1 - 1/10^7 is real, delta = s/(p k) - 1 is real, and the shifts are (n : Z) - (n' : Z) after casting to Z. No Nat subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.Stage1Eligible",
+      "justification": "Only literal denominators: (1 : R) / 10^7 and 32 / 10^4 in the exponents (1 - 10^-7) k and (1 + 0.0032) k. No variable denominator."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.Stage1Eligible",
+      "justification": "Static hit only: the exponent (1 - (1 : R) / 10^7) * k is a real subtraction in the lower bound 2^((1 - 10^-7) k) <= 3^s; no Nat subtraction appears in Stage1Eligible."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.T",
+      "justification": "Nat floor division by 2 is exact on both branches: n / 2 is taken only when n % 2 = 0, and (3 n + 1) / 2 only when n is odd, where 3 n + 1 is even. So T matches the shortcut map of claims.md 1.1 exactly."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "CollatzTwoWindowChallenge.T",
+      "justification": "n % 2 = 0 is the ordinary parity test on N."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis",
+      "justification": "Static hit on -delta / 2 in the exponent of (x^2 + z^2)^(-delta/2): literal denominator 2. The rational slope (z : Q) / (x : Q) in covers is guarded by the premise x != 0, so no Rat division by zero occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk",
+      "justification": "Auto-generated constructor of the structure; its argument type is the covers field, whose only divisions are the literal -delta / 2 and (z : Q) / (x : Q) under the premise x != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk.inj",
+      "justification": "Auto-generated constructor injectivity lemma; it restates the covers field type, whose divisions are -delta / 2 (literal 2) and (z : Q) / (x : Q) guarded by x != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.mk.injEq",
+      "justification": "Auto-generated injectivity equation; same covers field type, same guarded divisions: literal -delta / 2 and (z : Q) / (x : Q) only under x != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis.rec",
+      "justification": "Auto-generated recursor; its motive mentions the covers field type, whose divisions are the literal -delta / 2 and (z : Q) / (x : Q) guarded by x != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.TwoWindowEligible",
+      "justification": "Only literal denominators: (1 : R) / 10^7 and 1012 / 1000 in the exponents. No variable denominator."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.TwoWindowEligible",
+      "justification": "Static hit only: (1 - (1 : R) / 10^7) * k in the lower eligibility bound is computed in R; the strict upper bound 3^s < 2^(1.012 k) has no subtraction at all."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.all_shell_neverDrops_le",
+      "justification": "Literal exponent 94995558 / 10^8 only; no variable denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.balancedSlice",
+      "justification": "Real.log 2 / Real.log 3 = log_3 2 with log 3 > 0, so the slice target ceil(p k) is the genuine value claimed in claims.md 1.4."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.balancedSlice",
+      "justification": "Real.log 2 and Real.log 3 of positive constants give the genuine p = log_3 2 in the slice target oddCount k n = ceil(p k)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.candidateShifts",
+      "justification": "Static hit only: (d : R) - (nu : R) * shiftSpacing is real, and the interval bound -(2 : Z)^k is an Int negation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.collatz_stage1_fixed_height_master",
+      "justification": "Literal denominators only: 49597 / 100000 in the H0 cap, 9484 / 10000 in both exponents, and 1 / 20000 as the hypothesis delta."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
+      "justification": "Literal denominators only: 49597 / 100000, 94476 / 10^5, 3041 / 1000, 306 / 100, 32 / 10 and the hypothesis delta 1 / 20000000."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
+      "justification": "Literal denominators only: 49597 / 100000, 945 / 1000, 3041 / 1000, 306 / 100, 32 / 10 and the hypothesis delta 1 / 20000."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.contDirect",
+      "justification": "Divides slicePref / sliceRho and sliceSuf / sliceLen. In every theorem use (prop_saddle_sharpness at sigma = 10^-7, delta = 0.0103) sliceRho is about 0.5024 and sliceLen about 0.4976, both nonzero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.contFarMenu",
+      "justification": "Divides sliceSuf / sliceLen (sliceLen about 0.4976 at the evaluated point) and (y - xi/2) / (1 - xi); the theorem evaluates it only at the crossing xi* in (0, 2y(1-y)), about 0.364 < 1, so 1 - xi != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.contMenu",
+      "justification": "Only the literal denominator 508 / 1000 and the literal 1 / 10^7; the entropy argument p (0.508 - delta - 1.508e-7) / 0.508 lies in (0, 1) at every evaluated delta."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.contNearMenu",
+      "justification": "Divides sliceSuf / sliceLen and xi / (2 y), xi / (2 (1 - y)). At the only evaluated point y is about 0.6338, so neither 2y nor 2(1 - y) is zero, and sliceLen about 0.4976 is nonzero."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.couplingLambda",
+      "justification": "Real.sqrt (p (1 - p)) would clamp to 0 for p outside [0, 1], but its only theorem use (suffix_shifted_bernoulli_far_bound) assumes 0 < q < 1, where q (1 - q) > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.crossEntropy",
+      "justification": "Real.logb 2 z and Real.logb 2 (1 - z) are junk outside (0, 1), but every quantified use restricts x, y, w1, w0, q, z2 to (0, 1) (z2 to [1/2, 1) in the covers), and binEntropy is applied to points of (0, 1) or to 0, where logb 0 = 0 reproduces the 0 log 0 = 0 convention."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "justification": "p = Real.log 2 / Real.log 3 with log 3 > 0; the subgroup exponent floor(H2(p) k) is the genuine value of claims.md 1.4."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "justification": "Real.log 2, Real.log 3 positive; binEntropy is evaluated at p = log_3 2 in (0, 1), so H2(p) is genuine."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
+      "justification": "Static hit only: (q.1 : ZMod (2^k)) - (q.2 : ZMod (2^k)) is ring subtraction in ZMod, which is exactly the residue difference wanted."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.ef2013Cap",
+      "justification": "Real.log (18 Q) and Real.log (2 Q log 9) are positive for Q >= 1; the theorem evaluates only Q in {200, 400, 2000, 20000, 20000000}. Q = 0 would give junk 0 but never occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.padicAbs",
+      "justification": "Inv.inv of (p : R)^v_p(|x|): the x = 0 branch returns 0 explicitly before inverting, and every use has p in {2, 3}, so p^v >= 1 > 0 and the inverse is the genuine p-adic absolute value."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "justification": "Nat (508 k) / 1000 and (515 k) / 1000 are the intended floors; real divisions are by 2^r > 0 (candidate ratio), by k >= 1 (cycle-lemma floor), by 2 (rpow exponent and H/2), by p k inside twoWindowSplitR (k = 0 never satisfies TwoWindowEligible, and k = 3e8 in the cutoff), and logb 2 P_k / k, where k = 0 is irrelevant to a limit at top."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "justification": "Real.log of 2 and 3; Real.logb 2 (k + 1) with k >= 10; Real.logb 2 P_k, which would read 0 if P_k = 0, but the proved lower bound makes P_k > 0 for k >= k0, so the limit is unaffected; Real.sqrt of |S| C(A, f) >= 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.prop_limits",
+      "justification": "Genuine Nat subtraction k - 3 in (1 + u)^(k - 3), guarded by the premise 3 <= k, so it never truncates; the other subtractions are real (1 - 10^-7, 1 - theta, the floor exponent) or in ZMod (a - b)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "justification": "p = log 2 / log 3 (log 3 > 0); sliceSuf / sliceLen with sliceLen about 0.4976; literal denominators 10^4, 10^5, 10^6, 10^8, 10^9 and the branch averages / 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_sharpness",
+      "justification": "Real.log 2, Real.log 3 of positive constants; logb arguments are restricted to (0, 1) by the tuple hypotheses."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "justification": "p = log 2 / log 3; ef2013Cap 20000 / ef2013Cap 200 has denominator about 7.65e31 > 0; all other denominators are literals (powers of 10, branch averages / 2)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.prop_saddle_tradeoff",
+      "justification": "Real.log 2, Real.log 3 of positive constants; logb arguments are restricted to (0, 1) (z2 to [1/2, 1) in the covers)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.shiftCenterBound",
+      "justification": "Divides by (2 : R)^m > 0 and by the literal 4; never zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.shiftSpacing",
+      "justification": "Divides by (3 : R)^s > 0; never zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.sliceFar",
+      "justification": "xi * sliceLen / 2: literal denominator 2 only."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.sliceMenu",
+      "justification": "Literal denominators only: 508 / 1000, 1 / 10^7 and 1508 / 1000 in the menu odd-count share p (0.508 - delta - 1.508e-7)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.sliceNear",
+      "justification": "xi * sliceLen / 2 (literal 2) and the literal 508 / 1000, 1 / 10^7."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.sliceRho",
+      "justification": "Literal denominators only: 492 / 1000 and 3 / 10^7 in rho = 0.492 + delta + 3e-7 + sigma."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.stage1Survivors",
+      "justification": "Nat (515 * k) / 1000 is the intended floor(0.515 k) of claims.md 1.4; the real division is the literal 1 / 10^7."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.stage1Survivors",
+      "justification": "Static hit only: the height threshold 2^((1 - (1 : R) / 10^7) k) uses a real subtraction, compared with (T^[j] n : R); the window bound k + (515 k) / 1000 is an addition."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "CollatzTwoWindowChallenge.stepParity",
+      "justification": "n % 2 = 1 is the ordinary odd test on N."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.suffix_shifted_bernoulli_far_bound",
+      "justification": "Real.sqrt of a product of two tilted masses q^s (1 - q)^(L - s), both nonnegative for 0 < q < 1, so the square root is genuine."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.tiltedMass",
+      "justification": "Genuine Nat subtraction k - oddCount k n; oddCount k n <= k by its recursion (it adds at most 1 per step), so it never truncates."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "justification": "s / (p * k) with p = log_3 2 > 0; at k = 0 the quotient is 0 and r = ceil(... * 0) = 0, but every theorem use either has k = 3e8 or is guarded by TwoWindowEligible k s, which is false at k = 0 (1 <= 3^s < 1 is impossible)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "justification": "Real.log 2 and Real.log 3 of positive constants give the genuine p = log_3 2 in delta = s / (p k) - 1 of the prefix split r."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSplitR",
+      "justification": "Static hit only: s / (p k) - 1 is a real subtraction (delta may be negative, as intended)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSurvivors",
+      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) = m of claims.md 1.4; the real division is the literal 1 / 10^7."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.twoWindowSurvivors",
+      "justification": "Static hit only: the prefix threshold 2^((1 - (1 : R) / 10^7) i) uses a real subtraction, indexed by the prefix length i rather than k, as claims.md 1.4 states."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "justification": "Int division X / gcd(X, Z) is exact because the gcd divides X, and gcd >= 1 because X != 0 is asserted in the same conjunct; the real quotients X / g, Z / g in the height agree with it; Z / X is real with X != 0; sigma / 2 / 2 and the literal exponents have constant denominators."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
+      "justification": "Static hit only: (Z : R) / (X : R) - 1 is real; X, Z are integers."
+    }
+  ]
+}
