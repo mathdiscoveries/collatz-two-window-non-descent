@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CollatzTwoWindow/fidelity-packet.json",
+      "source_sha256": "6cfd11de158c9adaf4c14e6febc1293a9bbebfbe6133c9691f1335ab9c9eeb11",
+      "source_lines": 989,
+      "reader_sha256": "a4fd2798f098d9106798e1eedba99f4f972611b3501a86be5739e005886202a9",
+      "reader_lines": 989,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "CollatzTwoWindow/fidelity.json",
+      "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
+      "source_lines": 546,
+      "reader_sha256": "1ce67b796d22f98ca103c3c080fb95b2a45a99bbc50d92e9767815a49dd7328c",
+      "reader_lines": 516,
+      "summary": "9 internal workflow fields removed"
+    },
+    {
+      "path": "CollatzTwoWindow/receipt.json",
+      "source_sha256": "b75f395a8e0267974074afc71fb43994b26c051c083459712f7aa03bc63d78bd",
+      "source_lines": 6198,
+      "reader_sha256": "33c1c00e7aac4f4b6241056450991658682cad5eb4458f5cde488fc2282d46c4",
+      "reader_lines": 6189,
+      "summary": "9 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "44d812096c6a6662c7542816bae81cb0ebcf3ee7b8b49dceb1f4953d7de88718",
+      "source_lines": 28,
+      "reader_sha256": "f449e9694f9abcbc8f404640993be89d5a7226b70bca0d44753348d4372f2ca2",
+      "reader_lines": 30,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "e4668e8252674c3e0ecb5a8ff9277a9752c30c37fc6e4b1a1a3a06b98af7bc89",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "CollatzTwoWindow/Verify.lean",
   "declarations_verified": 308,
@@ -869,11 +868,9 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "19 of 19 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "b6af9427c3451024e99e0f8465702605e6ec94f298411667e05f6e935fb7869e",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1461,8 +1458,7 @@
     ],
     "custom_definition_count": 271,
     "spec_comparator_checked": 83,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -3532,7 +3528,6 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "0d255647363d558b1d4021ce9744e9e6e9e63b07829f736ec5492f91a56b2223",
     "cited_hypotheses": [
       "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis"
     ],
@@ -3550,9 +3545,7 @@
   },
   "target": "CollatzTwoWindow",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "CollatzTwoWindow/Sanity.lean",
-  "source_doc": "/work/build/collatz-two-window-non-descent/lean/sources/claims.md",
   "source_files": 17,
   "sources_sha256": "3a7f2a2f8dbe8506856f1baaf4cdf2bbe2a1e6f1713665a14c47141be5d0fd9b",
   "per_file_sha256": {
@@ -6077,8 +6070,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -6193,6 +6185,5 @@
     "positive_tests": 52,
     "negative_tests": 41,
     "errors": []
-  },
-  "blind_spec": null
+  }
 }

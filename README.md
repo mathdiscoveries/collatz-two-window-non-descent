@@ -26,3 +26,5 @@ lake build
 lake env lean CollatzTwoWindow/Verify.lean
 lake comparator --inadvisably-no-sandbox --config comparator.json
 ```
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
