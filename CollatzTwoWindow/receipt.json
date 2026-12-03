@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "CollatzTwoWindow/Verify.lean",
   "declarations_verified": 308,
   "axioms_stdout_sha256": "0048ba1afc0617cdde84a7fc46ed0b013dd11fb6e63f8f39219fcbceddc9c7c6",
@@ -3527,7 +3526,6 @@
         "statement": "CollatzTwoWindowChallenge.NeverDrops 1"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "CollatzTwoWindowChallenge.ThreePlaceSubspaceHypothesis"
     ],
