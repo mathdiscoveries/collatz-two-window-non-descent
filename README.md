@@ -26,3 +26,10 @@ lake build
 lake env lean CollatzTwoWindow/Verify.lean
 lake comparator --inadvisably-no-sandbox --config comparator.json
 ```
+
+## Prior Work and Antecedents
+
+- **Jan-Hendrik Evertse and Roberto G. Ferretti**, *"A further improvement of the Quantitative Subspace Theorem"* (`https://doi.org/10.4007/annals.2013.177.2.4`) — Read Theorem 3.1 (pp. 522-525) in open-access full text. Provides the external quantitative three-place Subspace Theorem instantiation parameterized as ThreePlaceSubspaceHypothesis (never axiomatized in Lean).
+- **Jeffrey C. Lagarias**, *"The 3x + 1 Problem and Its Generalizations"* (`https://doi.org/10.1080/00029890.1985.11971528`) — Read in primary scanned journal pages (pp. 9, 11-12, Theorems D and F). Establishes the effective one-window benchmark N_T(X) <= c_1 X^(H_2(log_3 2)) improved here via the two-window Subspace method.
+- **Riho Terras**, *"A stopping time problem on the positive integers"* (`https://doi.org/10.4064/aa-30-3-241-252`) — Read in open-access full text (pp. 241-252). Introduces the 2-adic parity bijection and proves density-one finite stopping time.
+- **Hans Peter Schlickewei**, *"The number of subspaces occurring in the p-adic subspace theorem in diophantine approximation"* (`https://doi.org/10.1515/crll.1990.406.44`) — Read Section 1 (pp. 44-47) in open-access full text. Earlier quantitative p-adic Subspace Theorem yielding explicit exceptional-subspace counts.
