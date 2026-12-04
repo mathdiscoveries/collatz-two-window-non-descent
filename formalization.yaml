@@ -43,7 +43,7 @@ sources:
     note: >-
       Companion manuscript (version 3, 17 pp.; errata for Proposition 6(a)-(b),
       Table 2, and Open Question #4 queued for version 4 are logged in
-      sources/claims.md and BARRIERS.md) and Lean 4 library generated and
+      BARRIERS.md and https://mathdiscoveries.org/results/collatz-two-window-non-descent) and Lean 4 library generated and
       checked by AI systems. Covers all 10 numbered manuscript topics (11
       numbered mathematical results — Theorems 1, 2, 4, Propositions 5 and
       6(a)-(b), Lemmas 10-14 — plus 8 non-vacuity checks = 19 compared
@@ -54,7 +54,6 @@ sources:
       axioms only), with Theorems 1, 2, and 4 parameterized explicitly by
       ThreePlaceSubspaceHypothesis. No human mathematician has yet refereed the
       proof.
-      Companion page: https://mathdiscoveries.org/results/collatz-two-window-non-descent.
   - title: "A further improvement of the Quantitative Subspace Theorem"
     authors:
       - "Jan-Hendrik Evertse"
@@ -157,7 +156,7 @@ fidelity:
     ThreePlaceSubspaceHypothesis (never axiomatized); instantiating R < 10^58
     / R < 10^43 and linking the transcribed formula ef2013Cap to R remain
     outside Lean. Against the canonical claim specification
-    sources/claims.md, all 19 compared Challenge.lean declarations cover all
+    the companion claim ledger (https://mathdiscoveries.org/results/collatz-two-window-non-descent), all 19 compared Challenge.lean declarations cover all
     10 numbered topics (11 numbered results plus 8 non-vacuity checks),
     superseding the earlier version 3 trust boundary (which left Theorem 4 and
     Proposition 5 written and Proposition 6 certificate-only). Relative to the
@@ -187,7 +186,7 @@ review:
     (PASS), Sanity.lean non-vacuity and 46-definition affirmative/negative
     calibration suite (102 kernel-checked Sanity theorems), and independent
     cross-family blind statement-fidelity auditing (CollatzTwoWindow/fidelity.json
-    and CollatzTwoWindow/audit.md). No human mathematician has yet refereed the
+    and the companion archive at https://mathdiscoveries.org/results/collatz-two-window-non-descent). No human mathematician has yet refereed the
     proof.
 
 alignment:
