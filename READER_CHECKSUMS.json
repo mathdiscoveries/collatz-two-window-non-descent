@@ -22,9 +22,9 @@
       "path": "CollatzTwoWindow/receipt.json",
       "source_sha256": "b75f395a8e0267974074afc71fb43994b26c051c083459712f7aa03bc63d78bd",
       "source_lines": 6198,
-      "reader_sha256": "bbc5ffb461bca4c0a41d7f383a6ca2dd0d2672c5e4c33781c8cbb7a91647d1e3",
-      "reader_lines": 6187,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "a8604e9f755651d75d3bd2fbac08d2f0e4d089c11686fe2cf68d480df8ace23c",
+      "reader_lines": 6185,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "README.md",
