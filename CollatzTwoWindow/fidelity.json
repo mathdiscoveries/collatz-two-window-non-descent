@@ -2,12 +2,6 @@
   "schema_version": 2,
   "target": "CollatzTwoWindow",
   "sources_sha256": "3a7f2a2f8dbe8506856f1baaf4cdf2bbe2a1e6f1713665a14c47141be5d0fd9b",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": "The 19 compared theorems of Challenge.lean (namespace CollatzTwoWindowChallenge), backed by 308 verified declarations in Verify.lean across 19 .lean files (289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations). They cover all 10 of 10 Draft 3 mathematical topics: 11 numbered results (Theorems 1, 2, 4; Propositions 5, 6(a), 6(b); Lemmas 10-14) and 8 definition-instance non-vacuity checks, superseding the 7/10 baseline of paper/draft3/trust-boundary.json. Theorems 1, 2 and 4 are conditional on the sole cited external literature hypothesis ThreePlaceSubspaceHypothesis (external_literature_not_in_mathlib); every other compared theorem is unconditional. Instantiating (H0, R) from Evertse-Ferretti (2013, Theorem 3.1) and linking ef2013Cap to R remain outside Lean.",
   "external_hypotheses": [
     {
@@ -16,7 +10,7 @@
       "class": "external_literature_not_in_mathlib",
       "atomic": true,
       "citation": "W. M. Schmidt, Norm form equations, Ann. of Math. (2) 96 (1972), 526-551; W. M. Schmidt, The subspace theorem in diophantine approximations, Compositio Math. 69 (1989), 121-173; H. P. Schlickewei, J. reine angew. Math. 406 (1990), 44-108 (doi:10.1515/crll.1990.406.44) and Compositio Math. 82 (1992), 245-273; J.-H. Evertse, An improvement of the quantitative Subspace theorem, Compositio Math. 101 (1996), 225-311; J.-H. Evertse and R. G. Ferretti, A further improvement of the Quantitative Subspace Theorem, Ann. of Math. (2) 177 (2013), no. 2, 513-590, Theorem 3.1, pp. 522-525, doi:10.4007/annals.2013.177.2.4 (instance n = 2, S = {infinity, 2, 3}, forms X - Z, Z at infinity and X, Z at 2 and 3, all with determinant 1).",
-      "barrier": "The quantitative S-adic Subspace Theorem is not in Mathlib: proving it needs adelic geometry of numbers, Schmidt successive-minima filtrations, Roth lemma and Vojta index machinery, and the Evertse-Ferretti quantitative subspace counting (BARRIERS.md, \"Sole Irreducible External Mathematical Barrier\"). The structure states only the result for n = 2, S = {infinity, 2, 3} on primitive integer pairs, with no Collatz, parity-word, coding or coupling content; every original reduction to it (wrap_separation_failure_witness and the master-theorem assembly) is proved in Lean. Instantiating (H0, R) and linking ef2013Cap to R stay outside Lean, as claims.md 1.3 and BARRIERS.md declare.",
+      "barrier": "The quantitative S-adic Subspace Theorem is not in Mathlib: proving it needs adelic geometry of numbers, Schmidt successive-minima filtrations, Roth lemma and Vojta index machinery, and the Evertse-Ferretti quantitative subspace counting (BARRIERS.md, \"Sole Irreducible External Mathematical Barrier\"). The structure states only the result for n = 2, S = {infinity, 2, 3} on primitive integer pairs, with no Collatz, parity-word, coding or coupling content; every original reduction to it (wrap_separation_failure_witness and the master-theorem assembly) is proved in Lean. Instantiating (H0, R) and linking ef2013Cap to R stay outside Lean, as the informal claim ledger 1.3 and BARRIERS.md declare.",
       "used_by": [
         "CollatzTwoWindowChallenge.collatz_two_window_tight_094476_master",
         "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master",
@@ -225,7 +219,7 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
-      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) (claims.md 1.4); real divisions are the literal 1/10^7 and s / (p * k) inside delta. The only theorem using HasWrapSeparation (wrap_separation_failure_witness) has k >= 2^40, and p = log 2 / log 3 > 0, so the denominator p * k is nonzero on the guarded domain."
+      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) (the informal claim ledger 1.4); real divisions are the literal 1/10^7 and s / (p * k) inside delta. The only theorem using HasWrapSeparation (wrap_separation_failure_witness) has k >= 2^40, and p = log 2 / log 3 > 0, so the denominator p * k is nonzero on the guarded domain."
     },
     {
       "kind": "junk_value_api",
@@ -235,7 +229,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "CollatzTwoWindowChallenge.HasWrapSeparation",
-      "justification": "Nat % 2^m compares natural residues of T^[k] values; the shift test casts to Z before subtracting and uses Euclidean Int.emod, so equality of residues is exactly congruence mod 2^r of the signed shifts, matching claims.md 1.4."
+      "justification": "Nat % 2^m compares natural residues of T^[k] values; the shift test casts to Z before subtracting and uses Euclidean Int.emod, so equality of residues is exactly congruence mod 2^r of the signed shifts, matching the informal claim ledger 1.4."
     },
     {
       "kind": "nat_truncating_sub",
@@ -255,7 +249,7 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.T",
-      "justification": "Nat floor division by 2 is exact on both branches: n / 2 is taken only when n % 2 = 0, and (3 n + 1) / 2 only when n is odd, where 3 n + 1 is even. So T matches the shortcut map of claims.md 1.1 exactly."
+      "justification": "Nat floor division by 2 is exact on both branches: n / 2 is taken only when n % 2 = 0, and (3 n + 1) / 2 only when n is odd, where 3 n + 1 is even. So T matches the shortcut map of the informal claim ledger 1.1 exactly."
     },
     {
       "kind": "modulo_operator",
@@ -305,7 +299,7 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.balancedSlice",
-      "justification": "Real.log 2 / Real.log 3 = log_3 2 with log 3 > 0, so the slice target ceil(p k) is the genuine value claimed in claims.md 1.4."
+      "justification": "Real.log 2 / Real.log 3 = log_3 2 with log 3 > 0, so the slice target ceil(p k) is the genuine value claimed in the informal claim ledger 1.4."
     },
     {
       "kind": "junk_value_api",
@@ -365,7 +359,7 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.dyadicPairCount",
-      "justification": "p = Real.log 2 / Real.log 3 with log 3 > 0; the subgroup exponent floor(H2(p) k) is the genuine value of claims.md 1.4."
+      "justification": "p = Real.log 2 / Real.log 3 with log 3 > 0; the subgroup exponent floor(H2(p) k) is the genuine value of the informal claim ledger 1.4."
     },
     {
       "kind": "junk_value_api",
@@ -455,7 +449,7 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.stage1Survivors",
-      "justification": "Nat (515 * k) / 1000 is the intended floor(0.515 k) of claims.md 1.4; the real division is the literal 1 / 10^7."
+      "justification": "Nat (515 * k) / 1000 is the intended floor(0.515 k) of the informal claim ledger 1.4; the real division is the literal 1 / 10^7."
     },
     {
       "kind": "nat_truncating_sub",
@@ -495,12 +489,12 @@
     {
       "kind": "division_operator",
       "declaration": "CollatzTwoWindowChallenge.twoWindowSurvivors",
-      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) = m of claims.md 1.4; the real division is the literal 1 / 10^7."
+      "justification": "Nat (508 * k) / 1000 is the intended floor(0.508 k) = m of the informal claim ledger 1.4; the real division is the literal 1 / 10^7."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "CollatzTwoWindowChallenge.twoWindowSurvivors",
-      "justification": "Static hit only: the prefix threshold 2^((1 - (1 : R) / 10^7) i) uses a real subtraction, indexed by the prefix length i rather than k, as claims.md 1.4 states."
+      "justification": "Static hit only: the prefix threshold 2^((1 - (1 : R) / 10^7) i) uses a real subtraction, indexed by the prefix length i rather than k, as the informal claim ledger 1.4 states."
     },
     {
       "kind": "division_operator",

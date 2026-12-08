@@ -8,30 +8,30 @@
       "source_lines": 989,
       "reader_sha256": "a4fd2798f098d9106798e1eedba99f4f972611b3501a86be5739e005886202a9",
       "reader_lines": 989,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "CollatzTwoWindow/fidelity.json",
       "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
       "source_lines": 546,
-      "reader_sha256": "1ce67b796d22f98ca103c3c080fb95b2a45a99bbc50d92e9767815a49dd7328c",
-      "reader_lines": 516,
-      "summary": "9 internal workflow fields removed"
+      "reader_sha256": "293289a781f730c261d1c93ee1feece956b401689c03c875864d9714f8f08f9c",
+      "reader_lines": 510,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "CollatzTwoWindow/receipt.json",
-      "source_sha256": "b75f395a8e0267974074afc71fb43994b26c051c083459712f7aa03bc63d78bd",
-      "source_lines": 6198,
-      "reader_sha256": "a8604e9f755651d75d3bd2fbac08d2f0e4d089c11686fe2cf68d480df8ace23c",
+      "source_sha256": "f12c6c09c28fc836a47ca10fc128440bd190125604b2075e1fcb69fcb170d322",
+      "source_lines": 6201,
+      "reader_sha256": "a20d61479097ea7adabcc83d2562a253e268ff7af2fb5339e3e25b3d5708d2c9",
       "reader_lines": 6185,
-      "summary": "13 internal workflow fields removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "44d812096c6a6662c7542816bae81cb0ebcf3ee7b8b49dceb1f4953d7de88718",
-      "source_lines": 28,
-      "reader_sha256": "f449e9694f9abcbc8f404640993be89d5a7226b70bca0d44753348d4372f2ca2",
-      "reader_lines": 30,
+      "source_sha256": "6e00523f88f0ba95c631c08b8891939dda8be8505f9a7463dece4d767c3d81f5",
+      "source_lines": 35,
+      "reader_sha256": "3492188de602108e0c9e2a6c19abb66591ebb8fdff69c7d8d7a796ac707d2a32",
+      "reader_lines": 37,
       "summary": "reader checksum note added"
     },
     {
@@ -40,7 +40,7 @@
       "source_lines": 96,
       "reader_sha256": "e4668e8252674c3e0ecb5a8ff9277a9752c30c37fc6e4b1a1a3a06b98af7bc89",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

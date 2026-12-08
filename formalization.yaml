@@ -42,8 +42,8 @@ sources:
     author_endorsement: participated
     note: >-
       Companion manuscript (version 3, 17 pp.; errata for Proposition 6(a)-(b),
-      Table 2, and Open Question #4 queued for version 4 are logged in
-      BARRIERS.md and https://mathdiscoveries.org/results/collatz-two-window-non-descent) and Lean 4 library generated and
+      Table 2, and Open Question #4 queued for version 4 are logged at
+      https://mathdiscoveries.org/results/collatz-two-window-non-descent) and Lean 4 library generated and
       checked by AI systems. Covers all 10 numbered manuscript topics (11
       numbered mathematical results — Theorems 1, 2, 4, Propositions 5 and
       6(a)-(b), Lemmas 10-14 — plus 8 non-vacuity checks = 19 compared
@@ -137,16 +137,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Generated and checked by AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and GCP compute"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: >-
-    Generated and checked by AI systems. No human mathematician has yet
-    refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -176,18 +174,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: >-
-    Checked via CollatzTwoWindow/Verify.lean (308/308 declarations across 19
-    Lean source files: 289 library CollatzTwoWindow.* plus 19
-    CollatzTwoWindowChallenge.* API bridge declarations, zero sorry outside
-    Challenge.lean, zero native_decide, standard 3 axioms only), Palomar
-    Comparator kernel-Expr check across all 19/19 Challenge.lean declarations
-    (PASS), Sanity.lean non-vacuity and 46-definition affirmative/negative
-    calibration suite (102 kernel-checked Sanity theorems), and independent
-    cross-family blind statement-fidelity auditing (CollatzTwoWindow/fidelity.json
-    and the companion archive at https://mathdiscoveries.org/results/collatz-two-window-non-descent). No human mathematician has yet refereed the
-    proof.
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via CollatzTwoWindow/Verify.lean (308/308 declarations across 19 Lean source files: 289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations, zero sorry outside Challenge.lean, zero native_decide, standard 3 axioms only), Palomar Comparator kernel-Expr check across all 19/19 Challenge.lean declarations (PASS), Sanity.lean non-vacuity and 46-definition affirmative/negative calibration suite (102 kernel-checked Sanity theorems). An automated statement-fidelity assessment mapped the 19 formal Lean theorem statements against their informal mathematical statements; the pinned CollatzTwoWindow/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CollatzTwoWindowChallenge"
