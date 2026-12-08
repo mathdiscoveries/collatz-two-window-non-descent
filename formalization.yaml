@@ -137,14 +137,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and local specification-comparison checks; independent Palomar Comparator verification and automated editorial review are pending in the Palomar submission pipeline. Individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and GCP compute"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification-comparison checks recorded in CollatzTwoWindow/receipt.json performed local mechanical checking (independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -153,8 +153,8 @@ fidelity:
     Mathlib and is passed explicitly as the atomic structure hypothesis
     ThreePlaceSubspaceHypothesis (never axiomatized); instantiating R < 10^58
     / R < 10^43 and linking the transcribed formula ef2013Cap to R remain
-    outside Lean. Against the canonical claim specification
-    the companion claim ledger (https://mathdiscoveries.org/results/collatz-two-window-non-descent), all 19 compared Challenge.lean declarations cover all
+    outside Lean. Against the companion claim ledger
+    (https://mathdiscoveries.org/results/collatz-two-window-non-descent), all 19 compared Challenge.lean declarations cover all
     10 numbered topics (11 numbered results plus 8 non-vacuity checks),
     superseding the earlier version 3 trust boundary (which left Theorem 4 and
     Proposition 5 written and Proposition 6 certificate-only). Relative to the
@@ -175,7 +175,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via CollatzTwoWindow/Verify.lean (308/308 declarations across 19 Lean source files: 289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations, zero sorry outside Challenge.lean, zero native_decide, standard 3 axioms only), Palomar Comparator kernel-Expr check across all 19/19 Challenge.lean declarations (PASS), Sanity.lean non-vacuity and 46-definition affirmative/negative calibration suite (102 kernel-checked Sanity theorems). An automated statement-fidelity assessment mapped the 19 formal Lean theorem statements against their informal mathematical statements; the pinned CollatzTwoWindow/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Locally checked via CollatzTwoWindow/Verify.lean (308/308 audited declarations across the proof library and Solution.lean: 289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations, zero sorry in Solution.lean and the proof library, zero native_decide, standard 3 axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders), local specification-comparison checks recorded in CollatzTwoWindow/receipt.json, and Sanity.lean non-vacuity and 46-definition affirmative/negative calibration suite (102 kernel-checked Sanity theorems). Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 19 formal Lean theorem statements against their informal mathematical statements; the pinned CollatzTwoWindow/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CollatzTwoWindowChallenge"
