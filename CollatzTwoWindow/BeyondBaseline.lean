@@ -13,7 +13,7 @@ import Mathlib.Tactic
 
 Closes BOTH explicit trust-boundary gaps documented in baseline `README.md` and formalizes
 the structural obstructions, Terras (1976/1979) finite-additivity results, pigeonhole floors,
-and scholarly literature comparisons from Paper 1 (`hughes-collatz-two-window.tex`):
+and literature comparisons from the companion paper:
 
 1. **Exact Combinatorial & Probabilistic Slice-Assembly Machinery:**
    - `binom_le_two_rpow_crossEntropy`, `crossEntropy_far_algebraic_identity`,
@@ -32,7 +32,7 @@ and scholarly literature comparisons from Paper 1 (`hughes-collatz-two-window.te
    - `collatz_two_window_tight_094476_covering` & `collatz_two_window_tight_094476_master`
      (`a = 0.94476`, `σ = 10^{-7}`, `K = 2^{40}`, using our pure-kernel 401-leaf tight BSP
      certificate `tight_slack_005524_uniform_bound`!).
-4. **Structural Obstructions, Terras (1976/1979), & Scholar-Verified Comparisons:**
+4. **Structural Obstructions, Terras (1976/1979), & Literature Comparisons:**
    - `coalescence_8k_plus_4_5` & `shift_one_autocorrelation_lower` (`G_k(1) ≥ u (1 + u)^{k - 3}`),
    - `collisionCount_ge_card`, `cauchy_schwarz_self_collision_floor`, `lagarias_half_entropy_bounds`,
    - `terras_1979_finite_additivity`, `terras_1976_tableA_k10`, `shell_k10_exact_counts`,
@@ -2912,7 +2912,7 @@ theorem evertse_1996_line_counts :
       _ = ((2 : ℝ) ^ (60 * 2 ^ 2) * (20000000 : ℝ) ^ (7 * 2)) ^ 3 := mul_one _
       _ < (10 : ℝ) ^ 524 := htight_r
 
-/-- **Scholar Trap #1 Diagnostic (`n = 3` vs. `n = 2` in Evertse–Ferretti 2013 eq. (3.10)):**
+/-- **Dimension-Substitution Diagnostic (`n = 3` vs. `n = 2` in Evertse–Ferretti 2013 eq. (3.10)):**
 Confirms the exact inflation ratio `(2^{2*3} * 3^{14}) / (2^{2*2} * 2^{14}) = 3^{14} / 2^{12}
 = 4782969 / 4096 > 1167` if one mistakenly substituted `|S| = 3` for ambient dimension `n = 2`. -/
 theorem evertse_ferretti_n3_vs_n2_ratio :

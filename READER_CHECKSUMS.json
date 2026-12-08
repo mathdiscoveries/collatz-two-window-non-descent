@@ -22,15 +22,15 @@
       "path": "CollatzTwoWindow/fidelity.json",
       "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
       "source_lines": 546,
-      "reader_sha256": "855db1e5f7f8ef2131ef498b235e132417d973e2f0aa42cebc8e1ca632366360",
+      "reader_sha256": "b9df03ac5c5b8edaa3e5cf0d8c9be403bf827b5b3ba9006da1544023ed2e7a31",
       "reader_lines": 511,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CollatzTwoWindow/receipt.json",
-      "source_sha256": "12dcec819e1b6c9a82d9c28861daad28d91ba5054b88cf2c1400d2220766f699",
+      "source_sha256": "3eebbda2163b4f94a13091c1ddf7fd88ef0417b418da6e92b4e2620d2abff358",
       "source_lines": 6207,
-      "reader_sha256": "7bad9c05a457596c46efca68a23b4a6cab89f324c0e5fbe3b51a69780d250966",
+      "reader_sha256": "3410423249d96bfa0942ee75a94e202b073c5f3b7eef32842c19ac428441b055",
       "reader_lines": 6185,
       "summary": "standalone reader metadata export"
     },
