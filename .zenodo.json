@@ -47,6 +47,11 @@
       "identifier": "https://doi.org/10.1515/crll.1990.406.44",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.23019994",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

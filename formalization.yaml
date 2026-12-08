@@ -97,6 +97,20 @@ sources:
     note: >-
       Read Section 1 (pp. 44-47) in open-access full text. Earlier quantitative
       p-adic Subspace Theorem yielding explicit exceptional-subspace counts.
+  - title: "A strict improvement of the Terras-type bound for integers with long Collatz stopping times"
+    authors:
+      - "H. Nashida"
+    id: "https://doi.org/10.5281/zenodo.23019994"
+    type: paper
+    location: "Zenodo preprint rev. 7 (2026); doi:10.5281/zenodo.23019994"
+    relationship: background
+    note: >-
+      Background benchmark (Proposition 15.5, Corollary 17.4, Section 14)
+      reporting an effective exponent saving of 5.84 * 10^-11 over Lagarias
+      (1985, Theorem F). In this package, Lean verifies only the pure
+      real-arithmetic inequalities against the transcribed numerical constant
+      584 / 10^13 = 5.84 * 10^-11; attribution to and comparability with
+      Nashida (2026) rest on the cited preprint outside Lean.
 
 related_formalizations: []
 
@@ -192,7 +206,8 @@ alignment:
     - name: "collatz_two_window_wide_0945_master"
       informal: >-
         Wide-slack 0.945 four-part master bound (Theorem 2) under
-        ThreePlaceSubspaceHypothesis (1/20000) H_0 R via the 202-leaf BSP cover.
+        ThreePlaceSubspaceHypothesis (1/20000) H_0 R and
+        H_0 <= 2^((49597/100000) * 2^40) via the 202-leaf BSP cover.
     - name: "all_shell_neverDrops_le"
       informal: >-
         Unconditional all-shell bound (Lemma 14): shellNeverDrops k <=
@@ -282,9 +297,11 @@ alignment:
         from 80,000 to 800 (without linking ef2013Cap to R inside Lean); proves
         pure-kernel 2D uniform BSP covers across [-10^-7, 0.012] x [-10^-7, 1]
         at targets 0.94476, 0.9449, 0.9452, 0.9463, 0.9476 (uniform
-        sigma = 10^-2 saving > 0.002355 > 4.03 * 10^7 x Nashida); proves
+        sigma = 10^-2 saving > 0.002355 > 4.03 * 10^7 x 5.84 * 10^-11, the
+        transcribed Nashida 2026 benchmark constant); proves
         matching global 2D minimax ridge peak lower bounds (> 0.94475618,
         0.944783, 0.945038, 0.946162, 0.947532); and proves the labeled
         single-slice direct evaluation (< 0.94667843, single-slice difference
-        > 0.003277 > 5.6 * 10^7 x Nashida) at (0.00660, 0.00400),
+        > 0.003277 > 5.6 * 10^7 x 5.84 * 10^-11; attribution to Nashida 2026
+        is external to Lean) at (0.00660, 0.00400),
         sigma = 10^-2.

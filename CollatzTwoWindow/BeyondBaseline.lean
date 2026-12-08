@@ -2469,7 +2469,7 @@ theorem collatz_two_window_tight_094476_master {H₀ : ℝ} {R : ℕ}
   · have := eventual_bound_of_shell_covering cov
     rwa [ha] at this
 
-/-! ## 4. Structural Obstructions, Terras (1976/1979), & Scholar-Verified Comparisons -/
+/-! ## 4. Structural Obstructions, Terras (1976/1979), & Arithmetic Benchmark Comparisons -/
 
 /-- **Lagarias (1985, Sec. 2.5) 3-Step Coalescence (`8t + 4` & `8t + 5`):**
 Both `8t + 4` (parity word EEO) and `8t + 5` (parity word OEE) map in 3 shortcut steps to
@@ -2831,8 +2831,12 @@ theorem dyadic_subgroup_obstruction_cert :
         (2 * (1 - 949956 / 1000000 : ℝ)) * (986470 / 1000000) := hnum
     _ < H * binEntropy p_s + 2 * θ * binEntropy q_s := add_lt_add hterm1 hterm2
 
-/-- **Scholar-Verified Nashida (2026, r7) Gain-Ratio Comparison:**
-Proves in pure-kernel real arithmetic:
+/-- **Arithmetic Gain-Ratio Comparison against the Transcribed `5.84 × 10^{-11}` Benchmark
+(attributed outside Lean to Nashida 2026, Zenodo `doi:10.5281/zenodo.23019994`, rev. 7,
+Proposition 15.5 / Corollary 17.4):**
+Proves in pure-kernel real arithmetic (the Lean theorem checks only the numerical inequalities
+against the hard-coded constant `584 / 10^13`; literature attribution and comparability with
+Nashida's effective bound rest on the cited preprint outside Lean):
 - `0.94476 < 0.945 < 0.9484 < H_2(log_3 2)`,
 - Tight saving `H_2(log_3 2) - 0.94476 > 8.895 × 10^7 * (5.84 × 10^{-11})`,
 - Wide saving `H_2(log_3 2) - 0.945 > 8.484 × 10^7 * (5.84 × 10^{-11})`,

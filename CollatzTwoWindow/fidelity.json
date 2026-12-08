@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "CollatzTwoWindow",
-  "sources_sha256": "3a7f2a2f8dbe8506856f1baaf4cdf2bbe2a1e6f1713665a14c47141be5d0fd9b",
+  "sources_sha256": "66ab2a93088a81b4e6c70b18cdb532d78e10e0fec56422496de0827ba06f8c39",
   "scope": "The 19 compared theorems of Challenge.lean (namespace CollatzTwoWindowChallenge), backed by 308 verified declarations in Verify.lean across 19 .lean files (289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations). They cover all 10 of 10 Draft 3 mathematical topics: 11 numbered results (Theorems 1, 2, 4; Propositions 5, 6(a), 6(b); Lemmas 10-14) and 8 definition-instance non-vacuity checks, superseding the 7/10 baseline of paper/draft3/trust-boundary.json. Theorems 1, 2 and 4 are conditional on the sole cited external literature hypothesis ThreePlaceSubspaceHypothesis (external_literature_not_in_mathlib); every other compared theorem is unconditional. Instantiating (H0, R) from Evertse-Ferretti (2013, Theorem 3.1) and linking ef2013Cap to R remain outside Lean.",
   "external_hypotheses": [
     {
@@ -506,5 +506,6 @@
       "declaration": "CollatzTwoWindowChallenge.wrap_separation_failure_witness",
       "justification": "Static hit only: (Z : R) / (X : R) - 1 is real; X, Z are integers."
     }
-  ]
+  ],
+  "shipped_source_files": 17
 }

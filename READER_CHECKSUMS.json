@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "e2361a63aaa94865ab702da2f2b5916e07863ad5d8ba870cf74b3d5f8bf9d82e",
+      "source_lines": 48,
+      "reader_sha256": "5b15b1f0eb64f6deb3177351b24fa30c10ddf888707ac8a34c8a5629d84f6ac4",
+      "reader_lines": 58,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CollatzTwoWindow/fidelity-packet.json",
       "source_sha256": "6cfd11de158c9adaf4c14e6febc1293a9bbebfbe6133c9691f1335ab9c9eeb11",
       "source_lines": 989,
@@ -14,24 +22,24 @@
       "path": "CollatzTwoWindow/fidelity.json",
       "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
       "source_lines": 546,
-      "reader_sha256": "293289a781f730c261d1c93ee1feece956b401689c03c875864d9714f8f08f9c",
-      "reader_lines": 510,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "cdcb87df93cd17b030c6cbbb0247298266facc93b854061ac343e06da3f7b259",
+      "reader_lines": 511,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CollatzTwoWindow/receipt.json",
-      "source_sha256": "f12c6c09c28fc836a47ca10fc128440bd190125604b2075e1fcb69fcb170d322",
-      "source_lines": 6201,
-      "reader_sha256": "a20d61479097ea7adabcc83d2562a253e268ff7af2fb5339e3e25b3d5708d2c9",
+      "source_sha256": "12dcec819e1b6c9a82d9c28861daad28d91ba5054b88cf2c1400d2220766f699",
+      "source_lines": 6207,
+      "reader_sha256": "7bad9c05a457596c46efca68a23b4a6cab89f324c0e5fbe3b51a69780d250966",
       "reader_lines": 6185,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "f5c69ff4dab98b377d38fb2ac11fb7602274980d51798cf4c5d61bc1b75a5432",
-      "source_lines": 35,
-      "reader_sha256": "19daec3d6a4bf20b6cf34f4369a91692187052b77fc3ae8cc88e93a08c561849",
-      "reader_lines": 37,
+      "source_sha256": "0b885672ec20c0a62bf502d9ea2addca218c197bb355341b4ba38b49a729d82d",
+      "source_lines": 36,
+      "reader_sha256": "f19c9e3dd14b0838c2b5790ae8288c9138bd160f121a6f29038a1c01171c97e3",
+      "reader_lines": 38,
       "summary": "reader checksum note added"
     },
     {
