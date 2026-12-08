@@ -22,7 +22,7 @@
       "path": "CollatzTwoWindow/fidelity.json",
       "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
       "source_lines": 546,
-      "reader_sha256": "cdcb87df93cd17b030c6cbbb0247298266facc93b854061ac343e06da3f7b259",
+      "reader_sha256": "855db1e5f7f8ef2131ef498b235e132417d973e2f0aa42cebc8e1ca632366360",
       "reader_lines": 511,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
