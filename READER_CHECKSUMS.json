@@ -1,15 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
-    {
-      "path": ".zenodo.json",
-      "source_sha256": "e2361a63aaa94865ab702da2f2b5916e07863ad5d8ba870cf74b3d5f8bf9d82e",
-      "source_lines": 48,
-      "reader_sha256": "5b15b1f0eb64f6deb3177351b24fa30c10ddf888707ac8a34c8a5629d84f6ac4",
-      "reader_lines": 58,
-      "summary": "standalone reader metadata export"
-    },
     {
       "path": "CollatzTwoWindow/fidelity-packet.json",
       "source_sha256": "6cfd11de158c9adaf4c14e6febc1293a9bbebfbe6133c9691f1335ab9c9eeb11",
@@ -20,25 +12,25 @@
     },
     {
       "path": "CollatzTwoWindow/fidelity.json",
-      "source_sha256": "919b1a87f42fbcd78583010e17b86d21c45bd6e95b33b891d4cf3ee3540a994e",
+      "source_sha256": "d0b8fd13442d27b03b424bebeda633789c685f0077418041b53b3552f1c0da81",
       "source_lines": 546,
-      "reader_sha256": "b9df03ac5c5b8edaa3e5cf0d8c9be403bf827b5b3ba9006da1544023ed2e7a31",
-      "reader_lines": 511,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
-    },
-    {
-      "path": "CollatzTwoWindow/receipt.json",
-      "source_sha256": "3eebbda2163b4f94a13091c1ddf7fd88ef0417b418da6e92b4e2620d2abff358",
-      "source_lines": 6207,
-      "reader_sha256": "3410423249d96bfa0942ee75a94e202b073c5f3b7eef32842c19ac428441b055",
-      "reader_lines": 6185,
+      "reader_sha256": "78af6529765529c04337352ba5ee93d7bccb96158cd00d9a40d11ac4bb8ded24",
+      "reader_lines": 510,
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CollatzTwoWindow/receipt.json",
+      "source_sha256": "7768d6685ac6b630c944a255442fac1c36dbbe7ec0171d771e05e72eacaa0349",
+      "source_lines": 6207,
+      "reader_sha256": "1ef9e05d31865100ce86ae9073415f0fbe5b429eee5297a4233ce903aeea1446",
+      "reader_lines": 6192,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
       "path": "README.md",
-      "source_sha256": "0b885672ec20c0a62bf502d9ea2addca218c197bb355341b4ba38b49a729d82d",
+      "source_sha256": "1a76923e382d4ca237c5dfb4329acac44883b03d5ae9eac320beb7779cf60c14",
       "source_lines": 36,
-      "reader_sha256": "f19c9e3dd14b0838c2b5790ae8288c9138bd160f121a6f29038a1c01171c97e3",
+      "reader_sha256": "43b16954ff68852ee29ec7d7c7a5f56d40fb30535edc9df5bfb41abb0e637426",
       "reader_lines": 38,
       "summary": "reader checksum note added"
     },

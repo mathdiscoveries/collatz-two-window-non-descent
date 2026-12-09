@@ -910,7 +910,7 @@
     "CollatzTwoWindow/WideSlackCertData.lean": "381fec54aa2b0af7743550139aba26e99119fa49f9eacc7f9b21592416276791",
     "CollatzTwoWindow/Witnesses.lean": "71b4a6109829e81815b8a1eb0753d3657b79a1fd2b5e9b7edc87193d7ce27123",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+    "lake-manifest.json": "e4668e8252674c3e0ecb5a8ff9277a9752c30c37fc6e4b1a1a3a06b98af7bc89"
   },
   "per_file_code_signatures": {
     "CollatzTwoWindow.lean": {
@@ -3388,7 +3388,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lake-manifest.json": "e4668e8252674c3e0ecb5a8ff9277a9752c30c37fc6e4b1a1a3a06b98af7bc89",
     "lakefile.toml": "73acd005777d89759791b1c30446228300f5382e942406ddca878e589814fc1a"
   },
   "allow_native_decide": false,
@@ -6180,6 +6180,13 @@
       "CollatzTwoWindowChallenge.collatz_two_window_wide_0945_master": [
         "hsub"
       ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "e4668e8252674c3e0ecb5a8ff9277a9752c30c37fc6e4b1a1a3a06b98af7bc89",
+      "reason": "manifest-name-sync"
     }
   }
 }

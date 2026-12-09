@@ -8,7 +8,7 @@ public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.ZMod.Basic
 
 /-!
-# Palomar Challenge: Two-Window Upper Bounds for Classical `3x + 1` Collatz Infinite Stopping Times
+# Palomar Challenge: Conditional Two-Window Upper Bounds for Classical `3x + 1` Collatz Infinite Stopping Times (Under `ThreePlaceSubspaceHypothesis`)
 
 For the shortcut Collatz map `T(n) = n / 2` (`n` even) and `T(n) = (3n + 1) / 2` (`n` odd),
 let `N_T(X)` count integers `1 ≤ n ≤ X` whose orbit never drops below `n` (`T^[j] n ≥ n`
@@ -34,10 +34,10 @@ This challenge states:
 5. `prop_limits` (Proposition 5, unconditional): candidate-shift pigeonhole onset floors
    and cutoff, the dyadic-subgroup obstruction, coalescence and shift-1 autocorrelation, and the
    cycle-lemma and Cauchy–Schwarz self-collision floors.
-6. `wrap_separation_failure_witness` (Lemma 13, unconditional): failure of prefix-residue wrap
+6. `wrap_separation_failure_witness` (Lemma 14, unconditional): failure of prefix-residue wrap
    separation on any shell `k ≥ 2^40` (`σ ∈ {10^{-4}, 10^{-7}}`) produces a primitive 3-place
    Subspace witness `(X, Z)` with `|(Z / X) - 1| ≤ 2^(-0.49597 k)` and `|X| ≤ 2^(1.50801 k)`.
-7. `prop_saddle_sharpness` and `prop_saddle_tradeoff` (Proposition 6(a)–(b), unconditional):
+7. `prop_saddle_sharpness` and `prop_saddle_tradeoff` (Propositions 6 and 7, unconditional):
    exact continuous saddle sharpness at `(0.01030, 0.00806)` and balanced minimax ridge
    `(0.010300, 0.008046)` (`> 0.94475618`), plus across all five Subspace slacks
    `σ ∈ {10^{-7}, 10^{-4}, 10^{-3}, 5·10^{-3}, 10^{-2}}`, the Evertse–Ferretti line caps,
@@ -484,7 +484,7 @@ theorem twoWindowEligible_200061 : TwoWindowEligible 200061 126225 := by
 theorem stage1Eligible_400290 : Stage1Eligible 400290 253363 := by
   sorry
 
-/-- **Lemma 13 (Wrap-Separation Failure Witness), unconditional:**
+/-- **Lemma 14 (Wrap-Separation Failure Witness), unconditional:**
 At any shell `k ≥ 2^40` (`σ ∈ {10^{-4}, 10^{-7}}`) and `H₀ ≤ 2^((49597/100000) * 2^40)`, either
 `HasWrapSeparation σ k` holds or there exists a nonzero non-diagonal integer vector `(X, Z)` whose
 primitive reduction satisfies the 3-place `{∞, 2, 3}` Subspace inequality at `δ_ST = σ / 2` with
@@ -507,7 +507,7 @@ theorem wrap_separation_failure_witness {σ H₀ : ℝ} {k : ℕ}
 theorem three_mem_twoWindowSurvivors_one : 3 ∈ twoWindowSurvivors 1 := by
   sorry
 
-/-- **Proposition 6(a) (`prop:saddle`(a)), Continuous Saddle Sharpness of `0.94476`, unconditional:**
+/-- **Proposition 6 (`prop:saddle-sharpness`), Continuous Saddle Sharpness of `0.94476`, unconditional:**
 At the critical ridge `(δ, d_r) = (0.01030, 0.00806)` (`σ = 10⁻⁷`), there is a unique crossing
 `ξ_* ∈ (0, 2 y (1 - y))` of the Gibbs-optimal near and far Cauchy–Schwarz branches, enclosed in
 `(0.944756372, 0.944756373)` (within `3.63 × 10⁻⁶` of `0.94476`) and globally optimal over all
@@ -550,7 +550,7 @@ theorem prop_saddle_sharpness :
                   sliceMenu (10300 / 10 ^ 6) p z₂) / 2))) := by
   sorry
 
-/-- **Proposition 6(b) (`prop:saddle`(b)), Quantitative σ-Trade-Off Curve, unconditional:**
+/-- **Proposition 7 (`prop:saddle-tradeoff`), Quantitative σ-Trade-Off Curve, unconditional:**
 Across all five Subspace slacks `σ ∈ {10⁻⁷, 10⁻⁴, 10⁻³, 5·10⁻³, 10⁻²}`:
 1. All five Evertse–Ferretti (2013, Theorem 3.1, `n = 2`) exceptional-line caps hold
    (`< 10^58, < 10^43, < 10^38, < 10^34, < 10^32 < 3·10^32`), relaxing `σ` from `10⁻⁴` to `10⁻²`

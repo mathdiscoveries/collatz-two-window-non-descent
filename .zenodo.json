@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Classical 3x+1 Collatz Infinite Stopping Times: Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476)",
+  "title": "Classical 3x+1 Collatz Infinite Stopping Times: Conditional Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476) (Under Three-Place Subspace Hypothesis)",
   "description": "Lean 4 formalization (collatz-two-window-non-descent). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -51,7 +51,7 @@
     {
       "identifier": "https://doi.org/10.5281/zenodo.23019994",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

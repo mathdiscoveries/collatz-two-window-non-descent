@@ -2,24 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "Classical 3x+1 Collatz Infinite Stopping Times: Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476)"
+  name: "Classical 3x+1 Collatz Infinite Stopping Times: Conditional Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476) (Under Three-Place Subspace Hypothesis)"
   description: >-
-    Proves in Lean 4 the ineffective two-window upper
-    bounds N_T(X) = O(X^0.94476) (401-leaf decide +kernel BSP cover) and
-    N_T(X) = O(X^0.945) (202-leaf BSP cover), plus the Stage-1 fixed-height
-    bound #N_k = O(2^(0.9484 k)) and N_T(X) = O(X^0.9484), for the count N_T(X)
-    of positive integers 1 <= n <= X with infinite stopping time under the
-    shortcut Collatz map T(n) = n/2 (n even), (3n+1)/2 (n odd). The three
-    conditional master theorems parameterize the quantitative three-place
-    {infinity, 2, 3} Subspace Theorem explicitly via
-    ThreePlaceSubspaceHypothesis (never axiomatized; instantiated outside Lean
-    by Evertse and Ferretti 2013 Theorem 3.1). Unconditionally formalizes the
-    all-shell bound N_k <= 2^(0.94995558 k) (k >= 24), the k-step affine
-    identity, 2-adic shell parity bijection, shifted Bernoulli tree suffix
-    coupling bound, wrap-separation failure witness, all three parts of the
-    pigeonhole and structural-obstruction proposition, and the continuous
-    saddle sharpness and five-slack trade-off curve. Companion manuscript and
-    verification archive:
+    Proves in Lean 4, conditionally on the explicit three-place
+    {infinity, 2, 3} Subspace Theorem parameter ThreePlaceSubspaceHypothesis
+    (never axiomatized; instantiated outside Lean by Evertse and Ferretti 2013
+    Theorem 3.1), the ineffective two-window upper bounds N_T(X) = O(X^0.94476)
+    (401-leaf decide + kernel BSP cover) and N_T(X) = O(X^0.945) (202-leaf BSP
+    cover), plus the Stage-1 fixed-height bound #N_k = O(2^(0.9484 k)) and
+    N_T(X) = O(X^0.9484), for the count N_T(X) of positive integers 1 <= n <= X
+    with infinite stopping time under the shortcut Collatz map T(n) = n/2
+    (n even), (3n+1)/2 (n odd). Unconditionally formalizes the all-shell bound
+    N_k <= 2^(0.94995558 k) (k >= 24), the k-step affine identity, 2-adic shell
+    parity bijection, shifted Bernoulli tree suffix coupling bound,
+    wrap-separation failure witness, all three parts of the pigeonhole and
+    structural-obstruction proposition, and the continuous saddle sharpness and
+    five-slack trade-off curve. Companion manuscript and verification archive:
     https://mathdiscoveries.org/results/collatz-two-window-non-descent
   authors:
     - "Tyler B. Hughes"
@@ -32,7 +30,7 @@ classification:
   msc2020: ["11B83", "11J87", "11B05", "68V20"]
 
 sources:
-  - title: "Breaking the One-Window Barrier for Classical Collatz Infinite Stopping Times"
+  - title: "Conditional Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476) for Classical 3x+1 Infinite Stopping Times (Under the Three-Place Subspace Hypothesis)"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24758732"
@@ -41,12 +39,11 @@ sources:
     relationship: other
     author_endorsement: participated
     note: >-
-      Companion manuscript (version 3, 17 pp.; errata for Proposition 6(a)-(b),
-      Table 2, and Open Question #4 queued for version 4 are logged at
+      Companion manuscript (version 4 at
       https://mathdiscoveries.org/results/collatz-two-window-non-descent) and Lean 4 library generated and
       checked by AI systems. Covers all 10 numbered manuscript topics (11
-      numbered mathematical results — Theorems 1, 2, 4, Propositions 5 and
-      6(a)-(b), Lemmas 10-14 — plus 8 non-vacuity checks = 19 compared
+      numbered mathematical results — Theorems 1, 2, 4, Propositions 5, 6, 7,
+      and Lemmas 11-15 — plus 8 non-vacuity checks = 19 compared
       Challenge.lean declarations; 308 verified declarations in Verify.lean:
       289 library CollatzTwoWindow.* declarations plus 19
       CollatzTwoWindowChallenge.* API bridge declarations across 19 Lean source
@@ -126,17 +123,17 @@ status:
     (Theorems 1-2) and the 0.9484 Stage-1 fixed-height bound (Theorem 4)
     parameterized explicitly by ThreePlaceSubspaceHypothesis, plus
     unconditional proofs of the all-shell bound N_k <= 2^(0.94995558 k)
-    (k >= 24, Lemma 14), exact k-step affine trajectory (Lemma 10), 2-adic
-    shell parity bijection (Lemma 11), shifted Bernoulli suffix coupling bound
-    (Lemma 12), wrap-separation failure witness (Lemma 13), all 12 conjuncts of
+    (k >= 24, Lemma 15), exact k-step affine trajectory (Lemma 11), 2-adic
+    shell parity bijection (Lemma 12), shifted Bernoulli suffix coupling bound
+    (Lemma 13), wrap-separation failure witness (Lemma 14), all 12 conjuncts of
     Proposition 5 (onset floors, k = 300,000,000 cutoff, dyadic-subgroup prefix
     equivalence, constrained saddle (p*, q*) and pair-count exponent
     log_2(P_k)/k -> E, shift-1 coalescence and autocorrelation, cycle-lemma and
-    self-collision floors), and Proposition 6(a)-(b) (exact continuous saddle
-    sharpness at (0.01030, 0.00806) and (0.010300, 0.008046), plus across all
-    five slacks sigma in {10^-7, 10^-4, 10^-3, 5*10^-3, 10^-2}, the arithmetic
-    of the transcribed Evertse-Ferretti line-cap formula ef2013Cap, five
-    pure-kernel 2D BSP uniform covers with targets 0.94476, 0.9449, 0.9452,
+    self-collision floors), Proposition 6 (exact continuous saddle
+    sharpness at (0.01030, 0.00806) and (0.010300, 0.008046)), and Proposition 7
+    (across all five slacks sigma in {10^-7, 10^-4, 10^-3, 5*10^-3, 10^-2}, the
+    arithmetic of the transcribed Evertse-Ferretti line-cap formula ef2013Cap,
+    five pure-kernel 2D BSP uniform covers with targets 0.94476, 0.9449, 0.9452,
     0.9463, 0.9476, five matching 2D minimax ridge peak lower bounds, and the
     labeled single-slice direct evaluation at (0.00660, 0.00400),
     sigma = 10^-2), plus 8 non-vacuity checks. Does not formalize the
@@ -210,19 +207,19 @@ alignment:
         H_0 <= 2^((49597/100000) * 2^40) via the 202-leaf BSP cover.
     - name: "all_shell_neverDrops_le"
       informal: >-
-        Unconditional all-shell bound (Lemma 14): shellNeverDrops k <=
+        Unconditional all-shell bound (Lemma 15): shellNeverDrops k <=
         2^(0.94995558 k) for every k >= 24.
     - name: "two_pow_mul_iterate"
       informal: >-
-        Exact k-step shortcut affine formula (Lemma 10):
+        Exact k-step shortcut affine formula (Lemma 11):
         2^k * T^[k] n = 3^(oddCount k n) * n + affineOffset k n.
     - name: "parityWord_bijective_shell"
       informal: >-
-        Exact 2-adic parity-word bijection (Lemma 11) from the dyadic
+        Exact 2-adic parity-word bijection (Lemma 12) from the dyadic
         shell [2^k, 2^(k+1)) onto Fin k -> Bool.
     - name: "suffix_shifted_bernoulli_far_bound"
       informal: >-
-        Shifted Bernoulli tree suffix far-pair bound (Lemma 12):
+        Shifted Bernoulli tree suffix far-pair bound (Lemma 13):
         sum of geometric-mean suffix tilted weights at Hamming distance >= H
         is at most (2 * sqrt(q * (1 - q)))^H.
     - name: "neverDrops_one"
@@ -269,7 +266,7 @@ alignment:
       informal: "Non-vacuity sanity check: the slice s = 253363 at k = 400290 is Stage-1 eligible."
     - name: "wrap_separation_failure_witness"
       informal: >-
-        Wrap-separation failure witness (Lemma 13, unconditional): at any shell
+        Wrap-separation failure witness (Lemma 14, unconditional): at any shell
         k >= 2^40 for sigma in {10^-4, 10^-7} and H_0 <= 2^((49597/100000) * 2^40),
         either HasWrapSeparation sigma k holds or there exist nonzero non-diagonal
         integers (X, Z) whose primitive reduction satisfies the 3-place
@@ -279,7 +276,7 @@ alignment:
       informal: "Non-vacuity sanity check: 3 lies in the two-window survivor set S_1."
     - name: "prop_saddle_sharpness"
       informal: >-
-        Proposition 6(a), continuous saddle sharpness of 0.94476 (unconditional):
+        Proposition 6, continuous saddle sharpness of 0.94476 (unconditional):
         at the critical ridge (0.01030, 0.00806) with sigma = 10^-7, there exists
         a unique crossing xi* in (0, 2 y (1 - y)) of the Gibbs-optimal near and
         far Cauchy-Schwarz branches enclosed in (0.944756372, 0.944756373) (within
@@ -289,7 +286,7 @@ alignment:
         min(U, max((N + M_2)/2, (F + M_2)/2)) > 0.94475618.
     - name: "prop_saddle_tradeoff"
       informal: >-
-        Proposition 6(b), quantitative sigma-trade-off curve (unconditional):
+        Proposition 7, quantitative sigma-trade-off curve (unconditional):
         across sigma in {10^-7, 10^-4, 10^-3, 5*10^-3, 10^-2}, verifies the
         arithmetic of the transcribed Evertse-Ferretti (2013, Theorem 3.1,
         n = 2) exceptional-line cap formula ef2013Cap (< 10^58, < 10^43,
