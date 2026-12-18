@@ -5,12 +5,12 @@ public import Solution
 import Mathlib.Tactic
 
 /-!
-# Kernel-Bound Non-Vacuity Witnesses and Definition Sanity Tests
+# Kernel-Bound Hypothesis-Satisfiability Witnesses and Definition Sanity Tests
 
 Imports `Solution` (exposing every `CollatzTwoWindowChallenge.*` theorem and definition with
 kernel-identical types to `Challenge.lean`) and provides:
 
-1. Exact canonical non-vacuity witness theorems (`∃ ..., True`) for every `Challenge.lean` theorem
+1. Exact canonical hypothesis-satisfiability witness theorems (`∃ ..., True`) for every `Challenge.lean` theorem
    having leading binders (after dropping cited `ThreePlaceSubspaceHypothesis` binders).
 2. Concrete affirmative and negative definition tests for all 46 definitions in the Trusted
    Definition Surface of `Challenge.lean`.
@@ -22,7 +22,7 @@ namespace CollatzTwoWindowSanity
 
 open CollatzTwoWindowChallenge
 
-/-! ## 1. Canonical Non-Vacuity Witnesses (`∃ ..., True`) -/
+/-! ## 1. Canonical Hypothesis-Satisfiability Witnesses (`∃ ..., True`) -/
 
 theorem collatz_two_window_tight_094476_master_nonvacuous :
     ∃ (H₀ : ℝ) (R : ℕ) (_ : H₀ ≤ (2 : ℝ) ^ ((49597 / 100000 : ℝ) * ((2 ^ 40 : ℕ) : ℝ))), True :=

@@ -872,7 +872,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CollatzTwoWindow/Sanity.lean",
   "source_files": 17,
-  "sources_sha256": "2d8f9ea0a976696bbb0318a0e41cde9984b7cb0b89f5a3de28dc8af70514ff9a",
+  "sources_sha256": "14b4a532377481364a2595061dbe51a485d721fa93e6db172c3363d47f8d1569",
   "per_file_sha256": {
     "CollatzTwoWindow.lean": "49443377a13d3ecb2d6da3cf5b5f6162ecf886bc42204d98bb7a3db4d1ea70e8",
     "CollatzTwoWindow/API.lean": "61b9ff50a97708192e0900a7f91613835a66667b88c473d9464b57dfab528a2e",
@@ -881,7 +881,7 @@
     "CollatzTwoWindow/CollisionReduction.lean": "d8e3bd2ad42ccaf9d59067415a429453ff4ecf61b35702ea2838e156c801045f",
     "CollatzTwoWindow/Limits.lean": "5c0a62f2c9d91fe68b16a3bcce1c1f1cd677f93f172ff97784295659b54dcd08",
     "CollatzTwoWindow/Saddle.lean": "d790b8feadebcd734e3cd3240a882733105d2e12c447d86d4711257dde6cf7c0",
-    "CollatzTwoWindow/Sanity.lean": "6414a4782b055f2338d303d4b805fcbe7fa93a8db60628c9c046b5772fd87746",
+    "CollatzTwoWindow/Sanity.lean": "af4632d13fdc5b0cd7803061461db723bb51e6e2d9343014dbc780c333855368",
     "CollatzTwoWindow/ShortcutCoding.lean": "92fac42bfff8170084b4b0d55eb266ac3acab6bca2a4e27fbfe86caf1062dbf7",
     "CollatzTwoWindow/Stage1.lean": "cf24851714c118916a1d5a4366deb73ba96a8fe2e7b936183de1dc4204b91113",
     "CollatzTwoWindow/TightSlackCert.lean": "216d79ae8c0085c40e250b11573c83fde88a9ad0c2a444646ee6fcca75147b11",
@@ -3410,7 +3410,6 @@
       "CollatzTwoWindowSanity.neverDrops_one_nonvacuous",
       "CollatzTwoWindowSanity.zero_mem_candidateShifts_nonvacuous",
       "CollatzTwoWindowSanity.wrap_separation_failure_witness_nonvacuous",
-      "CollatzTwoWindowSanity.binEntropy_zero_eq",
       "CollatzTwoWindowSanity.T_aff",
       "CollatzTwoWindowSanity.T_neg",
       "CollatzTwoWindowSanity.stepParity_aff",
@@ -3505,7 +3504,7 @@
       "CollatzTwoWindowSanity.ef2013Cap_neg"
     ],
     "nonvacuous_witnesses": 10,
-    "positive_tests": 52,
+    "positive_tests": 51,
     "negative_tests": 41,
     "errors": []
   },

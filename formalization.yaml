@@ -27,7 +27,7 @@ project:
 
 classification:
   arxiv: ["math.NT", "math.DS"]
-  msc2020: ["11B83", "11J87", "11B05", "68V20"]
+  msc2020: ["11B83", "11J87", "11B05"]
 
 sources:
   - title: "Conditional Two-Window Ineffective Upper Bound N_T(X) = O(X^0.94476) for Classical 3x+1 Infinite Stopping Times (Under the Three-Place Subspace Hypothesis)"
@@ -43,7 +43,7 @@ sources:
       https://mathdiscoveries.org/results/collatz-two-window-non-descent) and Lean 4 library generated and
       checked by AI systems. Covers all 10 numbered manuscript topics (11
       numbered mathematical results — Theorems 1, 2, 4, Propositions 5, 6, 7,
-      and Lemmas 11-15 — plus 8 non-vacuity checks = 19 compared
+      and Lemmas 11-15 — plus 8 hypothesis-satisfiability checks = 19 compared
       Challenge.lean declarations; 308 verified declarations in Verify.lean:
       289 library CollatzTwoWindow.* declarations plus 19
       CollatzTwoWindowChallenge.* API bridge declarations across 19 Lean source
@@ -108,6 +108,115 @@ sources:
       real-arithmetic inequalities against the transcribed numerical constant
       584 / 10^13 = 5.84 * 10^-11; attribution to and comparability with
       Nashida (2026) rest on the cited preprint outside Lean.
+  - title: "Lower bounds for the total stopping time of 3x+1 iterates"
+    authors:
+      - "David Applegate"
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0103054"
+    type: paper
+    location: "Math. Comp. 72 (2003), no. 242, 1035-1049; arXiv:math/0103054"
+    relationship: background
+  - title: "Improved verification limit for the convergence of the Collatz conjecture"
+    authors:
+      - "David Bařina"
+    id: "https://doi.org/10.1007/s11227-025-07337-0"
+    type: paper
+    location: "J. Supercomputing 81 (2025), Art. 810, 14 pp."
+    relationship: background
+  - title: "Linear forms in two m-adic logarithms and applications to Diophantine problems"
+    authors:
+      - "Yann Bugeaud"
+    id: "https://doi.org/10.1023/A:1015825809661"
+    type: paper
+    location: "Compositio Math. 132 (2002), no. 2, 137-158"
+    relationship: background
+  - title: "An improvement of the quantitative Subspace theorem"
+    authors:
+      - "Jan-Hendrik Evertse"
+    id: "https://www.numdam.org/item/CM_1996__101_3_225_0.pdf"
+    type: paper
+    location: "Compositio Math. 101 (1996), no. 3, 225-311"
+    relationship: background
+  - title: "An approximation of the Collatz map and a lower bound for its average total stopping time"
+    authors:
+      - "M. Inselmann"
+    id: "https://arxiv.org/abs/2402.03276"
+    type: paper
+    location: "preprint arXiv:2402.03276v3 (2024)"
+    relationship: background
+  - title: "Stochastic models for the 3x+1 and 5x+1 problems"
+    authors:
+      - "Alex V. Kontorovich"
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/0910.1944"
+    type: paper
+    location: "in The Ultimate Challenge: The 3x+1 Problem, AMS, 2010, pp. 131-188; arXiv:0910.1944"
+    relationship: background
+  - title: "Bounds for the 3x+1 problem using difference inequalities"
+    authors:
+      - "Ilia Krasikov"
+      - "Jeffrey C. Lagarias"
+    id: "https://doi.org/10.4064/aa109-3-4"
+    type: paper
+    location: "Acta Arith. 109 (2003), no. 3, 237-258; arXiv:math/0205002"
+    relationship: background
+  - title: "The 3x+1 Problem: An Overview"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/2111.02635"
+    type: paper
+    location: "in The Ultimate Challenge: The 3x+1 Problem, AMS, 2010, pp. 3-29; arXiv:2111.02635"
+    relationship: background
+  - title: "The 3x+1 problem: an annotated bibliography (1963-1999)"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0309224"
+    type: paper
+    location: "preprint arXiv:math/0309224 (2011)"
+    relationship: background
+  - title: "The 3x+1 problem: an annotated bibliography, II (2000-2009)"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0608208"
+    type: paper
+    location: "preprint arXiv:math/0608208 (2012)"
+    relationship: background
+  - title: "Paradoxical behavior in Collatz sequences"
+    authors:
+      - "Olivier Rozier"
+      - "Claude Terracol"
+    id: "https://arxiv.org/abs/2502.00948"
+    type: paper
+    location: "preprint arXiv:2502.00948v5 (2025, rev. 2026)"
+    relationship: background
+  - title: "The quantitative Subspace Theorem for number fields"
+    authors:
+      - "Hans Peter Schlickewei"
+    id: "https://www.numdam.org/item/CM_1992__82_3_245_0/"
+    type: paper
+    location: "Compositio Math. 82 (1992), no. 3, 245-273"
+    relationship: background
+  - title: "The subspace theorem in diophantine approximations"
+    authors:
+      - "Wolfgang M. Schmidt"
+    id: "https://www.numdam.org/item/CM_1989__69_2_121_0.pdf"
+    type: paper
+    location: "Compositio Math. 69 (1989), no. 2, 121-173"
+    relationship: background
+  - title: "Almost all orbits of the Collatz map attain almost bounded values"
+    authors:
+      - "Terence Tao"
+    id: "https://doi.org/10.1017/fmp.2022.8"
+    type: paper
+    location: "Forum Math. Pi 10 (2022), e12, 56 pp.; arXiv:1909.03562"
+    relationship: background
+  - title: "On the existence of a density"
+    authors:
+      - "Riho Terras"
+    id: "https://doi.org/10.4064/aa-35-1-101-102"
+    type: paper
+    location: "Acta Arith. 35 (1979), no. 1, 101-102"
+    relationship: background
 
 related_formalizations: []
 
@@ -118,7 +227,7 @@ status:
     CollatzTwoWindowChallenge.* API bridge declarations across 19 Lean source
     files, zero sorry outside Challenge.lean, zero native_decide, standard
     axioms only). Covers all 10 numbered topics of the companion manuscript
-    (11 numbered results plus 8 non-vacuity checks = 19 compared declarations):
+    (11 numbered results plus 8 hypothesis-satisfiability checks = 19 compared declarations):
     the 0.94476 tight-slack and 0.945 wide-slack four-part master theorems
     (Theorems 1-2) and the 0.9484 Stage-1 fixed-height bound (Theorem 4)
     parameterized explicitly by ThreePlaceSubspaceHypothesis, plus
@@ -136,7 +245,7 @@ status:
     five pure-kernel 2D BSP uniform covers with targets 0.94476, 0.9449, 0.9452,
     0.9463, 0.9476, five matching 2D minimax ridge peak lower bounds, and the
     labeled single-slice direct evaluation at (0.00660, 0.00400),
-    sigma = 10^-2), plus 8 non-vacuity checks. Does not formalize the
+    sigma = 10^-2), plus 8 hypothesis-satisfiability checks. Does not formalize the
     quantitative p-adic Subspace Theorem itself (explicitly parameterized as
     ThreePlaceSubspaceHypothesis) or link ef2013Cap to R inside Lean.
   sorry_count: 0
@@ -148,15 +257,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and local specification-comparison checks; independent Palomar Comparator verification and automated editorial review are pending in the Palomar submission pipeline. Individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and GCP compute"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification-comparison checks recorded in CollatzTwoWindow/receipt.json performed local mechanical checking (independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: >-
     The quantitative three-place {infinity, 2, 3} Subspace Theorem
@@ -166,7 +274,7 @@ fidelity:
     / R < 10^43 and linking the transcribed formula ef2013Cap to R remain
     outside Lean. Against the companion claim ledger
     (https://mathdiscoveries.org/results/collatz-two-window-non-descent), all 19 compared Challenge.lean declarations cover all
-    10 numbered topics (11 numbered results plus 8 non-vacuity checks),
+    10 numbered topics (11 numbered results plus 8 hypothesis-satisfiability checks),
     superseding the earlier version 3 trust boundary (which left Theorem 4 and
     Proposition 5 written and Proposition 6 certificate-only). Relative to the
     frozen companion manuscript version 3, prop_saddle_sharpness and
@@ -186,7 +294,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Locally checked via CollatzTwoWindow/Verify.lean (308/308 audited declarations across the proof library and Solution.lean: 289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations, zero sorry in Solution.lean and the proof library, zero native_decide, standard 3 axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders), local specification-comparison checks recorded in CollatzTwoWindow/receipt.json, and Sanity.lean non-vacuity and 46-definition affirmative/negative calibration suite (102 kernel-checked Sanity theorems). Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 19 formal Lean theorem statements against their informal mathematical statements; the pinned CollatzTwoWindow/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Locally checked via CollatzTwoWindow/Verify.lean (308/308 audited declarations across the proof library and Solution.lean: 289 library CollatzTwoWindow.* plus 19 CollatzTwoWindowChallenge.* API bridge declarations, zero sorry in Solution.lean and the proof library, zero native_decide, standard 3 axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders), local specification-comparison checks recorded in CollatzTwoWindow/receipt.json, and Sanity.lean hypothesis-satisfiability and 46-definition affirmative/negative calibration suite (102 kernel-checked Sanity theorems). Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 19 formal Lean theorem statements against their informal mathematical statements; the pinned CollatzTwoWindow/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CollatzTwoWindowChallenge"
@@ -223,9 +331,9 @@ alignment:
         sum of geometric-mean suffix tilted weights at Hamming distance >= H
         is at most (2 * sqrt(q * (1 - q)))^H.
     - name: "neverDrops_one"
-      informal: "Non-vacuity sanity check: n = 1 has infinite stopping time."
+      informal: "Hypothesis-satisfiability sanity check: n = 1 has infinite stopping time."
     - name: "not_neverDrops_three"
-      informal: "Non-vacuity sanity check: n = 3 has finite stopping time (T^[4] 3 = 2 < 3)."
+      informal: "Hypothesis-satisfiability sanity check: n = 3 has finite stopping time (T^[4] 3 = 2 < 3)."
     - name: "collatz_stage1_fixed_height_master"
       informal: >-
         Stage-1 fixed-height shell bound (Theorem 4): parameterized by
@@ -255,15 +363,15 @@ alignment:
         sqrt(|S| C(A, f)) >= 2^((H/2) k - log_2(k+1) - 1) for k >= 10, and
         0.4749775 < H/2 < 0.474978.
     - name: "three_mem_stage1Survivors_one"
-      informal: "Non-vacuity sanity check: 3 lies in the Stage-1 survivor set at k = 1."
+      informal: "Hypothesis-satisfiability sanity check: 3 lies in the Stage-1 survivor set at k = 1."
     - name: "three_mem_firstWindowSurvivors_one"
-      informal: "Non-vacuity sanity check: 3 lies in the first-window survivor set A_1."
+      informal: "Hypothesis-satisfiability sanity check: 3 lies in the first-window survivor set A_1."
     - name: "zero_mem_candidateShifts"
-      informal: "Non-vacuity sanity check: 0 is a candidate shift for every (k, s, m, e)."
+      informal: "Hypothesis-satisfiability sanity check: 0 is a candidate shift for every (k, s, m, e)."
     - name: "twoWindowEligible_200061"
-      informal: "Non-vacuity sanity check: the slice s = 126225 at k = 200061 is two-window eligible."
+      informal: "Hypothesis-satisfiability sanity check: the slice s = 126225 at k = 200061 is two-window eligible."
     - name: "stage1Eligible_400290"
-      informal: "Non-vacuity sanity check: the slice s = 253363 at k = 400290 is Stage-1 eligible."
+      informal: "Hypothesis-satisfiability sanity check: the slice s = 253363 at k = 400290 is Stage-1 eligible."
     - name: "wrap_separation_failure_witness"
       informal: >-
         Wrap-separation failure witness (Lemma 14, unconditional): at any shell
@@ -273,7 +381,7 @@ alignment:
         {infinity, 2, 3} Subspace inequality at delta_ST = sigma / 2 with
         |X| <= 2^(1.50801 k) and |(Z / X) - 1| <= 2^(-0.49597 k).
     - name: "three_mem_twoWindowSurvivors_one"
-      informal: "Non-vacuity sanity check: 3 lies in the two-window survivor set S_1."
+      informal: "Hypothesis-satisfiability sanity check: 3 lies in the two-window survivor set S_1."
     - name: "prop_saddle_sharpness"
       informal: >-
         Proposition 6, continuous saddle sharpness of 0.94476 (unconditional):
