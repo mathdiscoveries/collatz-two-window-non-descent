@@ -217,6 +217,24 @@ sources:
     type: paper
     location: "Acta Arith. 35 (1979), no. 1, 101-102"
     relationship: background
+  - title: "The 3x+1 problem: a lower bound hypothesis"
+    authors:
+      - "Olivier Rozier"
+    id: "https://arxiv.org/abs/1510.01610"
+    type: paper
+    location: "Funct. Approx. Comment. Math.; arXiv:1510.01610v4 (2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background: a hypothesis, not a theorem, that a start n > 1 with q odd terms among its first j terms is at least 2^((1 - H(q/j)) j) up to a fixed power of j, where H is the binary entropy, the function in the exponent H_2(log_3 2). The paper notes that a proof of it would settle the 3x+1 problem. It proves no count of starts with infinite stopping time. Sections 1-2 read."
+  - title: "A density estimate for the 3x+1 problem"
+    authors:
+      - "Ivan Korec"
+    id: "https://dml.cz/handle/10338.dmlcz/133225"
+    type: paper
+    location: "Math. Slovaca 44 (1994), no. 1, 85-89"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1: for every c > log_4 3 the starts whose shortcut orbit falls below the c-th power of the start have natural density one. Page 86 reports the same with the larger bound 3/2 - log_3 2 from an earlier work of J.-P. Allouche. It bounds no count of starts with infinite stopping time by a power of X."
 
 related_formalizations: []
 
