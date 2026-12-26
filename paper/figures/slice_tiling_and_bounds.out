@@ -1,0 +1,5 @@
+Figure: slice_tiling_and_bounds.png
+Panel (a): Lean 4 TightSlackCertData 401 leaves (95 direct, 306 collision), < 0.944759996
+Panel (b): Prop 6 saddle (V_coll in (0.944756372, 0.944756373), coarse 500-pt grid max V=0.9447553, inset 200-pt peak V=0.94475618 at dr=0.008046)
+DPI: 300
+Status: PASS

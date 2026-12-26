@@ -1,0 +1,5 @@
+Figure: frontier_and_scales.png
+Panel (a): Prop 7 5-slack uniform BSP vs minimax ridge bounds; single-slice (0.00660, 0.00400) labeled
+Panel (b): Scale anatomy k >= 1 synchronized with Stage-A Lean 4
+DPI: 300
+Status: PASS

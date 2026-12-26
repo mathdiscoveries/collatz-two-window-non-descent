@@ -1,0 +1,701 @@
+{
+  "checks": [
+    {
+      "detail": "pure integer/Fraction qdiv arithmetic",
+      "name": "no_ast_div",
+      "ok": true
+    },
+    {
+      "detail": "zero float constants",
+      "name": "no_float_literals",
+      "ok": true
+    },
+    {
+      "detail": "10-line box k=1..8",
+      "name": "section1_box_ok",
+      "ok": true
+    },
+    {
+      "detail": "401 tight leaves",
+      "name": "bsp_tight_401",
+      "ok": true
+    },
+    {
+      "detail": "202 wide leaves",
+      "name": "bsp_wide_202",
+      "ok": true
+    },
+    {
+      "detail": "3 tradeoff BSPs",
+      "name": "bsp_tradeoff_all",
+      "ok": true
+    },
+    {
+      "detail": "5 negative mutations rejected",
+      "name": "neg_mutations_5",
+      "ok": true
+    },
+    {
+      "detail": "308 decls / 19 compared",
+      "name": "lean_inventory_308",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tab_shells": "10 & 5 & 64 & 39 & 120 & 65 & 176 & 300 & 44 \\\\\n11 & 5 & 128 & 64 & 210 & 123 & 562 & 1{,}188 & 106 \\\\\n12 & 6 & 226 & 114 & 364 & 221 & 794 & 1{,}532 & 231 \\\\\n13 & 6 & 367 & 234 & 683 & 380 & 1{,}093 & 2{,}013 & 213 \\\\\n14 & 7 & 734 & 367 & 1{,}214 & 640 & 3{,}473 & 7{,}605 & 452 \\\\\n15 & 7 & 1{,}295 & 706 & 2{,}205 & 1{,}230 & 4{,}944 & 10{,}102 & 989 \\\\\n16 & 8 & 2{,}114 & 1{,}108 & 4{,}138 & 2{,}129 & 6{,}885 & 13{,}525 & 965 \\\\\n17 & 8 & 4{,}228 & 2{,}260 & 7{,}219 & 3{,}832 & 21{,}778 & 51{,}208 & 2{,}179 \\\\\n18 & 9 & 7{,}495 & 3{,}481 & 13{,}619 & 6{,}883 & 31{,}180 & 68{,}922 & 5{,}049 \\\\",
+    "tab_terras": "10 & $19/128$ & 0.1484375 \\\\\n20 & $7{,}495/2^{17}$ & 0.057182 \\\\\n30 & $6{,}385{,}637/2^{28}$ & 0.023788 \\\\\n40 & $1{,}805{,}767{,}931/2^{37}$ & 0.013138 \\\\\n50 & $995{,}657{,}382{,}851/2^{47}$ & 0.007074 \\\\",
+    "tab_tradeoff": "$10^{-7}$ & 20{,}000{,}000 & 80{,}000{,}000 & $< 10^{58}$ & $< 0.94476$ (401 leaves) & $> 0.94475618$ \\\\\n$10^{-4}$ & 20{,}000 & 80{,}000 & $< 10^{43}$ & $< 0.9449$ (202 leaves) & $> 0.944783$ \\\\\n$10^{-3}$ & 2{,}000 & 8{,}000 & $< 10^{38}$ & $< 0.9452$ (94 leaves) & $> 0.945038$ \\\\\n$5\\cdot 10^{-3}$ & 400 & 1{,}600 & $< 10^{34}$ & $< 0.9463$ (102 leaves) & $> 0.946162$ \\\\\n$10^{-2}$ & 200 & 800 & $< 3 \\cdot 10^{32}$ & $< 0.9476$ (154 leaves) & $> 0.947532$ \\\\"
+  },
+  "values": {
+    "all_shell_hi_8": {
+      "auxiliary": false,
+      "key": "all_shell_hi_8",
+      "note": "Unconditional all-shell bound exponent",
+      "ratio": null,
+      "raw": "0.94995558",
+      "tex": "0.94995558",
+      "word": null
+    },
+    "allouche_exp": {
+      "auxiliary": false,
+      "key": "allouche_exp",
+      "note": "Allouche density exponent 3/2 - log_3 2",
+      "ratio": null,
+      "raw": "0.86907",
+      "tex": "0.86907",
+      "word": null
+    },
+    "allouche_three_halves": {
+      "auxiliary": false,
+      "key": "allouche_three_halves",
+      "note": "Allouche threshold constant 3/2",
+      "ratio": "3/2",
+      "raw": "3/2",
+      "tex": "3/2",
+      "word": null
+    },
+    "diag_cutoff_loose": {
+      "auxiliary": false,
+      "key": "diag_cutoff_loose",
+      "note": "Diagonal shift separation ceiling 14,426,950",
+      "ratio": null,
+      "raw": "14426950",
+      "tex": "14{,}426{,}950",
+      "word": null
+    },
+    "diag_cutoff_sharp": {
+      "auxiliary": false,
+      "key": "diag_cutoff_sharp",
+      "note": "Sharp diagonal cutoff 4,808,984",
+      "ratio": null,
+      "raw": "4808984",
+      "tex": "4{,}808{,}984",
+      "word": null
+    },
+    "dyadic_rate_hi6": {
+      "auxiliary": false,
+      "key": "dyadic_rate_hi6",
+      "note": "Dyadic subgroup pair growth rate upper bound",
+      "ratio": null,
+      "raw": "0.998697",
+      "tex": "0.998697",
+      "word": null
+    },
+    "dyadic_rate_lo6": {
+      "auxiliary": false,
+      "key": "dyadic_rate_lo6",
+      "note": "Dyadic subgroup pair growth rate lower bound",
+      "ratio": null,
+      "raw": "0.998696",
+      "tex": "0.998696",
+      "word": null
+    },
+    "ef_pow_tight": {
+      "auxiliary": false,
+      "key": "ef_pow_tight",
+      "note": "Evertse-Ferretti tight band cap power 10^58",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "ef_pow_wide": {
+      "auxiliary": false,
+      "key": "ef_pow_wide",
+      "note": "Evertse-Ferretti wide band cap power 10^43",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "gain_slice_1e2_lo": {
+      "auxiliary": false,
+      "key": "gain_slice_1e2_lo",
+      "note": "Single-slice direct saving at (0.00660, 0.00400)",
+      "ratio": null,
+      "raw": "0.003277",
+      "tex": "0.003277",
+      "word": null
+    },
+    "gain_stage1_exact_6": {
+      "auxiliary": false,
+      "key": "gain_stage1_exact_6",
+      "note": "Stage-1 gain H_2(log_3 2) - 0.9484",
+      "ratio": null,
+      "raw": "0.001555",
+      "tex": "0.001555",
+      "word": null
+    },
+    "gain_stage1_lo": {
+      "auxiliary": false,
+      "key": "gain_stage1_lo",
+      "note": "Exact Stage-1 saving lower bound",
+      "ratio": null,
+      "raw": "0.051606",
+      "tex": "0.051606",
+      "word": null
+    },
+    "gain_tight_lo": {
+      "auxiliary": false,
+      "key": "gain_tight_lo",
+      "note": "Lower bound on H_2(log_3 2) - 0.94476",
+      "ratio": null,
+      "raw": "0.005195",
+      "tex": "0.005195",
+      "word": null
+    },
+    "gain_unif_1e2_lo": {
+      "auxiliary": false,
+      "key": "gain_unif_1e2_lo",
+      "note": "Uniform 2D saving at sigma=10^-2 over 0.9476",
+      "ratio": null,
+      "raw": "0.002355",
+      "tex": "0.002355",
+      "word": null
+    },
+    "gain_wide_lo": {
+      "auxiliary": false,
+      "key": "gain_wide_lo",
+      "note": "Lower bound on H_2(log_3 2) - 0.945",
+      "ratio": null,
+      "raw": "0.004955",
+      "tex": "0.004955",
+      "word": null
+    },
+    "h_half_floor6": {
+      "auxiliary": false,
+      "key": "h_half_floor6",
+      "note": "C-S floor H_2(log_3 2)/2 floor",
+      "ratio": null,
+      "raw": "0.474977",
+      "tex": "0.474977",
+      "word": null
+    },
+    "h_lag_ceil6": {
+      "auxiliary": false,
+      "key": "h_lag_ceil6",
+      "note": "Lagarias exponent ceiling (6d)",
+      "ratio": null,
+      "raw": "0.949956",
+      "tex": "0.949956",
+      "word": null
+    },
+    "h_lag_floor10": {
+      "auxiliary": false,
+      "key": "h_lag_floor10",
+      "note": "Lagarias exponent floor (10d)",
+      "ratio": null,
+      "raw": "0.9499555271",
+      "tex": "0.9499555271",
+      "word": null
+    },
+    "k_uniq_orig": {
+      "auxiliary": false,
+      "key": "k_uniq_orig",
+      "note": "Suffix uniqueness onset at sigma=10^-7",
+      "ratio": null,
+      "raw": "3764",
+      "tex": "3764",
+      "word": "three thousand seven hundred sixty-four"
+    },
+    "k_uniq_wide": {
+      "auxiliary": false,
+      "key": "k_uniq_wide",
+      "note": "Suffix uniqueness onset at sigma=1/20000",
+      "ratio": null,
+      "raw": "4014",
+      "tex": "4014",
+      "word": "four thousand fourteen"
+    },
+    "korec_exp": {
+      "auxiliary": false,
+      "key": "korec_exp",
+      "note": "Korec density exponent log_4 3",
+      "ratio": null,
+      "raw": "0.79248",
+      "tex": "0.79248",
+      "word": null
+    },
+    "lat_box_area_ratio": {
+      "auxiliary": false,
+      "key": "lat_box_area_ratio",
+      "note": "Concrete schematic area/det ratio on Lambda_{7,8}",
+      "ratio": null,
+      "raw": "2.165625",
+      "tex": "2.165625",
+      "word": null
+    },
+    "lat_box_h": {
+      "auxiliary": false,
+      "key": "lat_box_h",
+      "note": "Full residual height of schematic box on Lambda_{7,8}",
+      "ratio": null,
+      "raw": "8.4",
+      "tex": "8.4",
+      "word": null
+    },
+    "lat_box_w": {
+      "auxiliary": false,
+      "key": "lat_box_w",
+      "note": "Full quotient width of schematic box on Lambda_{7,8}",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "lean_comp_decls": {
+      "auxiliary": false,
+      "key": "lean_comp_decls",
+      "note": "Comparator theorems in Challenge.lean",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "lean_comp_ratio": {
+      "auxiliary": false,
+      "key": "lean_comp_ratio",
+      "note": "Compared Challenge theorems verified",
+      "ratio": "19 of 19",
+      "raw": "19/19",
+      "tex": "19 of 19",
+      "word": null
+    },
+    "lean_decls_verified": {
+      "auxiliary": false,
+      "key": "lean_decls_verified",
+      "note": "Total Lean declarations checked in Verify.lean",
+      "ratio": null,
+      "raw": "308",
+      "tex": "308",
+      "word": "three hundred eight"
+    },
+    "lean_lib_decls": {
+      "auxiliary": false,
+      "key": "lean_lib_decls",
+      "note": "Library declarations in CollatzTwoWindow",
+      "ratio": null,
+      "raw": "289",
+      "tex": "289",
+      "word": "two hundred eighty-nine"
+    },
+    "lean_receipt_files": {
+      "auxiliary": true,
+      "key": "lean_receipt_files",
+      "note": "Verified library modules in receipt.json",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "lean_total_files": {
+      "auxiliary": false,
+      "key": "lean_total_files",
+      "note": "Total Lean source files across package",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "minimax_1e2_lo6": {
+      "auxiliary": false,
+      "key": "minimax_1e2_lo6",
+      "note": "Balanced minimax ridge lower bound at sigma=10^-2",
+      "ratio": null,
+      "raw": "0.947532",
+      "tex": "0.947532",
+      "word": null
+    },
+    "minimax_tight_lo8": {
+      "auxiliary": false,
+      "key": "minimax_tight_lo8",
+      "note": "Balanced minimax ridge lower bound",
+      "ratio": null,
+      "raw": "0.94475618",
+      "tex": "0.94475618",
+      "word": null
+    },
+    "nashida_mult_stage1_m": {
+      "auxiliary": false,
+      "key": "nashida_mult_stage1_m",
+      "note": "Stage-1 vs Nashida multiplier",
+      "ratio": null,
+      "raw": "2.66",
+      "tex": "2.66 \\times 10^{7}",
+      "word": null
+    },
+    "nashida_mult_tight_m": {
+      "auxiliary": false,
+      "key": "nashida_mult_tight_m",
+      "note": "Tight vs Nashida multiplier",
+      "ratio": null,
+      "raw": "8.89",
+      "tex": "8.89 \\times 10^{7}",
+      "word": null
+    },
+    "nashida_mult_unif_1e2_m": {
+      "auxiliary": false,
+      "key": "nashida_mult_unif_1e2_m",
+      "note": "Uniform sigma=10^-2 vs Nashida",
+      "ratio": null,
+      "raw": "4.03",
+      "tex": "4.03 \\times 10^{7}",
+      "word": null
+    },
+    "nashida_mult_wide_m": {
+      "auxiliary": false,
+      "key": "nashida_mult_wide_m",
+      "note": "Wide vs Nashida multiplier",
+      "ratio": null,
+      "raw": "8.48",
+      "tex": "8.48 \\times 10^{7}",
+      "word": null
+    },
+    "nashida_win_lo": {
+      "auxiliary": false,
+      "key": "nashida_win_lo",
+      "note": "Nashida reciprocal window 1/0.51294",
+      "ratio": null,
+      "raw": "1.9495",
+      "tex": "1.9495",
+      "word": null
+    },
+    "neg_mutations_rejected": {
+      "auxiliary": true,
+      "key": "neg_mutations_rejected",
+      "note": "Fault-injection checks",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "p_lo": {
+      "auxiliary": false,
+      "key": "p_lo",
+      "note": "Lower 8-digit decimal of log_3 2",
+      "ratio": null,
+      "raw": "0.63092975",
+      "tex": "0.63092975",
+      "word": null
+    },
+    "p_star_lo7": {
+      "auxiliary": false,
+      "key": "p_star_lo7",
+      "note": "Dyadic subgroup saddle p_* lower bound",
+      "ratio": null,
+      "raw": "0.6342255",
+      "tex": "0.6342255",
+      "word": null
+    },
+    "q_star_lo7": {
+      "auxiliary": false,
+      "key": "q_star_lo7",
+      "note": "Dyadic subgroup saddle q_* lower bound",
+      "ratio": null,
+      "raw": "0.5683675",
+      "tex": "0.5683675",
+      "word": null
+    },
+    "r18_a2_prod": {
+      "auxiliary": false,
+      "key": "r18_a2_prod",
+      "note": "Two-window product survivor count at k=18",
+      "ratio": null,
+      "raw": "5049",
+      "tex": "5049",
+      "word": "five thousand forty-nine"
+    },
+    "r18_a_prod": {
+      "auxiliary": false,
+      "key": "r18_a_prod",
+      "note": "Product survivor count at k=18",
+      "ratio": null,
+      "raw": "31180",
+      "tex": "31{,}180",
+      "word": "thirty-one thousand one hundred eighty"
+    },
+    "r18_c_prod": {
+      "auxiliary": false,
+      "key": "r18_c_prod",
+      "note": "Product self-collision count at k=18",
+      "ratio": null,
+      "raw": "68922",
+      "tex": "68{,}922",
+      "word": "sixty-eight thousand nine hundred twenty-two"
+    },
+    "r18_n1": {
+      "auxiliary": false,
+      "key": "r18_n1",
+      "note": "Stage-1 first window count at k=18",
+      "ratio": null,
+      "raw": "13619",
+      "tex": "13{,}619",
+      "word": "thirteen thousand six hundred nineteen"
+    },
+    "r18_n2": {
+      "auxiliary": false,
+      "key": "r18_n2",
+      "note": "Stage-1 two-window count at k=18",
+      "ratio": null,
+      "raw": "6883",
+      "tex": "6883",
+      "word": "six thousand eight hundred eighty-three"
+    },
+    "saddle_gap_bal_hi": {
+      "auxiliary": false,
+      "key": "saddle_gap_bal_hi",
+      "note": "Balanced ridge gap to 0.94476",
+      "ratio": null,
+      "raw": "3.82",
+      "tex": "3.82 \\times 10^{-6}",
+      "word": null
+    },
+    "saddle_gap_crit_hi": {
+      "auxiliary": false,
+      "key": "saddle_gap_crit_hi",
+      "note": "Critical ridge gap to 0.94476",
+      "ratio": null,
+      "raw": "3.63",
+      "tex": "3.63 \\times 10^{-6}",
+      "word": null
+    },
+    "shells_total_starts": {
+      "auxiliary": false,
+      "key": "shells_total_starts",
+      "note": "Total starts tested across k=10..18",
+      "ratio": null,
+      "raw": "523264",
+      "tex": "523{,}264",
+      "word": "five hundred twenty-three thousand two hundred sixty-four"
+    },
+    "slice_direct_1e2_hi8": {
+      "auxiliary": false,
+      "key": "slice_direct_1e2_hi8",
+      "note": "Single-slice direct exponent at (0.00660, 0.00400)",
+      "ratio": null,
+      "raw": "0.94667837",
+      "tex": "0.94667837",
+      "word": null
+    },
+    "stage1_eta_hi": {
+      "auxiliary": false,
+      "key": "stage1_eta_hi",
+      "note": "Original Stage-1 upper product multiplier 1.0032",
+      "ratio": null,
+      "raw": "1.0032",
+      "tex": "1.0032",
+      "word": null
+    },
+    "stage1_split_orig": {
+      "auxiliary": false,
+      "key": "stage1_split_orig",
+      "note": "Original Stage-1 prefix split 0.4882002",
+      "ratio": null,
+      "raw": "0.4882002",
+      "tex": "0.4882002",
+      "word": null
+    },
+    "tail_hi_6": {
+      "auxiliary": false,
+      "key": "tail_hi_6",
+      "note": "High-product tail bound B(1, 1.012 p; 0.64)",
+      "ratio": null,
+      "raw": "0.943928",
+      "tex": "0.943928",
+      "word": null
+    },
+    "terras_c10": {
+      "auxiliary": false,
+      "key": "terras_c10",
+      "note": "Terras step-10 surviving patterns 64",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "terras_c9": {
+      "auxiliary": false,
+      "key": "terras_c9",
+      "note": "Terras k=10 surviving patterns C(9)=76",
+      "ratio": null,
+      "raw": "76",
+      "tex": "76",
+      "word": "seventy-six"
+    },
+    "terras_k10_odd": {
+      "auxiliary": false,
+      "key": "terras_k10_odd",
+      "note": "Terras k=10 odd-conditioned probability 19/128",
+      "ratio": "19/128",
+      "raw": "19/128",
+      "tex": "19/128",
+      "word": null
+    },
+    "terras_k10_uncond": {
+      "auxiliary": false,
+      "key": "terras_k10_uncond",
+      "note": "Terras k=10 unconditional probability 19/256",
+      "ratio": "19/256",
+      "raw": "19/256",
+      "tex": "19/256",
+      "word": null
+    },
+    "terras_s10": {
+      "auxiliary": false,
+      "key": "terras_s10",
+      "note": "Terras step-15 shell [1024,2048) surviving patterns 39",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "theta_lag_ceil7": {
+      "auxiliary": false,
+      "key": "theta_lag_ceil7",
+      "note": "Lagarias theta ceiling (7d)",
+      "ratio": null,
+      "raw": "0.0500445",
+      "tex": "0.0500445",
+      "word": null
+    },
+    "tight_coll": {
+      "auxiliary": false,
+      "key": "tight_coll",
+      "note": "Tight-slack collision leaves",
+      "ratio": null,
+      "raw": "306",
+      "tex": "306",
+      "word": "three hundred six"
+    },
+    "tight_corners": {
+      "auxiliary": false,
+      "key": "tight_corners",
+      "note": "Tight-slack checked corners",
+      "ratio": null,
+      "raw": "3208",
+      "tex": "3208",
+      "word": "three thousand two hundred eight"
+    },
+    "tight_direct": {
+      "auxiliary": false,
+      "key": "tight_direct",
+      "note": "Tight-slack direct leaves",
+      "ratio": null,
+      "raw": "95",
+      "tex": "95",
+      "word": "ninety-five"
+    },
+    "tight_leaves": {
+      "auxiliary": false,
+      "key": "tight_leaves",
+      "note": "Tight-slack Lean BSP leaf count",
+      "ratio": null,
+      "raw": "401",
+      "tex": "401",
+      "word": "four hundred one"
+    },
+    "tight_target_9d": {
+      "auxiliary": false,
+      "key": "tight_target_9d",
+      "note": "Verified tight BSP target upper bound (9d)",
+      "ratio": null,
+      "raw": "0.944759986",
+      "tex": "0.944759986",
+      "word": null
+    },
+    "trap_n3_ratio": {
+      "auxiliary": false,
+      "key": "trap_n3_ratio",
+      "note": "Evertse-Ferretti n=3 vs n=2 ambient penalty",
+      "ratio": null,
+      "raw": "4782969/4096",
+      "tex": "4{,}782{,}969/4096",
+      "word": null
+    },
+    "u_crit_lo8": {
+      "auxiliary": false,
+      "key": "u_crit_lo8",
+      "note": "Critical saddle direct U* lower bound",
+      "ratio": null,
+      "raw": "0.94475578",
+      "tex": "0.94475578",
+      "word": null
+    },
+    "v_coll_hi9": {
+      "auxiliary": false,
+      "key": "v_coll_hi9",
+      "note": "Critical saddle V_coll upper bound",
+      "ratio": null,
+      "raw": "0.944756373",
+      "tex": "0.944756373",
+      "word": null
+    },
+    "v_coll_lo9": {
+      "auxiliary": false,
+      "key": "v_coll_lo9",
+      "note": "Critical saddle V_coll lower bound",
+      "ratio": null,
+      "raw": "0.944756372",
+      "tex": "0.944756372",
+      "word": null
+    },
+    "wide_coll": {
+      "auxiliary": false,
+      "key": "wide_coll",
+      "note": "Wide-slack collision leaves",
+      "ratio": null,
+      "raw": "165",
+      "tex": "165",
+      "word": "one hundred sixty-five"
+    },
+    "wide_direct": {
+      "auxiliary": false,
+      "key": "wide_direct",
+      "note": "Wide-slack direct leaves",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "wide_leaves": {
+      "auxiliary": false,
+      "key": "wide_leaves",
+      "note": "Wide-slack Lean BSP leaf count",
+      "ratio": null,
+      "raw": "202",
+      "tex": "202",
+      "word": "two hundred two"
+    },
+    "xi_crit_6": {
+      "auxiliary": true,
+      "key": "xi_crit_6",
+      "note": "Critical saddle Hamming parameter xi_*",
+      "ratio": null,
+      "raw": "0.363770",
+      "tex": "0.363770",
+      "word": null
+    }
+  }
+}
